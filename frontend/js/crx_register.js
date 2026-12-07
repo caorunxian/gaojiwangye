@@ -19,6 +19,8 @@
   var crx_submit_btn = document.getElementById('crx_register_submit');
   var crx_error_box = document.getElementById('crx_register_error');
   var crx_error_text = document.getElementById('crx_register_error_text');
+  var crx_agree_input = document.getElementById('crx_register_agree');
+  var crx_strength_box = document.getElementById('crx_register_strength');
 
   var crx_captcha_key = '';
   var crx_cooldown_timer = null;
@@ -32,6 +34,31 @@
 
   function crx_hide_error() {
     if (crx_error_box) crx_error_box.classList.remove('crx_show');
+  }
+
+  /* ============ 密码强度（3 段） ============ */
+  function crx_pwd_rank(value) {
+    if (!value) return 0;
+    var rank = 0;
+    if (value.length >= 6) rank += 1;
+    if (value.length >= 10) rank += 1;
+    if (/[a-zA-Z]/.test(value) && /[0-9]/.test(value)) rank += 1;
+    if (/[^a-zA-Z0-9]/.test(value)) rank += 1;
+    return Math.min(3, rank);
+  }
+
+  function crx_update_strength() {
+    if (!crx_strength_box || !crx_password_input) return;
+    var rank = crx_pwd_rank(crx_password_input.value);
+    crx_strength_box.className = 'crx_reg_strength';
+    if (rank === 1) crx_strength_box.classList.add('rank_a');
+    if (rank === 2) crx_strength_box.classList.add('rank_b');
+    if (rank === 3) crx_strength_box.classList.add('rank_c');
+  }
+
+  function crx_mark_input(input, is_error) {
+    if (!input) return;
+    input.classList.toggle('is_error', !!is_error);
   }
 
   /* ============ 验证码 ============ */
@@ -89,6 +116,10 @@
   function crx_submit(event) {
     event.preventDefault();
     crx_hide_error();
+    crx_mark_input(crx_username_input, false);
+    crx_mark_input(crx_password_input, false);
+    crx_mark_input(crx_password2_input, false);
+    crx_mark_input(crx_captcha_input, false);
 
     var crx_username = crx_username_input ? crx_username_input.value.trim() : '';
     var crx_nickname = crx_nickname_input ? crx_nickname_input.value.trim() : '';
@@ -98,26 +129,34 @@
 
     if (!/^[a-zA-Z0-9_]{3,20}$/.test(crx_username)) {
       crx_show_error('用户名需为 3-20 位字母、数字或下划线');
+      crx_mark_input(crx_username_input, true);
       if (crx_username_input) crx_username_input.focus();
       return;
     }
     if (crx_password.length < 6) {
       crx_show_error('密码至少 6 位');
+      crx_mark_input(crx_password_input, true);
       if (crx_password_input) crx_password_input.focus();
       return;
     }
     if (crx_password !== crx_password2) {
       crx_show_error('两次输入的密码不一致');
+      crx_mark_input(crx_password2_input, true);
       if (crx_password2_input) crx_password2_input.focus();
       return;
     }
     if (!crx_code) {
       crx_show_error('请输入图形验证码');
+      crx_mark_input(crx_captcha_input, true);
       if (crx_captcha_input) crx_captcha_input.focus();
       return;
     }
     if (!crx_captcha_key) {
       crx_show_error('验证码尚未加载成功，请点击刷新');
+      return;
+    }
+    if (crx_agree_input && !crx_agree_input.checked) {
+      crx_show_error('请先阅读并同意《服务条款》和《隐私权政策》');
       return;
     }
 
@@ -148,7 +187,7 @@
       if (crx_submit_btn) {
         crx_submit_btn.disabled = false;
         crx_submit_btn.classList.remove('crx_btn_loading');
-        crx_submit_btn.textContent = '注 册';
+        crx_submit_btn.textContent = '下一步';
       }
     });
   }
@@ -165,6 +204,8 @@
       });
     }
     if (crx_form) crx_form.addEventListener('submit', crx_submit);
+    if (crx_password_input) crx_password_input.addEventListener('input', crx_update_strength);
+    if (crx_agree_input) crx_agree_input.addEventListener('change', crx_hide_error);
   }
 
   crx_init();

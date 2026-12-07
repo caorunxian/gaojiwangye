@@ -5808,3 +5808,210 @@ body {
 }
 .crx_login_copyright span { margin: 0 6px; color: #d0d0d0; }
 .crx_login_lesson { color: #b0b0b0; }
+
+/* ===================== 注册页（对照 12306 官网 regist 页 + 指导书验证码要求） ===================== */
+.crx_reg_body { background: #fff; }
+.crx_reg_brand {
+  flex: 0 0 auto;
+  display: block;
+  width: 200px;
+  height: 50px;
+  text-decoration: none;
+}
+.crx_reg_brand img {
+  display: block;
+  width: 200px;
+  height: 50px;
+  border: 0;
+}
+.crx_reg_main { padding: 6px 0 40px; }
+.crx_reg_main .crx_crumb {
+  height: 32px;
+  line-height: 32px;
+  margin-bottom: 0;
+  color: #666;
+  font-size: 12px;
+}
+.crx_reg_main .crx_crumb a { color: #333; text-decoration: none; }
+.crx_reg_main .crx_crumb a:hover { color: #3b99fc; text-decoration: underline; }
+
+.crx_reg_layout {
+  width: 980px;
+  margin: 0 auto;
+  border: 1px solid #1678be;
+  border-radius: 5px 5px 0 0;
+  overflow: hidden;
+}
+.crx_reg_hd {
+  height: 32px;
+  line-height: 32px;
+  padding-left: 20px;
+  color: #e5f8ff;
+  font-size: 14px;
+  background: linear-gradient(180deg, #3f9bdc 0%, #1678be 100%);
+}
+.crx_reg_bd {
+  background: #eef1f8;
+  padding: 4px 0 0;
+}
+
+.crx_reg_error {
+  display: none;
+  width: 700px;
+  margin: 8px auto 0;
+  color: #d80000;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: center;
+}
+.crx_reg_error.crx_show { display: block; }
+
+.crx_reg_list { padding: 8px 0 0; }
+.crx_reg_list li {
+  padding: 5px 20px 5px 0;
+  overflow: hidden;
+  list-style: none;
+}
+.crx_reg_label {
+  float: left;
+  width: 150px;
+  line-height: 30px;
+  text-align: right;
+  font-size: 14px;
+  color: #333;
+}
+.crx_required {
+  margin-right: 2px;
+  color: #f00;
+  font-size: 16px;
+  font-family: Tahoma, Arial, sans-serif;
+  vertical-align: middle;
+}
+.crx_reg_ctrl {
+  float: left;
+  margin-left: 10px;
+  line-height: 30px;
+}
+.crx_reg_input {
+  width: 200px;
+  height: 28px;
+  line-height: 28px;
+  padding: 0 5px;
+  border: 1px solid #cfcdc7;
+  border-radius: 2px;
+  background: #fff;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+}
+.crx_reg_input:focus { border-color: #3b99fc; }
+.crx_reg_input.is_error { border-color: #e12525; }
+.crx_reg_input::placeholder { color: #b4b4b4; }
+
+.crx_reg_tips {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12px;
+  color: #999;
+}
+.crx_reg_tips_warn { color: #ff7f00; }
+
+.crx_reg_strength {
+  display: inline-block;
+  width: 96px;
+  height: 8px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: #e3e3e3;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 0;
+}
+.crx_reg_strength span {
+  display: inline-block;
+  width: 33.33%;
+  height: 100%;
+  background: transparent;
+  transition: background 0.2s linear;
+}
+.crx_reg_strength.rank_a .s1 { background: #e12525; }
+.crx_reg_strength.rank_b .s1,
+.crx_reg_strength.rank_b .s2 { background: #ff8000; }
+.crx_reg_strength.rank_c span { background: #19a15f; }
+
+.crx_reg_split_li { padding: 0 !important; }
+.crx_reg_split {
+  height: 1px;
+  margin: 12px 20px;
+  border-top: 1px dashed #dedede;
+}
+
+.crx_reg_captcha_ctrl { line-height: 30px; }
+.crx_reg_captcha_input { width: 100px; margin-right: 8px; }
+.crx_reg_captcha {
+  display: inline-block;
+  width: 100px;
+  height: 30px;
+  vertical-align: middle;
+  border: 1px solid #cfcdc7;
+  border-radius: 2px;
+  background: #f7f9fc;
+  overflow: hidden;
+  cursor: pointer;
+}
+.crx_reg_captcha svg { display: block; width: 100%; height: 100%; }
+.crx_reg_captcha .crx_auth_captcha_loading {
+  display: block;
+  line-height: 30px;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+}
+.crx_reg_refresh {
+  width: 30px;
+  height: 30px;
+  margin-left: 6px;
+  padding: 0;
+  vertical-align: middle;
+  border: 1px solid #cfcdc7;
+  border-radius: 2px;
+  background: #fff;
+  color: #3b99fc;
+  font-size: 16px;
+  cursor: pointer;
+}
+.crx_reg_refresh:disabled { color: #b9c6d6; cursor: default; }
+
+.crx_reg_agree {
+  font-size: 12px;
+  color: #666;
+}
+.crx_reg_agree input { margin-right: 4px; vertical-align: -2px; }
+.crx_reg_agree a { color: #3b99fc; text-decoration: none; }
+.crx_reg_agree a:hover { text-decoration: underline; }
+
+.crx_reg_btnrow { padding: 12px 0 6px; text-align: center; }
+.crx_reg_btn {
+  width: 122px;
+  height: 30px;
+  line-height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #ff8000;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.crx_reg_btn:hover { background: rgba(255, 128, 0, 0.85); }
+.crx_reg_btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.crx_reg_login_link {
+  padding: 0 0 18px;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+}
+.crx_reg_login_link a { color: #3b99fc; text-decoration: none; }
+.crx_reg_login_link a:hover { text-decoration: underline; }
