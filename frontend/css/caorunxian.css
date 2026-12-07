@@ -4246,7 +4246,6 @@ table { border-collapse: collapse; border-spacing: 0; width: 100%; }
 .crx_oicon_place::before { content: "\e6b9"; }
 .crx_oicon_date::before { content: "\e6c1"; }
 .crx_oicon_qiehuan::before { content: "\e60d"; }
-.crx_oicon_swap::before { content: "\e8d4"; }
 .crx_oicon_search::before { content: "\e690"; }
 .crx_oicon_notice::before { content: "\e700"; }
 .crx_oicon_phone::before { content: "\e693"; }
@@ -6884,11 +6883,18 @@ body {
 }
 .crx_home_body .crx_query_radio input:checked::after { background: #3b99fc; }
 
-/* 交换按钮：改用官方 swap_horiz 双箭头字形 */
-.crx_home_body .crx_booking_swap .crx_oicon_swap {
-  font-family: "crx_iconfont" !important;
-  font-size: 16px;
-  line-height: 24px;
+/* 交换按钮：恢复原双箭头图标，并补上连接两条输入框的灰色折线 */
+.crx_home_body .crx_booking_at::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  right: 7px;
+  bottom: 15px;
+  left: 340px;
+  border: 1px solid #d9d9d9;
+  border-left: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* ---------- 顶部工具条：链接 57×40 与下拉箭头对齐官网 ---------- */
