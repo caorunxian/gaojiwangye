@@ -31,6 +31,23 @@
     crx_date_back.value = crx_util.dateStr(2);
   }
 
+  /* ---------- 点击日历图标打开原生日期选择器 ---------- */
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.crx_booking_ctrl .crx_oicon_date'),
+    function (icon) {
+      icon.addEventListener('click', function () {
+        var input = icon.parentNode.querySelector('input[type="date"]');
+        if (!input) return;
+        input.focus();
+        if (typeof input.showPicker === 'function') {
+          try { input.showPicker(); } catch (err) { input.click(); }
+        } else {
+          input.click();
+        }
+      });
+    }
+  );
+
   /* ---------- 最近搜索：localStorage 键 crx_search_history ---------- */
   function crx_read_history() {
     try {

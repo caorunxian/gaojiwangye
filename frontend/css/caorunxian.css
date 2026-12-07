@@ -5374,31 +5374,57 @@ body {
   line-height: 24px;
 }
 
-/* 学生 / 高铁动车：按官网 check.png 16×16 雪碧图绘制，避免整图缩放乱码 */
+/* 学生 / 高铁动车：纯 CSS 方框 + 对勾，保证未选时有清晰边框 */
 .crx_home_body .crx_booking_extra { gap: 60px; }
 .crx_home_body .crx_booking_check {
+  flex: 0 0 auto;
+  width: auto;
   display: inline-flex;
   align-items: center;
   gap: 0;
   color: #666;
   font-size: 13px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .crx_home_body .crx_booking_check input[type="checkbox"] {
   -webkit-appearance: none;
   appearance: none;
+  position: relative;
+  flex: 0 0 16px;
   width: 16px;
   height: 16px;
   margin: 0 0 0 10px;
   padding: 0;
-  border: 0;
-  background: transparent url("../images/official/check.png") no-repeat 0 0;
+  border: 1px solid #b8b8b8;
+  border-radius: 2px;
+  background: #fff;
   cursor: pointer;
   vertical-align: middle;
 }
+.crx_home_body .crx_booking_check input[type="checkbox"]:hover { border-color: #3b99fc; }
 .crx_home_body .crx_booking_check input[type="checkbox"]:checked {
-  background-position: -16px 0;
+  border-color: #3b99fc;
+  background: #3b99fc;
 }
+.crx_home_body .crx_booking_check input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.crx_home_body a.crx_mode_link { text-decoration: none; }
+.crx_home_body a.crx_mode_link:hover { color: #3b99fc; }
+.crx_home_body .crx_booking_ctrl .crx_oicon_date {
+  color: #999;
+  cursor: pointer;
+}
+.crx_home_body .crx_booking_ctrl .crx_oicon_date:hover { color: #3b99fc; }
 
 /* 返回顶部：官网样式，50×50 浅灰底 + 蓝色 20px 图标 */
 @font-face {
