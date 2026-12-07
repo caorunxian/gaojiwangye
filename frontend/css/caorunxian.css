@@ -6897,7 +6897,23 @@ body {
   z-index: 1;
 }
 
-/* ---------- 顶部工具条：链接 57×40 与下拉箭头对齐官网 ---------- */
+/* ---------- 顶部工具条：右侧 940×40，链接与下拉箭头对齐官网 ---------- */
+.crx_home_body .crx_topbar_inner {
+  justify-content: space-between;
+  gap: 0;
+}
+.crx_home_body .crx_header_right {
+  display: flex;
+  flex: 0 0 940px;
+  width: 940px;
+  height: 40px;
+  align-items: center;
+  justify-content: space-between;
+}
+.crx_home_body .crx_header_right .crx_topsearch {
+  flex: 0 0 300px;
+  margin: 0;
+}
 .crx_home_body .crx_toplinks {
   gap: 0;
   height: 40px;
@@ -6908,11 +6924,11 @@ body {
   height: 40px;
   align-items: center;
   padding: 0 8px;
-  color: #333;
+  color: #3b99fc;
   font-size: 14px;
 }
 .crx_home_body .crx_toplinks > a:hover,
-.crx_home_body .crx_toplinks .crx_header_user > a:hover { color: #3b99fc; }
+.crx_home_body .crx_toplinks .crx_header_user > a:hover { color: #2f8fe8; }
 .crx_home_body .crx_toplinks_sep { margin: 0; color: #dcdcdc; }
 .crx_home_body .crx_toplinks .crx_header_user {
   gap: 0;
@@ -6923,7 +6939,7 @@ body {
   width: 0;
   height: 0;
   margin-left: 6px;
-  border-top: 5px solid #b3b3b3;
+  border-top: 5px solid #3b99fc;
   border-right: 4.5px solid transparent;
   border-left: 4.5px solid transparent;
 }
