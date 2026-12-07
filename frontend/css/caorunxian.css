@@ -4246,6 +4246,7 @@ table { border-collapse: collapse; border-spacing: 0; width: 100%; }
 .crx_oicon_place::before { content: "\e6b9"; }
 .crx_oicon_date::before { content: "\e6c1"; }
 .crx_oicon_qiehuan::before { content: "\e60d"; }
+.crx_oicon_swap::before { content: "\e8d4"; }
 .crx_oicon_search::before { content: "\e690"; }
 .crx_oicon_notice::before { content: "\e700"; }
 .crx_oicon_phone::before { content: "\e693"; }
@@ -6882,3 +6883,10 @@ body {
   border: 2px solid #3b99fc;
 }
 .crx_home_body .crx_query_radio input:checked::after { background: #3b99fc; }
+
+/* 交换按钮：改用官方 swap_horiz 双箭头字形 */
+.crx_home_body .crx_booking_swap .crx_oicon_swap {
+  font-family: "crx_iconfont" !important;
+  font-size: 16px;
+  line-height: 24px;
+}
