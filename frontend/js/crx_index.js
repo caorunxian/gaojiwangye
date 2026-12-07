@@ -2,7 +2,7 @@
   姓名：【caorunxian】 | 学号：【24001010213】 |
   时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 
-  首页脚本：查询表单、站点联想、最近搜索、三栏公告、热门车次、返回顶部
+  首页脚本：查询表单、站点联想、最近搜索、三栏公告、返回顶部
   依赖：crx-api.js、crx-common.js（需先引入）
 */
 (function () {
@@ -298,46 +298,6 @@
   });
 
   crx_load_notice('latest');
-
-  /* ---------- 热门车次：2 行 × 3 列卡片 ---------- */
-  var CRX_TYPE_CLASS = {
-    G: 'crx_type_g', D: 'crx_type_d', C: 'crx_type_c',
-    Z: 'crx_type_z', T: 'crx_type_t', K: 'crx_type_k'
-  };
-
-  var crx_hot_list_el = document.getElementById('crx_hot_list');
-  if (crx_hot_list_el) {
-    CrxApi.trainHot().then(function (data) {
-      var list = (data && data.list) || [];
-      if (!list.length) {
-        crx_hot_list_el.innerHTML =
-          '<li class="crx_empty"><i class="crx_icon crx_icon_train"></i>暂无热门车次</li>';
-        return;
-      }
-      crx_hot_list_el.innerHTML = list.map(function (item) {
-        var typeClass = CRX_TYPE_CLASS[item.trainType] || 'crx_type_other';
-        return '<li class="crx_hot_card_li">' +
-          '<a class="crx_hot_card" href="detail.html?id=' + encodeURIComponent(item.id) + '">' +
-            '<div class="crx_hot_card_top">' +
-              '<span class="crx_train_type ' + typeClass + '">' + crx_esc(item.trainType) + '</span>' +
-              '<span class="crx_hot_card_no">' + crx_esc(item.trainNo) + '</span>' +
-              '<span class="crx_hot_card_route">' + crx_esc(item.fromName) + ' → ' + crx_esc(item.toName) + '</span>' +
-            '</div>' +
-            '<div class="crx_hot_card_mid">' +
-              '<span class="crx_hot_card_time">' + crx_esc(item.departTime) + '</span>' +
-              '<span class="crx_hot_card_price">' + crx_util.money(item.priceSecond) +
-                '<small>二等座</small></span>' +
-            '</div>' +
-            '<div class="crx_hot_card_sub">' + crx_esc(item.orderCount) + ' 人预订</div>' +
-          '</a>' +
-          '</li>';
-      }).join('');
-    }).catch(function (err) {
-      console.error('[首页] 热门车次加载失败', err);
-      crx_hot_list_el.innerHTML =
-        '<li class="crx_empty"><i class="crx_icon crx_icon_train"></i>暂无热门车次</li>';
-    });
-  }
 
   /* ---------- 顶部搜索（占位功能） ---------- */
   var crx_topsearch_input = document.getElementById('crx_topsearch_input');

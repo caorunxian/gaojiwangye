@@ -173,3 +173,9 @@
 提示词全文：
 
 > 你把车票页也高精度模仿一下 `https://kyfw.12306.cn/otn/leftTicket/init?linktypeid=dc` 链接是这个
+
+## 2026-12-07 16:20:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> `https://www.12306.cn/index/index.html`是官网首页，把我的那个模仿首页再次对比一下，我发现官网没有热门车次，给我删掉
