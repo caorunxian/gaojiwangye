@@ -53,3 +53,105 @@
 > 3、创建前端首页 index.html，包括姓名**、学号**、项目名称、项目类别（自选、模仿），所有完成的 html 页面的超链接。有 canvas 背景动画。主体是页面链接导航。页面美观。
 > 4、创建 readme.md，在根目录下，包括学号、姓名。
 > 学号是24001010213，姓名是caorunxian
+
+## 2026-11-30 14:40:00 | 大模型：GLM
+
+提示词全文：
+
+> （三）运行和查看项目。
+> 创建运行项目的 bat 文件，在根目录下。
+> （四）测试数据库链接（mysql 数据库需要）
+> 创建 database.html 页面，输入用户名，密码，链接数据库。数据库使用 mysql，成功和错误都有提示，用户名 root，密码 616881crx。
+> （五）完成科技新闻列表页面，新闻的数据存在数据库表里。网页显示后端接口链接和数据内容。
+> （六）完成图文列表，图片可以使用网络图片或创建图片，创建一个新的表，网页显示后端接口链接和数据内容。
+
+## 2026-11-30 14:41:10 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 让整个页面科幻一点，动画牛逼一点，现在看起来好低级好简单
+
+## 2026-11-30 14:55:46 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 先浏览文档，我们使用的是路径A对吧，那么我选的是12306
+> 先做第一步
+> 大作业1阶段任务：创建目录，创建规则，初始化项目，链接数据库和查看结果（网页）在iconfont目录选择图标并下载到frontend目录下的fonts目录，寻找合适的图片并下载到frontend目录的images目录下，注意图片名不要带汉字，尽量有意义。
+
+## 2026-12-03 22:38:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 按照你认为最好的方案执行，先做准备工作，真正到了最复杂关键的模仿构建先不做
+
+## 2026-12-07 11:12:26 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 在 Windows 上为课程项目实现 12306 车次列表页和车次详情页（原生 HTML+CSS+JS，禁止框架）。先读 AGENTS.md、frontend/index.html、frontend/css/caorunxian.css、frontend/js/crx-api.js、crx-common.js、crx_index.js 及 docs/report-imgs/design-list-1/2/3.png。
+> 需要创建/修改：新建 frontend/list.html、frontend/detail.html；在 caorunxian.css 末尾追加两页样式（保留已有内容）；新建 frontend/js/crx_list.js、crx_detail.js，页尾依次引 crx-api.js、crx-common.js、对应页面脚本；修改 index.html 蓝色导航「车票」href 为 list.html，页脚「帮助中心」保持 #。
+> 统一规则：类名、id、JS 变量/函数均以 crx_ 开头；文件头注释块含姓名、学号、时间 2026-12-07、大模型 DeepSeek-V4.1-Flash；零 CDN/在线资源；页脚含「课程作业 · 数据为模拟数据」；数据与错误必须 console.log/console.error；版心 1200px，复用 .crx_container 与 CSS 变量；每页只引 css/caorunxian.css。
+> 接口：GET /api/trains/list、/api/trains/detail?id=、/api/transfer/plan、/api/stations/list?kw=。
+> list.html：页头与 index.html 一致；紧凑查询条（出发地、到达地可联想、日期、橙色查询）；以 URL date 为基准的 7 天日期带；直达/中转换乘选项卡；车次类型复选框与出发时间/耗时/价格排序；直达结果表含车次徽标、出发到达站与时刻、历时、二等座/一等座价、余票、预订（跳 detail.html?id=）；中转最多 3 套方案并显示各段车次时刻、换乘次数、总耗时、总价，无方案空态；前端按 page/size=10 分页；翻页/筛选/排序/日期切换用 history.replaceState 更新 URL 并局部刷新；空态图标 +「没有找到符合条件的车次」+ 日期/站点建议；URL 保留 from/to/date/page/sort/type/tab 并在刷新后还原。
+> detail.html：页头页脚一致；读取 ?id=，无效或缺失显示「车次不存在或已下架」+ 返回列表；概要卡含车次号、车型、站点、时刻、历时、票价、余票；经停站表格（序号、站名（城市）、到达、出发、停留分钟）；二等座/一等座预订卡片；无 crx_token 跳 login.html?redirect=detail.html?id=当前id，已登录跳 booking.html?trainId=当前id&seatType=二等座/一等座；余票 0 时按钮禁用并显示「无票」。
+> 验证：node --check 两个新 JS；Invoke-RestMethod 确认车次列表、详情、中转接口 code=0；Invoke-WebRequest 确认 list.html、detail.html、caorunxian.css 均 200 且本地资源路径存在；不修改 backend、不删除文件、不创建额外文档；最后 250 字内报告。
+
+## 2026-12-07 11:30:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> /spec 开始吧，如果需要我提供什么请告诉我
+
+## 2026-12-07 11:40:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> /spec 你想要的车次原图已经在本文件夹下的官网原图里了
+> 我也把车次图附上了
+
+## 2026-12-07 11:50:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> /spec 你说的目前缺 车次列表页 的原站截图请问是哪里
+
+## 2026-12-07 12:00:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> /spec 如果目前不需要我提供1或告诉你你接着完成下一步
+> 附：开发文档.docx、12306网站模仿与实现-项目说明与开发规划.docx、高级网页设计I 三级项目实验指导书.docx
+> 严格按照评分标准规划
+
+## 2026-12-07 13:20:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 在官方原图文件夹下的
+> 作为对照参考，一定要照着这几个官方图去做
+> （附：官网原图\官网1.png、官网2.png、车次1.png、车次2.png、车次3.png）
+
+## 2026-12-07 12:39:51 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> 在 Windows 上改进课程作业项目 c:\Users\lenovo\Desktop\24001010213-曹润贤 的首页。用户认为对照项目 c:\Users\lenovo\Desktop\gaoji-213caorunxian\12306-clone 的首页更好，要求把对照项目用到的图片资源全部拷贝过来，并参照其首页升级我们的首页。后端 Express 已在 http://localhost:213 运行，不要停止/重启，不改后端。
+> 一、先看对照项目（只读，不要修改）：index.html、css/style.css、images、fonts、ziyuan，及用户截图。
+> 二、复制图片资源：新建 frontend\images\official\，复制 12306-clone\images 全部文件与 ziyuan 中 link02~05、zgtlwx、zgtlwb、gongan、download、public；fonts 复制到 frontend\fonts\official\。
+> 三、重做首页 frontend\index.html（保留现有功能与 ID）：Logo 改官方图片；6 张整幅轮播 + 左侧 420px 查询卡 + 6 个圆点，5 秒自动播放、悬停暂停、点击切换；服务入口改 svc-1~7 图片并用 line01 分隔；推广卡换官方插画；公告改三个 Tab + 两列列表，调用 /api/notices；热门车次保留；页脚友情链接与二维码换官方图片；新增右侧悬浮菜单。
+> 四、CSS 只追加官方图片资源首页升级分段。
+> 五、自测：node --check、接口 200/code=0、图片路径核对、无 http/CDN 外链、静态检查。不要 git 提交，不要动 .trae 与 backend。
+
+## 2026-12-07 12:21:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> （补录）看一下现有运行情况，给出本地访问地址、全部页面链接与测试账号
+
+## 2026-12-07 13:55:00 | 大模型：DeepSeek-V4.1-Flash
+
+提示词全文：
+
+> /spec `c:\Users\lenovo\Desktop\24001010213-曹润贤\12306网站模仿与实现-项目说明与开发规划.docx` `c:\Users\lenovo\Desktop\24001010213-曹润贤\高级网页设计I 三级项目实验指导书.docx` `c:\Users\lenovo\Desktop\24001010213-曹润贤\高级网页设计I 三级项目报告2026.doc` `c:\Users\lenovo\Desktop\24001010213-曹润贤\开发文档.docx`
+> 请再次浏览我做的全部内容尤其是评分细则
