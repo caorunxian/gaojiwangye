@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!--
+  姓名：【caorunxian】 | 学号：【24001010213】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 | 12306 管理后台 · caorunxian</title>
+  <link rel="stylesheet" href="../css/caorunxian.css">
+</head>
+<body class="crx_admin_body">
+
+  <div class="crx_admin_layout">
+    <!-- ===================== 左侧侧栏 ===================== -->
+    <aside class="crx_admin_side">
+      <a class="crx_admin_logo" href="index.html">
+        <i class="crx_icon crx_icon_train"></i>
+        <span>12306 管理后台</span>
+      </a>
+      <nav class="crx_admin_menu">
+        <a href="index.html" data-crx-nav="dashboard"><i class="crx_icon crx_icon_dashboard"></i><span>仪表盘</span></a>
+        <a href="trains.html" data-crx-nav="trains"><i class="crx_icon crx_icon_train"></i><span>车次管理</span></a>
+        <a href="orders.html" data-crx-nav="orders"><i class="crx_icon crx_icon_receipt"></i><span>订单管理</span></a>
+        <a href="users.html" data-crx-nav="users"><i class="crx_icon crx_icon_people"></i><span>用户管理</span></a>
+        <a href="notices.html" data-crx-nav="notices"><i class="crx_icon crx_icon_article"></i><span>公告管理</span></a>
+        <div class="crx_admin_menu_sep"></div>
+        <a href="../index.html"><i class="crx_icon crx_icon_global"></i><span>返回前台</span></a>
+        <a href="#" id="crx_admin_logout"><i class="crx_icon crx_icon_logout"></i><span>退出登录</span></a>
+      </nav>
+      <div class="crx_admin_side_note">课程作业 · 数据为模拟数据</div>
+    </aside>
+
+    <!-- ===================== 右侧主体 ===================== -->
+    <div class="crx_admin_main">
+      <header class="crx_admin_topbar">
+        <div class="crx_admin_crumb">
+          <a href="index.html">管理后台</a>
+          <i class="crx_icon crx_icon_chevron_right"></i>
+          <span>仪表盘</span>
+        </div>
+        <div class="crx_admin_topbar_user">
+          <i class="crx_icon crx_icon_person"></i>
+          <span id="crx_admin_user">加载中…</span>
+        </div>
+      </header>
+
+      <main class="crx_admin_content">
+        <div data-crx-admin-content>
+          <div class="crx_admin_page_head">
+            <div>
+              <h1 class="crx_admin_page_title">仪表盘</h1>
+              <p class="crx_admin_page_desc">今日运营概览与近 7 天订单、线路、席别数据分析</p>
+            </div>
+            <button type="button" class="crx_admin_btn crx_admin_btn_primary" id="crx_dash_refresh">
+              <i class="crx_icon crx_icon_refresh"></i>刷新数据
+            </button>
+          </div>
+
+          <!-- 汇总卡片 -->
+          <div class="crx_admin_cards">
+            <div class="crx_admin_card">
+              <div class="crx_admin_card_icon"><i class="crx_icon crx_icon_receipt"></i></div>
+              <div class="crx_admin_card_main">
+                <span class="crx_admin_card_label">今日订单</span>
+                <strong class="crx_admin_card_value crx_admin_value_loading" id="crx_stat_orders">加载中…</strong>
+              </div>
+            </div>
+            <div class="crx_admin_card">
+              <div class="crx_admin_card_icon crx_admin_card_icon_accent"><i class="crx_icon crx_icon_payments"></i></div>
+              <div class="crx_admin_card_main">
+                <span class="crx_admin_card_label">今日销售额</span>
+                <strong class="crx_admin_card_value crx_admin_value_loading" id="crx_stat_amount">加载中…</strong>
+              </div>
+            </div>
+            <div class="crx_admin_card">
+              <div class="crx_admin_card_icon crx_admin_card_icon_success"><i class="crx_icon crx_icon_train"></i></div>
+              <div class="crx_admin_card_main">
+                <span class="crx_admin_card_label">在售车次</span>
+                <strong class="crx_admin_card_value crx_admin_value_loading" id="crx_stat_trains">加载中…</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 图表 -->
+          <div class="crx_admin_charts">
+            <section class="crx_admin_panel crx_admin_chart_panel_full">
+              <div class="crx_admin_panel_head">
+                <h2 class="crx_admin_panel_title">近 7 天订单趋势</h2>
+                <span class="crx_admin_panel_sub">单位：单</span>
+              </div>
+              <div class="crx_chart" id="crx_chart_trend">
+                <div class="crx_chart_loading">图表加载中…</div>
+              </div>
+            </section>
+            <section class="crx_admin_panel">
+              <div class="crx_admin_panel_head">
+                <h2 class="crx_admin_panel_title">热门线路</h2>
+                <span class="crx_admin_panel_sub">订单数 Top 5</span>
+              </div>
+              <div class="crx_chart" id="crx_chart_routes">
+                <div class="crx_chart_loading">图表加载中…</div>
+              </div>
+            </section>
+            <section class="crx_admin_panel">
+              <div class="crx_admin_panel_head">
+                <h2 class="crx_admin_panel_title">席别占比</h2>
+                <span class="crx_admin_panel_sub">按订单数统计</span>
+              </div>
+              <div class="crx_chart" id="crx_chart_seats">
+                <div class="crx_chart_loading">图表加载中…</div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- 无管理员权限面板 -->
+        <div class="crx_403 crx_hide" id="crx_admin_403"></div>
+      </main>
+
+      <footer class="crx_admin_foot">课程作业 · 数据为模拟数据 · caorunxian 24001010213</footer>
+    </div>
+  </div>
+
+  <script src="../js/lib/echarts.min.js"></script>
+  <script src="../js/crx-api.js"></script>
+  <script src="../js/crx-common.js"></script>
+  <script src="../js/crx_admin.js"></script>
+  <script src="../js/crx_admin_dashboard.js"></script>
+</body>
+</html>

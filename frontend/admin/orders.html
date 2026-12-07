@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  姓名：【caorunxian】 | 学号：【24001010213】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单管理 | 12306 管理后台 · caorunxian</title>
+  <link rel="stylesheet" href="../css/caorunxian.css">
+</head>
+<body class="crx_admin_body">
+
+  <div class="crx_admin_layout">
+    <aside class="crx_admin_side">
+      <a class="crx_admin_logo" href="index.html">
+        <i class="crx_icon crx_icon_train"></i>
+        <span>12306 管理后台</span>
+      </a>
+      <nav class="crx_admin_menu">
+        <a href="index.html" data-crx-nav="dashboard"><i class="crx_icon crx_icon_dashboard"></i><span>仪表盘</span></a>
+        <a href="trains.html" data-crx-nav="trains"><i class="crx_icon crx_icon_train"></i><span>车次管理</span></a>
+        <a href="orders.html" data-crx-nav="orders"><i class="crx_icon crx_icon_receipt"></i><span>订单管理</span></a>
+        <a href="users.html" data-crx-nav="users"><i class="crx_icon crx_icon_people"></i><span>用户管理</span></a>
+        <a href="notices.html" data-crx-nav="notices"><i class="crx_icon crx_icon_article"></i><span>公告管理</span></a>
+        <div class="crx_admin_menu_sep"></div>
+        <a href="../index.html"><i class="crx_icon crx_icon_global"></i><span>返回前台</span></a>
+        <a href="#" id="crx_admin_logout"><i class="crx_icon crx_icon_logout"></i><span>退出登录</span></a>
+      </nav>
+      <div class="crx_admin_side_note">课程作业 · 数据为模拟数据</div>
+    </aside>
+
+    <div class="crx_admin_main">
+      <header class="crx_admin_topbar">
+        <div class="crx_admin_crumb">
+          <a href="index.html">管理后台</a>
+          <i class="crx_icon crx_icon_chevron_right"></i>
+          <span>订单管理</span>
+        </div>
+        <div class="crx_admin_topbar_user">
+          <i class="crx_icon crx_icon_person"></i>
+          <span id="crx_admin_user">加载中…</span>
+        </div>
+      </header>
+
+      <main class="crx_admin_content">
+        <div data-crx-admin-content>
+          <div class="crx_admin_page_head">
+            <div>
+              <h1 class="crx_admin_page_title">订单管理</h1>
+              <p class="crx_admin_page_desc">查询订单、调整订单状态与删除无效订单</p>
+            </div>
+          </div>
+
+          <div class="crx_admin_toolbar">
+            <form class="crx_admin_search" id="crx_order_search_form">
+              <input type="text" class="crx_input" id="crx_order_kw" placeholder="订单号 / 乘客 / 用户名 / 车次" autocomplete="off">
+              <select class="crx_select" id="crx_order_status">
+                <option value="">全部状态</option>
+                <option value="0">待支付</option>
+                <option value="1">已支付</option>
+                <option value="2">已取消</option>
+              </select>
+              <button type="submit" class="crx_admin_btn crx_admin_btn_primary">
+                <i class="crx_icon crx_icon_search"></i>查询
+              </button>
+            </form>
+            <div class="crx_admin_toolbar_right">
+              <button type="button" class="crx_admin_btn crx_admin_btn_accent" id="crx_order_add">
+                <i class="crx_icon crx_icon_add"></i>新增订单
+              </button>
+            </div>
+          </div>
+
+          <div class="crx_admin_table_wrap">
+            <table class="crx_table crx_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>订单号</th>
+                  <th>用户</th>
+                  <th>车次</th>
+                  <th>出发 → 到达</th>
+                  <th>乘车日期</th>
+                  <th>席别</th>
+                  <th>乘客</th>
+                  <th>金额</th>
+                  <th>状态</th>
+                  <th>下单时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="crx_order_tbody">
+                <tr><td colspan="12"><div class="crx_loading">订单加载中…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="crx_admin_pager_box" id="crx_order_pager"></div>
+
+          <!-- 新增订单弹窗模板：由 crx_admin_orders.js 读取后交给 CrxAdmin.modal 渲染 -->
+          <div class="crx_hide" id="crx_order_add_tpl">
+            <div class="crx_modal_grid">
+              <div class="crx_form_item">
+                <label class="crx_label"><span class="crx_required">*</span>车次</label>
+                <select class="crx_select" name="trainId">
+                  <option value="">车次加载中…</option>
+                </select>
+              </div>
+              <div class="crx_form_item">
+                <label class="crx_label"><span class="crx_required">*</span>用户</label>
+                <select class="crx_select" name="userId">
+                  <option value="">用户加载中…</option>
+                </select>
+              </div>
+              <div class="crx_form_item">
+                <label class="crx_label"><span class="crx_required">*</span>乘车日期</label>
+                <input type="date" class="crx_input" name="travelDate">
+              </div>
+              <div class="crx_form_item">
+                <label class="crx_label"><span class="crx_required">*</span>席别</label>
+                <select class="crx_select" name="seatType">
+                  <option value="二等座" selected>二等座</option>
+                  <option value="一等座">一等座</option>
+                </select>
+              </div>
+              <div class="crx_form_item">
+                <label class="crx_label"><span class="crx_required">*</span>乘客姓名</label>
+                <input type="text" class="crx_input" name="passengerName" maxlength="20" placeholder="如 张三">
+              </div>
+              <div class="crx_form_item">
+                <label class="crx_label">证件号（可选）</label>
+                <input type="text" class="crx_input" name="idCard" maxlength="18" placeholder="6-18 位数字或末位 X" autocomplete="off">
+              </div>
+            </div>
+            <p class="crx_helper">提交后会占用一张余票；证件号留空时按默认脱敏号码记录。</p>
+          </div>
+        </div>
+
+        <div class="crx_403 crx_hide" id="crx_admin_403"></div>
+      </main>
+
+      <footer class="crx_admin_foot">课程作业 · 数据为模拟数据 · caorunxian 24001010213</footer>
+    </div>
+  </div>
+
+  <script src="../js/crx-api.js"></script>
+  <script src="../js/crx-common.js"></script>
+  <script src="../js/crx_admin.js"></script>
+  <script src="../js/crx_admin_orders.js"></script>
+</body>
+</html>

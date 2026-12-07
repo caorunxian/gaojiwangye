@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!--
+  姓名：【caorunxian】 | 学号：【24001010213】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>车次管理 | 12306 管理后台 · caorunxian</title>
+  <link rel="stylesheet" href="../css/caorunxian.css">
+</head>
+<body class="crx_admin_body">
+
+  <div class="crx_admin_layout">
+    <aside class="crx_admin_side">
+      <a class="crx_admin_logo" href="index.html">
+        <i class="crx_icon crx_icon_train"></i>
+        <span>12306 管理后台</span>
+      </a>
+      <nav class="crx_admin_menu">
+        <a href="index.html" data-crx-nav="dashboard"><i class="crx_icon crx_icon_dashboard"></i><span>仪表盘</span></a>
+        <a href="trains.html" data-crx-nav="trains"><i class="crx_icon crx_icon_train"></i><span>车次管理</span></a>
+        <a href="orders.html" data-crx-nav="orders"><i class="crx_icon crx_icon_receipt"></i><span>订单管理</span></a>
+        <a href="users.html" data-crx-nav="users"><i class="crx_icon crx_icon_people"></i><span>用户管理</span></a>
+        <a href="notices.html" data-crx-nav="notices"><i class="crx_icon crx_icon_article"></i><span>公告管理</span></a>
+        <div class="crx_admin_menu_sep"></div>
+        <a href="../index.html"><i class="crx_icon crx_icon_global"></i><span>返回前台</span></a>
+        <a href="#" id="crx_admin_logout"><i class="crx_icon crx_icon_logout"></i><span>退出登录</span></a>
+      </nav>
+      <div class="crx_admin_side_note">课程作业 · 数据为模拟数据</div>
+    </aside>
+
+    <div class="crx_admin_main">
+      <header class="crx_admin_topbar">
+        <div class="crx_admin_crumb">
+          <a href="index.html">管理后台</a>
+          <i class="crx_icon crx_icon_chevron_right"></i>
+          <span>车次管理</span>
+        </div>
+        <div class="crx_admin_topbar_user">
+          <i class="crx_icon crx_icon_person"></i>
+          <span id="crx_admin_user">加载中…</span>
+        </div>
+      </header>
+
+      <main class="crx_admin_content">
+        <div data-crx-admin-content>
+          <div class="crx_admin_page_head">
+            <div>
+              <h1 class="crx_admin_page_title">车次管理</h1>
+              <p class="crx_admin_page_desc">维护列车基础信息、时刻、票价与余票，支持按车次号或站名检索</p>
+            </div>
+          </div>
+
+          <div class="crx_admin_toolbar">
+            <form class="crx_admin_search" id="crx_train_search_form">
+              <input type="text" class="crx_input" id="crx_train_kw" placeholder="车次号 / 站名" autocomplete="off">
+              <button type="submit" class="crx_admin_btn crx_admin_btn_primary">
+                <i class="crx_icon crx_icon_search"></i>查询
+              </button>
+            </form>
+            <div class="crx_admin_toolbar_right">
+              <button type="button" class="crx_admin_btn crx_admin_btn_accent" id="crx_train_add">
+                <i class="crx_icon crx_icon_add"></i>新增车次
+              </button>
+            </div>
+          </div>
+
+          <div class="crx_admin_table_wrap">
+            <table class="crx_table crx_admin_table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>车次号</th>
+                  <th>类型</th>
+                  <th>出发站 → 到达站</th>
+                  <th>出发 / 到达</th>
+                  <th>历时</th>
+                  <th>二等座 / 一等座</th>
+                  <th>余票 / 总数</th>
+                  <th>状态</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="crx_train_tbody">
+                <tr><td colspan="10"><div class="crx_loading">车次加载中…</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="crx_admin_pager_box" id="crx_train_pager"></div>
+        </div>
+
+        <div class="crx_403 crx_hide" id="crx_admin_403"></div>
+      </main>
+
+      <footer class="crx_admin_foot">课程作业 · 数据为模拟数据 · caorunxian 24001010213</footer>
+    </div>
+  </div>
+
+  <script src="../js/crx-api.js"></script>
+  <script src="../js/crx-common.js"></script>
+  <script src="../js/crx_admin.js"></script>
+  <script src="../js/crx_admin_trains.js"></script>
+</body>
+</html>
