@@ -6791,3 +6791,19 @@ body {
   line-height: 1.6;
 }
 .crx_meal_card .crx_btn { margin-top: 10px; }
+
+/* ---------- 推广卡：改为整图展示（590×160，文字已包含在图片内） ---------- */
+.crx_home_body .crx_promo_card {
+  display: block;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.crx_home_body .crx_promo_card::before { display: none; }
+.crx_home_body .crx_promo_card > img {
+  display: block;
+  width: 590px;
+  height: 160px;
+  max-width: none;
+  object-fit: cover;
+}
