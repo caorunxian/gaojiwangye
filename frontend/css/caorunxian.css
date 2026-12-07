@@ -6902,7 +6902,8 @@ body {
 .crx_home_body .crx_topbar_inner {
   width: 1200px;
   height: 80px;
-  padding: 0;
+  padding: 0 0 15px;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 0;
 }
@@ -6911,7 +6912,7 @@ body {
   flex: 0 0 940px;
   width: 940px;
   height: 40px;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
 }
 .crx_home_body .crx_header_right .crx_topsearch {
