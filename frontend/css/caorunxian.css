@@ -96,6 +96,7 @@
 .crx_icon_weather::before { content: "\e430"; }
 .crx_icon_gavel::before { content: "\e90e"; }
 .crx_icon_bank::before { content: "\e84f"; }
+.crx_icon_nav_arrow::before { content: "\e5cf"; }
 .crx_icon_headset::before { content: "\e311"; }
 .crx_icon_speed::before { content: "\e9e4"; }
 
@@ -6942,4 +6943,40 @@ body {
   border-top: 5px solid #3b99fc;
   border-right: 4.5px solid transparent;
   border-left: 4.5px solid transparent;
+}
+
+/* ---------- 主导航：每项 150×40，右侧 12×40 小箭头，悬停翻转向上 ---------- */
+.crx_home_body .crx_navbar .crx_container {
+  width: 1200px;
+  padding: 0;
+}
+.crx_home_body .crx_navbar_list li {
+  flex: 0 0 150px;
+  width: 150px;
+}
+.crx_home_body .crx_navbar_list a {
+  display: flex;
+  flex: 0 0 150px;
+  width: 150px;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.crx_home_body .crx_nav_arrow {
+  display: inline-flex;
+  width: 12px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: transform 0.2s ease;
+}
+.crx_home_body .crx_navbar_list a:hover .crx_nav_arrow { transform: rotate(180deg); }
+
+/* ---------- 轮播图：1200×450 居中，两侧露出浅蓝背景 ---------- */
+.crx_home_body .crx_hero_slides {
+  right: auto;
+  left: 50%;
+  width: 1200px;
+  transform: translateX(-50%);
 }
