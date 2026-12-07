@@ -96,7 +96,7 @@
 .crx_icon_weather::before { content: "\e430"; }
 .crx_icon_gavel::before { content: "\e90e"; }
 .crx_icon_bank::before { content: "\e84f"; }
-.crx_icon_nav_arrow::before { content: "\e5cf"; }
+.crx_icon_nav_arrow::before { content: "\e313"; }
 .crx_icon_headset::before { content: "\e311"; }
 .crx_icon_speed::before { content: "\e9e4"; }
 
@@ -6972,7 +6972,7 @@ body {
   height: 40px;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: 18px;
   transition: transform 0.2s ease;
 }
 .crx_home_body .crx_navbar_list a:hover .crx_nav_arrow { transform: rotate(180deg); }
