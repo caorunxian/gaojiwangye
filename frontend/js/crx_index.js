@@ -270,8 +270,7 @@
     '售票窗口购票',
     '互联网退票',
     '进出站',
-    '使用居民身份证直接检票乘车',
-    '学生优惠票'
+    '使用居民身份证直接检票乘车'
   ];
   var crx_notice_current = '';
 
@@ -295,7 +294,10 @@
     if (!crx_notice_list_left || !crx_notice_list_right) return;
     if (crx_notice_lists) crx_notice_lists.classList.remove('crx_hide');
     if (crx_notice_credit) crx_notice_credit.classList.remove('crx_show');
-    if (crx_notice_more) crx_notice_more.href = 'help.html';
+    if (crx_notice_more) {
+      crx_notice_more.href = 'help.html';
+      crx_notice_more.classList.remove('crx_hide');
+    }
     if (!list.length) {
       crx_notice_list_left.innerHTML = crx_notice_empty_html();
       crx_notice_list_right.innerHTML = '';
@@ -312,7 +314,10 @@
   function crx_show_credit() {
     if (crx_notice_lists) crx_notice_lists.classList.add('crx_hide');
     if (crx_notice_credit) crx_notice_credit.classList.add('crx_show');
-    if (crx_notice_more) crx_notice_more.href = 'help.html';
+    if (crx_notice_more) {
+      crx_notice_more.href = 'help.html';
+      crx_notice_more.classList.add('crx_hide');
+    }
   }
 
   function crx_load_notice(tabKey) {

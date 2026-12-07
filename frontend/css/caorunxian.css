@@ -94,6 +94,8 @@
 .crx_icon_shield::before { content: "\e8e8"; }
 .crx_icon_global::before { content: "\e80b"; }
 .crx_icon_weather::before { content: "\e430"; }
+.crx_icon_gavel::before { content: "\e90e"; }
+.crx_icon_bank::before { content: "\e84f"; }
 .crx_icon_headset::before { content: "\e311"; }
 .crx_icon_speed::before { content: "\e9e4"; }
 
@@ -5007,6 +5009,7 @@ body {
 .crx_home_body .crx_notice_tabs {
   display: flex;
   height: 40px;
+  margin-bottom: 5px;
   background: transparent;
   border-bottom: 0;
 }
@@ -5017,11 +5020,12 @@ body {
   margin-right: 10px;
   padding: 0;
   border: 0;
-  background: #efeff4;
-  color: #666;
+  background: #f0f0f0;
+  color: #333;
   font-size: 16px;
   font-weight: 400;
   line-height: 40px;
+  transition: none;
 }
 .crx_home_body .crx_notice_tabs .crx_notice_tab:last-child { margin-right: 0; }
 .crx_home_body .crx_notice_tabs .crx_notice_tab:hover { color: #3b99fc; }
@@ -5030,20 +5034,25 @@ body {
   color: #fff;
   font-weight: 400;
 }
+.crx_home_body .crx_notice_panel {
+  position: relative;
+  width: 1190px;
+  height: 216px;
+  border: 1px solid #dedede;
+  background: #fff;
+}
 .crx_home_body .crx_notice_lists {
   display: grid;
   grid-template-columns: 544px 544px;
   column-gap: 60px;
-  width: 1190px;
-  height: 221px;
-  padding: 20px 20px 0;
-  border: 1px solid #dedede;
-  border-bottom: 0;
-  background: #fff;
+  height: 100%;
+  padding: 5px 19px 0;
 }
 .crx_home_body .crx_notice_lists .crx_notice_list {
   min-height: 0;
+  margin: 0;
   padding: 0;
+  list-style: none;
 }
 .crx_home_body .crx_notice_lists .crx_notice_list li {
   display: flex;
@@ -5053,9 +5062,9 @@ body {
 }
 .crx_home_body .crx_notice_lists .crx_notice_list li::before {
   content: "";
-  flex: 0 0 4px;
-  width: 4px;
-  height: 4px;
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
   margin-right: 8px;
   background: #3b99fc;
 }
@@ -5063,7 +5072,7 @@ body {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: #333;
+  color: #666;
   font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -5073,23 +5082,22 @@ body {
   flex: 0 0 auto;
   margin-left: auto;
   color: #999;
-  font-size: 14px;
+  font-size: 13px;
   text-align: right;
 }
 .crx_home_body .crx_notice_more {
-  display: flex;
-  width: 1190px;
-  height: 36px;
-  align-items: center;
-  justify-content: center;
+  position: absolute;
+  right: 18px;
+  bottom: 6px;
+  display: block;
+  height: 18px;
   padding: 0;
-  border: 1px solid #dedede;
-  border-top: 0;
-  background: #fff;
+  border: 0;
+  background: transparent;
   color: #999;
-  font-size: 14px;
-  line-height: 36px;
-  text-align: center;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: right;
 }
 .crx_home_body .crx_notice_more:hover { color: #3b99fc; }
 
@@ -6563,39 +6571,54 @@ body {
 .crx_credit_board {
   display: none;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  min-height: 262px;
-  padding: 18px 30px 10px;
+  height: 100%;
+  padding-top: 8px;
 }
 .crx_credit_board.crx_show { display: grid; }
 .crx_credit_card {
-  border: 1px solid #e6ebf3;
+  position: relative;
+  min-width: 0;
   background: #fff;
 }
+.crx_credit_card + .crx_credit_card { border-left: 1px solid #eee; }
 .crx_credit_card h3 {
-  height: 42px;
-  border-bottom: 1px solid #e6ebf3;
-  background: #f5f8fd;
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 20px;
+  border-bottom: 1px solid #e5e5e5;
   color: #333;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 400;
-  line-height: 42px;
+  line-height: 44px;
   text-align: center;
 }
+.crx_credit_card h3 .crx_icon { color: #4a9df8; font-size: 16px; }
 .crx_credit_empty {
   display: flex;
-  height: 190px;
+  height: 130px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  color: #9aa6b8;
+  gap: 12px;
+  color: #999;
   font-size: 13px;
 }
 .crx_credit_empty .crx_icon {
   color: #c9dcf3;
-  font-size: 42px;
+  font-size: 44px;
 }
+.crx_credit_more {
+  position: absolute;
+  right: 18px;
+  bottom: 6px;
+  color: #999;
+  font-size: 12px;
+  line-height: 18px;
+}
+.crx_credit_more:hover { color: #3b99fc; }
 
 /* ===================== 首页查询卡：常用查询 / 订餐 ===================== */
 .crx_home_body .crx_booking_pane { width: 360px; }
