@@ -249,12 +249,22 @@
   /* ---------- 公告：三个页签 + 两列列表 ---------- */
   var crx_notice_list_left = document.getElementById('crx_notice_list_left');
   var crx_notice_list_right = document.getElementById('crx_notice_list_right');
+  var crx_notice_lists = document.getElementById('crx_notice_lists');
+  var crx_notice_credit = document.getElementById('crx_notice_credit');
+  var crx_notice_more = document.getElementById('crx_notice_more');
   var crx_notice_tab_btns = crx_util.qsa('[data-crx-notice-tab]');
-  var crx_notice_conf = {
-    latest: { category: '' },
-    faq: { category: '出行' },
-    credit: { category: '安全' }
-  };
+  var crx_faq_list = [
+    '实名制车票',
+    '互联网购票',
+    '随身携带品',
+    '丢失购票时使用的有效身份证件',
+    '广深港跨境列车',
+    '售票窗口购票',
+    '互联网退票',
+    '进出站',
+    '使用居民身份证直接检票乘车',
+    '学生优惠票'
+  ];
   var crx_notice_current = '';
 
   function crx_notice_loading_html() {
@@ -265,42 +275,61 @@
     return '<li class="crx_empty"><i class="crx_icon crx_icon_article"></i>暂无公告</li>';
   }
 
-  function crx_notice_item_html(item) {
-    var day = item.createdAt ? String(item.createdAt).slice(0, 10) : '';
+  function crx_notice_item_html(item, withDate) {
+    var day = withDate && item.createdAt ? String(item.createdAt).slice(0, 10) : '';
     return '<li>' +
       '<span class="crx_notice_title" title="' + crx_esc(item.title) + '">' + crx_esc(item.title) + '</span>' +
-      '<time>' + crx_esc(day) + '</time>' +
+      (withDate ? '<time>' + crx_esc(day) + '</time>' : '') +
       '</li>';
   }
 
-  function crx_render_notice(list) {
+  function crx_render_notice(list, withDate) {
     if (!crx_notice_list_left || !crx_notice_list_right) return;
+    if (crx_notice_lists) crx_notice_lists.classList.remove('crx_hide');
+    if (crx_notice_credit) crx_notice_credit.classList.remove('crx_show');
+    if (crx_notice_more) crx_notice_more.href = 'help.html';
     if (!list.length) {
       crx_notice_list_left.innerHTML = crx_notice_empty_html();
       crx_notice_list_right.innerHTML = '';
       return;
     }
-    // 左列前 5 条，右列第 6-10 条
-    crx_notice_list_left.innerHTML = list.slice(0, 5).map(crx_notice_item_html).join('');
-    crx_notice_list_right.innerHTML = list.slice(5, 10).map(crx_notice_item_html).join('');
+    crx_notice_list_left.innerHTML = list.slice(0, 5).map(function (item) {
+      return crx_notice_item_html(item, withDate);
+    }).join('');
+    crx_notice_list_right.innerHTML = list.slice(5, 10).map(function (item) {
+      return crx_notice_item_html(item, withDate);
+    }).join('');
+  }
+
+  function crx_show_credit() {
+    if (crx_notice_lists) crx_notice_lists.classList.add('crx_hide');
+    if (crx_notice_credit) crx_notice_credit.classList.add('crx_show');
+    if (crx_notice_more) crx_notice_more.href = 'help.html';
   }
 
   function crx_load_notice(tabKey) {
-    var conf = crx_notice_conf[tabKey] || crx_notice_conf.latest;
-    var params = { limit: 10 };
-    if (conf.category) params.category = conf.category;
     crx_notice_current = tabKey;
+    if (tabKey === 'faq') {
+      console.log('[首页] 常见问题使用本地问答数据，共 ' + crx_faq_list.length + ' 条');
+      crx_render_notice(crx_faq_list.map(function (title) { return { title: title }; }), false);
+      return;
+    }
+    if (tabKey === 'credit') {
+      console.log('[首页] 信用信息展示公示占位');
+      crx_show_credit();
+      return;
+    }
     if (crx_notice_list_left) crx_notice_list_left.innerHTML = crx_notice_loading_html();
     if (crx_notice_list_right) crx_notice_list_right.innerHTML = '';
-    CrxApi.request('/notices', { params: params }).then(function (data) {
+    CrxApi.request('/notices', { params: { limit: 10 } }).then(function (data) {
       if (crx_notice_current !== tabKey) return; // 只渲染当前页签
       var list = (data && data.list) || [];
       console.log('[首页] 公告「' + tabKey + '」加载完成，共 ' + list.length + ' 条', data);
-      crx_render_notice(list);
+      crx_render_notice(list, true);
     }).catch(function (err) {
       if (crx_notice_current !== tabKey) return;
       console.error('[首页] 公告「' + tabKey + '」加载失败', err);
-      crx_render_notice([]); // 失败显示空态，不白屏
+      crx_render_notice([], true); // 失败显示空态，不白屏
     });
   }
 
