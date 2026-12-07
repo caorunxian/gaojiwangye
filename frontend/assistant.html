@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  姓名：【caorunxian】 | 学号：【24001010213】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 行程助手 · caorunxian</title>
+  <link rel="stylesheet" href="css/caorunxian.css">
+</head>
+<body class="crx_page_body">
+
+  <!-- ===================== 顶部白色工具条 ===================== -->
+  <div class="crx_topbar">
+    <div class="crx_container crx_topbar_inner">
+      <a class="crx_brand" href="index.html" aria-label="中国铁路12306 首页">
+        <i class="crx_icon crx_icon_train"></i>
+        <span class="crx_brand_text">
+          <strong>中国铁路12306</strong>
+          <small>12306 CHINA RAILWAY</small>
+        </span>
+      </a>
+
+      <div class="crx_topsearch">
+        <input type="text" id="crx_topsearch_input" class="crx_topsearch_input"
+               placeholder="搜索车票、餐饮、常旅客、相关规章" autocomplete="off">
+        <button type="button" class="crx_topsearch_btn" id="crx_topsearch_btn" aria-label="搜索">
+          <i class="crx_icon crx_icon_search"></i>
+        </button>
+      </div>
+
+      <div class="crx_toplinks">
+        <a href="#">无障碍</a><span class="crx_toplinks_sep">|</span>
+        <a href="#">敬老版</a><span class="crx_toplinks_sep">|</span>
+        <a href="#">English</a><span class="crx_toplinks_sep">|</span>
+        <a href="profile.html">我的12306</a>
+        <div class="crx_header_user" id="crx_header_user">
+          <a href="login.html">登录</a>
+          <span class="crx_toplinks_sep">|</span>
+          <a href="register.html">注册</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 蓝色主导航 ===================== -->
+  <nav class="crx_navbar">
+    <div class="crx_container">
+      <ul class="crx_navbar_list">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="list.html">车票</a></li>
+        <li><a href="#">团购服务</a></li>
+        <li><a href="#">会员服务</a></li>
+        <li><a href="#">站车服务</a></li>
+        <li><a href="#">商旅服务</a></li>
+        <li><a href="help.html">出行指南</a></li>
+        <li><a href="transfer.html">信息查询</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== AI 行程助手主体 ===================== -->
+  <main class="crx_main crx_ticket_main crx_ai_main">
+    <div class="crx_container">
+
+      <div class="crx_crumb">
+        <a href="index.html">首页</a>
+        <i class="crx_icon crx_icon_chevron_right"></i>
+        <span>AI 行程助手</span>
+      </div>
+
+      <!-- 说明卡 -->
+      <section class="crx_ai_card crx_ai_intro">
+        <div class="crx_ai_intro_main">
+          <span class="crx_ai_intro_icon"><i class="crx_icon crx_icon_speed"></i></span>
+          <div>
+            <h1>一句话，帮你查票</h1>
+            <p>用日常语言描述出发站、到达站、日期与人数，系统会自动解析查询条件并推荐车次，没有直达时还会给出中转换乘方案。</p>
+          </div>
+        </div>
+        <div class="crx_ai_examples">
+          <span class="crx_ai_examples_label">试试这些说法：</span>
+          <button type="button" class="crx_ai_example" data-crx-example="明天上午从大连北到沈阳，两个人">明天上午从大连北到沈阳，两个人</button>
+          <button type="button" class="crx_ai_example" data-crx-example="后天从大连北到哈尔滨西，便宜点">后天从大连北到哈尔滨西，便宜点</button>
+          <button type="button" class="crx_ai_example" data-crx-example="周五从沈阳到大连北，赶时间">周五从沈阳到大连北，赶时间</button>
+          <button type="button" class="crx_ai_example" data-crx-example="从大连北到长春，不想换乘">从大连北到长春，不想换乘</button>
+        </div>
+      </section>
+
+      <!-- 输入区 -->
+      <section class="crx_ai_card crx_ai_inputcard">
+        <div class="crx_ai_input_head">
+          <h2>描述你的行程</h2>
+          <span>支持日期、时段、人数、车次类型与换乘偏好</span>
+        </div>
+        <textarea id="crx_ai_text" class="crx_textarea crx_ai_textarea" maxlength="200"
+                  placeholder="例如：明天上午从大连北到沈阳，两个人"></textarea>
+        <div class="crx_ai_input_bar">
+          <span class="crx_ai_counter" id="crx_ai_counter">0 / 200</span>
+          <button type="button" class="crx_btn crx_ai_submit" id="crx_ai_parse_btn">
+            <i class="crx_icon crx_icon_search"></i>
+            <span>智能解析</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 结果区 -->
+      <section class="crx_ai_result" id="crx_ai_result">
+        <div class="crx_ai_placeholder">
+          <i class="crx_icon crx_icon_speed"></i>
+          <p class="crx_ai_placeholder_title">等待你的行程描述</p>
+          <p class="crx_ai_placeholder_tip">输入后点击「智能解析」，即可查看识别结果与推荐车次</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer class="crx_footer">
+    <div class="crx_container">
+      <div class="crx_footer_links">
+        <a href="#">关于我们</a><span>|</span>
+        <a href="#">联系我们</a><span>|</span>
+        <a href="#">网站声明</a><span>|</span>
+        <a href="help.html">帮助中心</a><span>|</span>
+        <a href="transfer.html">中转接续</a><span>|</span>
+        <a href="assistant.html">AI 助手</a>
+      </div>
+      <p class="crx_footer_copy">Copyright © 2026 中国铁路12306 · 课程作业模仿练习，非官方站点</p>
+      <p class="crx_footer_note">课程作业 · 数据为模拟数据</p>
+    </div>
+  </footer>
+
+  <button type="button" id="crx_back_top" class="crx_back_top" aria-label="返回顶部">
+    <i class="crx_icon crx_icon_chevron_right"></i>
+  </button>
+
+  <script src="js/crx-api.js"></script>
+  <script src="js/crx-common.js"></script>
+  <script src="js/crx_assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!--
+  姓名：【caorunxian】 | 学号：【24001010213】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>账号注册 | caorunxian</title>
+  <link rel="stylesheet" href="css/caorunxian.css">
+</head>
+<body class="crx_page_body">
+
+  <!-- ===================== 顶部白色工具条 ===================== -->
+  <div class="crx_topbar">
+    <div class="crx_container crx_topbar_inner">
+      <a class="crx_brand" href="index.html" aria-label="中国铁路12306 首页">
+        <i class="crx_icon crx_icon_train"></i>
+        <span class="crx_brand_text">
+          <strong>中国铁路12306</strong>
+          <small>12306 CHINA RAILWAY</small>
+        </span>
+      </a>
+
+      <div class="crx_topsearch">
+        <input type="text" id="crx_topsearch_input" class="crx_topsearch_input"
+               placeholder="搜索车票、餐饮、常旅客、相关规章" autocomplete="off">
+        <button type="button" class="crx_topsearch_btn" id="crx_topsearch_btn" aria-label="搜索">
+          <i class="crx_icon crx_icon_search"></i>
+        </button>
+      </div>
+
+      <div class="crx_toplinks">
+        <a href="#">无障碍</a><span class="crx_toplinks_sep">|</span>
+        <a href="#">敬老版</a><span class="crx_toplinks_sep">|</span>
+        <a href="#">English</a><span class="crx_toplinks_sep">|</span>
+        <a href="profile.html">我的12306</a>
+        <div class="crx_header_user" id="crx_header_user">
+          <a href="login.html">登录</a>
+          <span class="crx_toplinks_sep">|</span>
+          <a href="register.html">注册</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 蓝色主导航 ===================== -->
+  <nav class="crx_navbar">
+    <div class="crx_container">
+      <ul class="crx_navbar_list">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="list.html">车票</a></li>
+        <li><a href="#">团购服务</a></li>
+        <li><a href="#">会员服务</a></li>
+        <li><a href="#">站车服务</a></li>
+        <li><a href="#">商旅服务</a></li>
+        <li><a href="help.html">出行指南</a></li>
+        <li><a href="transfer.html">信息查询</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== 注册主体 ===================== -->
+  <main class="crx_main crx_ticket_main">
+    <div class="crx_container">
+
+      <div class="crx_crumb">
+        <a href="index.html">首页</a>
+        <i class="crx_icon crx_icon_chevron_right"></i>
+        <span>注册</span>
+      </div>
+
+      <section class="crx_auth">
+        <div class="crx_auth_banner">
+          <div class="crx_auth_banner_inner">
+            <span class="crx_auth_badge">中国铁路 12306</span>
+            <h1>注册账号，开启旅程</h1>
+            <p class="crx_auth_slogan">注册后可预订车票、管理订单与常用联系人</p>
+            <ul class="crx_auth_points">
+              <li><i class="crx_icon crx_icon_check"></i> 极简注册，用户名与密码即可</li>
+              <li><i class="crx_icon crx_icon_check"></i> 注册成功自动登录，直达个人中心</li>
+              <li><i class="crx_icon crx_icon_check"></i> 个人信息仅用于课程作业演示</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="crx_auth_panel">
+          <div class="crx_auth_head">
+            <h2>账号注册</h2>
+            <p>请填写以下信息完成注册</p>
+          </div>
+
+          <div class="crx_auth_error" id="crx_register_error" role="alert">
+            <i class="crx_icon crx_icon_error"></i>
+            <span id="crx_register_error_text"></span>
+          </div>
+
+          <form class="crx_auth_form" id="crx_register_form" novalidate autocomplete="off">
+            <div class="crx_form_item">
+              <label class="crx_label" for="crx_register_username">
+                <span class="crx_required">*</span>用户名
+              </label>
+              <input type="text" class="crx_input" id="crx_register_username"
+                     maxlength="20" placeholder="3-20 位字母、数字或下划线">
+            </div>
+
+            <div class="crx_form_item">
+              <label class="crx_label" for="crx_register_nickname">昵称（选填）</label>
+              <input type="text" class="crx_input" id="crx_register_nickname"
+                     maxlength="20" placeholder="不填则默认与用户名相同">
+            </div>
+
+            <div class="crx_form_item">
+              <label class="crx_label" for="crx_register_password">
+                <span class="crx_required">*</span>密码
+              </label>
+              <input type="password" class="crx_input" id="crx_register_password"
+                     maxlength="32" placeholder="至少 6 位">
+            </div>
+
+            <div class="crx_form_item">
+              <label class="crx_label" for="crx_register_password2">
+                <span class="crx_required">*</span>确认密码
+              </label>
+              <input type="password" class="crx_input" id="crx_register_password2"
+                     maxlength="32" placeholder="请再次输入密码">
+            </div>
+
+            <div class="crx_form_item">
+              <label class="crx_label" for="crx_register_captcha_code">
+                <span class="crx_required">*</span>图形验证码
+              </label>
+              <div class="crx_auth_captcha_row">
+                <input type="text" class="crx_input" id="crx_register_captcha_code"
+                       maxlength="4" placeholder="不区分大小写">
+                <div class="crx_auth_captcha" id="crx_register_captcha" title="点击刷新验证码">
+                  <span class="crx_auth_captcha_loading">加载中…</span>
+                </div>
+                <button type="button" class="crx_auth_refresh" id="crx_register_captcha_refresh"
+                        title="刷新验证码" aria-label="刷新验证码">
+                  <i class="crx_icon crx_icon_refresh"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="crx_btn crx_btn_accent crx_btn_lg crx_btn_block crx_auth_submit"
+                    id="crx_register_submit">注 册</button>
+          </form>
+
+          <div class="crx_auth_extra">
+            <span class="crx_auth_tip">
+              <i class="crx_icon crx_icon_shield"></i> 课程作业站点，数据为模拟数据
+            </span>
+            <span>已有账号？<a href="login.html">去登录</a></span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer class="crx_footer">
+    <div class="crx_container">
+      <div class="crx_footer_links">
+        <a href="#">关于我们</a><span>|</span>
+        <a href="#">联系我们</a><span>|</span>
+        <a href="#">网站声明</a><span>|</span>
+        <a href="help.html">帮助中心</a><span>|</span>
+        <a href="transfer.html">中转接续</a><span>|</span>
+        <a href="assistant.html">AI 助手</a>
+      </div>
+      <p class="crx_footer_copy">Copyright © 2026 中国铁路12306 · 课程作业模仿练习，非官方站点</p>
+      <p class="crx_footer_note">课程作业 · 数据为模拟数据</p>
+    </div>
+  </footer>
+
+  <button type="button" id="crx_back_top" class="crx_back_top" aria-label="返回顶部">
+    <i class="crx_icon crx_icon_chevron_right"></i>
+  </button>
+
+  <script src="js/crx-api.js"></script>
+  <script src="js/crx-common.js"></script>
+  <script src="js/crx_register.js"></script>
+</body>
+</html>

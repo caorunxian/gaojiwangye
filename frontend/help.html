@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<!--
+  姓名：【caorunxian】 | 学号：【24001010213】 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>帮助中心 · caorunxian</title>
+  <link rel="stylesheet" href="css/caorunxian.css">
+</head>
+<body class="crx_page_body">
+
+  <!-- ===================== 顶部白色工具条 ===================== -->
+  <div class="crx_topbar">
+    <div class="crx_container crx_topbar_inner">
+      <a class="crx_brand" href="index.html" aria-label="中国铁路12306 首页">
+        <i class="crx_icon crx_icon_train"></i>
+        <span class="crx_brand_text">
+          <strong>中国铁路12306</strong>
+          <small>12306 CHINA RAILWAY</small>
+        </span>
+      </a>
+
+      <div class="crx_topsearch">
+        <input type="text" id="crx_topsearch_input" class="crx_topsearch_input"
+               placeholder="搜索车票、餐饮、常旅客、相关规章" autocomplete="off">
+        <button type="button" class="crx_topsearch_btn" id="crx_topsearch_btn" aria-label="搜索">
+          <i class="crx_icon crx_icon_search"></i>
+        </button>
+      </div>
+
+      <div class="crx_toplinks">
+        <a href="#">无障碍</a><span class="crx_toplinks_sep">|</span>
+        <a href="#">敬老版</a><span class="crx_toplinks_sep">|</span>
+        <a href="#">English</a><span class="crx_toplinks_sep">|</span>
+        <a href="profile.html">我的12306</a>
+        <div class="crx_header_user" id="crx_header_user">
+          <a href="login.html">登录</a>
+          <span class="crx_toplinks_sep">|</span>
+          <a href="register.html">注册</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 蓝色主导航 ===================== -->
+  <nav class="crx_navbar">
+    <div class="crx_container">
+      <ul class="crx_navbar_list">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="list.html">车票</a></li>
+        <li><a href="#">团购服务</a></li>
+        <li><a href="#">会员服务</a></li>
+        <li><a href="#">站车服务</a></li>
+        <li><a href="#">商旅服务</a></li>
+        <li><a href="help.html" class="crx_active">出行指南</a></li>
+        <li><a href="transfer.html">信息查询</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===================== 帮助中心主体 ===================== -->
+  <main class="crx_main crx_ticket_main crx_help_main">
+    <div class="crx_container">
+
+      <div class="crx_crumb">
+        <a href="index.html">首页</a>
+        <i class="crx_icon crx_icon_chevron_right"></i>
+        <span>帮助中心</span>
+      </div>
+
+      <!-- 小 Hero -->
+      <section class="crx_help_hero">
+        <div class="crx_help_hero_inner">
+          <p class="crx_help_hero_tag"><i class="crx_icon crx_icon_help"></i> 帮助中心</p>
+          <h1>购票、退改签与乘车问题一站解答</h1>
+          <p class="crx_help_hero_sub">课程作业模拟站点，以下规则与数据仅用于演示</p>
+        </div>
+      </section>
+
+      <!-- 四个快捷分类 -->
+      <div class="crx_help_cats">
+        <a class="crx_help_cat" href="#crx_help_buy">
+          <i class="crx_icon crx_icon_ticket"></i>
+          <span class="crx_help_cat_title">购票指南</span>
+          <span class="crx_help_cat_desc">实名制 · 预售期 · 学生票</span>
+        </a>
+        <a class="crx_help_cat" href="#crx_help_refund">
+          <i class="crx_icon crx_icon_receipt"></i>
+          <span class="crx_help_cat_title">退改签</span>
+          <span class="crx_help_cat_desc">退票 · 改签 · 手续费</span>
+        </a>
+        <a class="crx_help_cat" href="#crx_help_luggage">
+          <i class="crx_icon crx_icon_luggage"></i>
+          <span class="crx_help_cat_title">行李携带</span>
+          <span class="crx_help_cat_desc">免费重量 · 禁带物品</span>
+        </a>
+        <a class="crx_help_cat" href="#crx_help_ride">
+          <i class="crx_icon crx_icon_train"></i>
+          <span class="crx_help_cat_title">乘车出行</span>
+          <span class="crx_help_cat_desc">安检 · 检票 · 遗失物品</span>
+        </a>
+      </div>
+
+      <!-- 购票指南 -->
+      <section class="crx_help_section" id="crx_help_buy">
+        <div class="crx_help_section_head">
+          <i class="crx_icon crx_icon_ticket"></i>
+          <h2>购票指南</h2>
+        </div>
+        <ul class="crx_help_list">
+          <li><strong>实名制购票：</strong>购票、取票、进站均需使用本人有效身份证件，乘车人须与证件信息一致，不得冒用他人证件。</li>
+          <li><strong>预售期 15 天：</strong>车票预售期为 15 天（含乘车当天），每日按车站起售时间分批放票，请提前规划行程。</li>
+          <li><strong>学生票：</strong>全日制在校学生凭学生优惠卡可在寒暑假期间购买家庭至学校区间的优惠票，每年限购 4 次单程。</li>
+          <li><strong>儿童票：</strong>身高 1.2 米至 1.5 米的儿童可购买儿童优惠票；身高不足 1.2 米的儿童在一名成人陪同下可免费乘车。</li>
+        </ul>
+      </section>
+
+      <!-- 退改签规则 -->
+      <section class="crx_help_section" id="crx_help_refund">
+        <div class="crx_help_section_head">
+          <i class="crx_icon crx_icon_receipt"></i>
+          <h2>退改签规则</h2>
+        </div>
+        <ul class="crx_help_list">
+          <li><strong>开车前退票：</strong>开车前办理退票，开车后不予退票；已换取纸质车票的，需到车站窗口办理。</li>
+          <li><strong>改签一次：</strong>每张车票可办理一次改签，改签后不得再次改签，改签范围与余票情况以系统显示为准。</li>
+          <li><strong>手续费说明：</strong>开车前 8 天以上退票不收手续费；48 小时至 8 天收 5%；24 至 48 小时收 10%；24 小时以内收 20%。</li>
+          <li><strong>演示说明：</strong>以上手续费比例标注为“模拟数据，仅供课程演示”，实际以铁路部门公布规则为准。</li>
+        </ul>
+      </section>
+
+      <!-- 行李携带 -->
+      <section class="crx_help_section" id="crx_help_luggage">
+        <div class="crx_help_section_head">
+          <i class="crx_icon crx_icon_luggage"></i>
+          <h2>行李携带</h2>
+        </div>
+        <ul class="crx_help_list">
+          <li><strong>免费重量：</strong>成人旅客免费携带品重量为 20 千克，儿童（含免费乘车儿童）为 10 千克，外交人员为 35 千克。</li>
+          <li><strong>尺寸限制：</strong>每件物品外部尺寸长、宽、高之和不超过 160 厘米，杆状物品不超过 200 厘米，重量不超过 20 千克。</li>
+          <li><strong>禁带物品：</strong>易燃易爆品、管制刀具、剧毒腐蚀性物品、活体动物（导盲犬除外）等禁止携带进站上车。</li>
+          <li><strong>超重处理：</strong>超过免费重量的物品应办理托运；车站可提供行李寄存与托运咨询服务，费用按实际重量计算。</li>
+        </ul>
+      </section>
+
+      <!-- 乘车出行 -->
+      <section class="crx_help_section" id="crx_help_ride">
+        <div class="crx_help_section_head">
+          <i class="crx_icon crx_icon_train"></i>
+          <h2>乘车出行</h2>
+        </div>
+        <ul class="crx_help_list">
+          <li><strong>进站安检：</strong>请提前到达车站，配合工作人员完成实名制验证与安全检查，液体物品需接受开瓶检查。</li>
+          <li><strong>检票时间：</strong>车站一般在开车前 15 至 20 分钟开始检票，开车前 5 分钟停止检票，请留意车站广播与电子屏提示。</li>
+          <li><strong>遗失物品：</strong>在车站或列车上遗失物品，可通过 12306 客服或车站服务台登记查询，找回后凭有效证件领取。</li>
+          <li><strong>温馨提示：</strong>站台候车请站在安全线以内，先下后上，照顾好随行老人与儿童，保管好随身财物。</li>
+        </ul>
+      </section>
+
+      <!-- 常见问题 -->
+      <section class="crx_help_section crx_help_faq" id="crx_help_faq">
+        <div class="crx_help_section_head">
+          <i class="crx_icon crx_icon_help"></i>
+          <h2>常见问题</h2>
+        </div>
+        <div class="crx_help_faq_list">
+
+          <div class="crx_help_faq_item">
+            <button type="button" class="crx_help_faq_q" aria-expanded="false">
+              <span>车票预售期是多久？什么时候放票？</span>
+              <i class="crx_icon crx_icon_expand"></i>
+            </button>
+            <div class="crx_help_faq_a">
+              <p>当前车票预售期为 15 天（含乘车当天）。不同车站起售时间不同，一般为每日 8:00 至 18:00 之间的整点或半点，可在查询页面查看具体起售时间。</p>
+            </div>
+          </div>
+
+          <div class="crx_help_faq_item">
+            <button type="button" class="crx_help_faq_q" aria-expanded="false">
+              <span>儿童乘车需要买票吗？</span>
+              <i class="crx_icon crx_icon_expand"></i>
+            </button>
+            <div class="crx_help_faq_a">
+              <p>身高不足 1.2 米的儿童在一名成人旅客陪同下可免费乘车，不单独占座；身高 1.2 米至 1.5 米的儿童应购买儿童优惠票；超过 1.5 米应购买全价票。</p>
+            </div>
+          </div>
+
+          <div class="crx_help_faq_item">
+            <button type="button" class="crx_help_faq_q" aria-expanded="false">
+              <span>忘记带身份证还能乘车吗？</span>
+              <i class="crx_icon crx_icon_expand"></i>
+            </button>
+            <div class="crx_help_faq_a">
+              <p>可在车站公安制证窗口或自助终端办理临时乘车身份证明，凭临时证明完成实名制验证与检票。建议出行前检查证件，避免耽误行程。</p>
+            </div>
+          </div>
+
+          <div class="crx_help_faq_item">
+            <button type="button" class="crx_help_faq_q" aria-expanded="false">
+              <span>退票手续费如何计算？</span>
+              <i class="crx_icon crx_icon_expand"></i>
+            </button>
+            <div class="crx_help_faq_a">
+              <p>开车前 8 天以上退票不收手续费；48 小时至 8 天按票价 5% 计收；24 至 48 小时按 10% 计收；24 小时以内按 20% 计收。本页比例为模拟数据，仅供课程演示。</p>
+            </div>
+          </div>
+
+          <div class="crx_help_faq_item">
+            <button type="button" class="crx_help_faq_q" aria-expanded="false">
+              <span>可以携带宠物上车吗？</span>
+              <i class="crx_icon crx_icon_expand"></i>
+            </button>
+            <div class="crx_help_faq_a">
+              <p>除导盲犬外，活体动物不得带入车站和列车。需要运输的宠物可咨询车站行李托运窗口，按要求办理托运手续并准备检疫证明。</p>
+            </div>
+          </div>
+
+          <div class="crx_help_faq_item">
+            <button type="button" class="crx_help_faq_q" aria-expanded="false">
+              <span>在车站或车上遗失物品怎么办？</span>
+              <i class="crx_icon crx_icon_expand"></i>
+            </button>
+            <div class="crx_help_faq_a">
+              <p>可拨打 12306 客服电话或在 12306 客户端提交遗失物品登记，也可向车站服务台、列车工作人员求助。物品找回后凭有效身份证件到指定地点领取。</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 客服卡片 -->
+      <section class="crx_help_service">
+        <div class="crx_help_service_main">
+          <span class="crx_help_service_icon"><i class="crx_icon crx_icon_headset"></i></span>
+          <div>
+            <h2>客服中心</h2>
+            <p>服务时间：每日 7:00 - 23:00（节假日不休）</p>
+          </div>
+        </div>
+        <div class="crx_help_service_items">
+          <a class="crx_help_service_item" href="tel:010-12306">
+            <i class="crx_icon crx_icon_mobile"></i>
+            <span>010-12306</span>
+          </a>
+          <a class="crx_help_service_item" href="#">
+            <i class="crx_icon crx_icon_service"></i>
+            <span>在线客服</span>
+          </a>
+          <span class="crx_help_service_item">
+            <i class="crx_icon crx_icon_clock"></i>
+            <span>7:00 - 23:00</span>
+          </span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== 页脚 ===================== -->
+  <footer class="crx_footer">
+    <div class="crx_container">
+      <div class="crx_footer_links">
+        <a href="#">关于我们</a><span>|</span>
+        <a href="#">联系我们</a><span>|</span>
+        <a href="#">网站声明</a><span>|</span>
+        <a href="help.html">帮助中心</a><span>|</span>
+        <a href="transfer.html">中转接续</a><span>|</span>
+        <a href="assistant.html">AI 助手</a>
+      </div>
+      <p class="crx_footer_copy">Copyright © 2026 中国铁路12306 · 课程作业模仿练习，非官方站点</p>
+      <p class="crx_footer_note">课程作业 · 数据为模拟数据</p>
+    </div>
+  </footer>
+
+  <button type="button" id="crx_back_top" class="crx_back_top" aria-label="返回顶部">
+    <i class="crx_icon crx_icon_chevron_right"></i>
+  </button>
+
+  <script src="js/crx-api.js"></script>
+  <script src="js/crx-common.js"></script>
+  <script src="js/crx_help.js"></script>
+</body>
+</html>
