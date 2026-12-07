@@ -23,6 +23,68 @@
   var crx_captcha_key = '';
   var crx_cooldown_timer = null;
 
+  /* ============ 背景轮播与登录方式切换 ============ */
+  var crx_slides = document.querySelectorAll('.crx_login_slide');
+  var crx_dots = document.querySelectorAll('#crx_login_dots li');
+  var crx_slide_index = 0;
+  var crx_slide_timer = null;
+
+  function crx_show_slide(index) {
+    if (!crx_slides.length) return;
+    crx_slide_index = (index + crx_slides.length) % crx_slides.length;
+    for (var i = 0; i < crx_slides.length; i++) {
+      crx_slides[i].classList.toggle('is_on', i === crx_slide_index);
+    }
+    for (var j = 0; j < crx_dots.length; j++) {
+      crx_dots[j].classList.toggle('is_on', j === crx_slide_index);
+    }
+  }
+
+  function crx_start_slides() {
+    if (crx_slides.length < 2) return;
+    if (crx_slide_timer) clearInterval(crx_slide_timer);
+    crx_slide_timer = setInterval(function () {
+      crx_show_slide(crx_slide_index + 1);
+    }, 5000);
+  }
+
+  function crx_init_slides() {
+    for (var i = 0; i < crx_dots.length; i++) {
+      (function (index) {
+        crx_dots[index].addEventListener('click', function () {
+          crx_show_slide(index);
+          crx_start_slides();
+        });
+      })(i);
+    }
+    var crx_stage = document.querySelector('.crx_login_stage');
+    if (crx_stage) {
+      crx_stage.addEventListener('mouseenter', function () {
+        if (crx_slide_timer) clearInterval(crx_slide_timer);
+      });
+      crx_stage.addEventListener('mouseleave', crx_start_slides);
+    }
+    crx_start_slides();
+  }
+
+  function crx_init_tabs() {
+    var crx_tabs = document.querySelectorAll('#crx_login_tabs li');
+    var crx_pane_account = document.getElementById('crx_login_pane_account');
+    var crx_pane_qr = document.getElementById('crx_login_pane_qr');
+    for (var i = 0; i < crx_tabs.length; i++) {
+      (function (tab) {
+        tab.addEventListener('click', function () {
+          var pane = tab.getAttribute('data-pane');
+          for (var j = 0; j < crx_tabs.length; j++) {
+            crx_tabs[j].classList.toggle('is_on', crx_tabs[j] === tab);
+          }
+          if (crx_pane_account) crx_pane_account.hidden = pane !== 'account';
+          if (crx_pane_qr) crx_pane_qr.hidden = pane !== 'qr';
+        });
+      })(crx_tabs[i]);
+    }
+  }
+
   /* ============ 提示与跳转 ============ */
   function crx_show_error(message) {
     if (!crx_error_box || !crx_error_text) return;
@@ -149,7 +211,7 @@
       if (crx_submit_btn) {
         crx_submit_btn.disabled = false;
         crx_submit_btn.classList.remove('crx_btn_loading');
-        crx_submit_btn.textContent = '登 录';
+        crx_submit_btn.textContent = '立即登录';
       }
     });
   }
@@ -166,6 +228,8 @@
     }
 
     crx_load_captcha(false);
+    crx_init_slides();
+    crx_init_tabs();
 
     if (crx_captcha_box) crx_captcha_box.addEventListener('click', crx_try_refresh_captcha);
     if (crx_refresh_btn) crx_refresh_btn.addEventListener('click', crx_try_refresh_captcha);
