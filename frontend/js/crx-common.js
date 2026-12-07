@@ -124,10 +124,26 @@
     });
   }
 
+  /* ============ AI 助手悬浮入口 ============ */
+  function initAiFab() {
+    if (/assistant\.html$/i.test(location.pathname)) return;
+    if (document.querySelector('.crx_ai_fab')) return;
+    var a = document.createElement('a');
+    a.className = 'crx_ai_fab';
+    a.href = 'assistant.html';
+    a.setAttribute('aria-label', 'AI 行程助手');
+    a.innerHTML =
+      '<span class="crx_ai_fab_text">AI</span>' +
+      '<span class="crx_ai_fab_sub">助手</span>' +
+      '<span class="crx_ai_fab_label">AI 行程助手 · 一句话查票</span>';
+    document.body.appendChild(a);
+  }
+
   /* ============ 初始化 ============ */
   function init() {
     initHeaderUser();
     initBackTop();
+    initAiFab();
   }
 
   if (document.readyState === 'loading') {

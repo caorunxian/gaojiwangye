@@ -27,6 +27,12 @@
     Z: 'crx_type_z', T: 'crx_type_t', K: 'crx_type_k'
   };
   var CRX_PLAN_NAMES = ['方案一', '方案二', '方案三'];
+  var CRX_AI_FALLBACK = [
+    '明天上午从大连北到沈阳，两个人',
+    '后天从大连北到哈尔滨西，便宜点',
+    '周五从沈阳到大连北，赶时间',
+    '明天从北京南到上海虹桥，一个人'
+  ];
 
   var crx_el = {
     text: document.getElementById('crx_ai_text'),
@@ -66,6 +72,22 @@
     crx_el.btn.disabled = loading;
     var label = crx_el.btn.querySelector('span');
     if (label) label.textContent = loading ? '解析中…' : '智能解析';
+  }
+
+  function crx_no_plan_html(intent) {
+    var chips = CRX_AI_FALLBACK.map(function (text) {
+      return '<button type="button" class="crx_ai_try_chip" data-crx-ai-example="' +
+        crx_esc(text) + '">' + crx_esc(text) + '</button>';
+    }).join('');
+    return '<div class="crx_empty crx_ai_empty">' +
+      '<i class="crx_icon crx_icon_train"></i>' +
+      '<p class="crx_empty_title">' +
+        crx_esc(intent.from || '') + ' → ' + crx_esc(intent.to || '') +
+        ' 暂无直达或中转方案</p>' +
+      '<p class="crx_empty_tip">可以更换日期或车站，也可以直接试下面这些有数据的行程：</p>' +
+      '<div class="crx_ai_try_chips">' + chips + '</div>' +
+      '<button type="button" class="crx_btn crx_btn_ghost" data-crx-ai-retry="query">重新查询</button>' +
+      '</div>';
   }
 
   function crx_update_counter() {
@@ -118,7 +140,7 @@
 
   /* ---------- 车次列表 ---------- */
   function crx_trains_html(list, intent) {
-    var cards = list.slice(0, 5).map(function (item) {
+    var cards = list.map(function (item) {
       var left = Number(item.seatLeft) || 0;
       var seat = left > 0
         ? '<span class="crx_ai_train_seat">余票 ' + left + ' 张</span>'
@@ -148,7 +170,7 @@
 
     return '<div class="crx_ai_body_head">' +
       '<span class="crx_ai_body_title"><i class="crx_icon crx_icon_train"></i> 为你找到 ' +
-        list.slice(0, 5).length + ' 趟车次</span>' +
+        list.length + ' 趟车次</span>' +
       '<span class="crx_ai_body_sub">' + crx_esc(intent.from) + ' → ' + crx_esc(intent.to) + '</span>' +
       '</div>' +
       '<div class="crx_ai_trains">' + cards + '</div>';
@@ -182,8 +204,7 @@
       console.log('[AI 助手] 中转方案返回数据', data);
       var plans = (data && data.plans) || [];
       if (!plans.length) {
-        body.innerHTML = crx_empty_html('train', '未找到直达车次，也没有可行中转方案',
-          '建议更换出发 / 到达车站或调整出行日期后重试', 'query', '重新查询');
+        body.innerHTML = crx_no_plan_html(intent);
         return;
       }
       body.innerHTML = crx_transfer_html(plans, intent);
@@ -205,17 +226,12 @@
       to: intent.to,
       type: type,
       page: 1,
-      size: 5
+      size: 8
     }).then(function (data) {
       console.log('[AI 助手] 车次查询返回数据', data);
       var list = (data && data.list) || [];
       if (!list.length) {
-        if (intent.needTransferPlan) {
-          crx_query_transfer(intent, body);
-          return;
-        }
-        body.innerHTML = crx_empty_html('train', '未找到符合条件的直达车次',
-          '可以尝试放宽车次类型或更换出行日期', 'query', '重新查询');
+        crx_query_transfer(intent, body);
         return;
       }
       body.innerHTML = crx_trains_html(list, intent);
@@ -290,6 +306,13 @@
   });
 
   crx_el.result.addEventListener('click', function (e) {
+    var ex = e.target.closest ? e.target.closest('[data-crx-ai-example]') : null;
+    if (ex) {
+      crx_el.text.value = ex.getAttribute('data-crx-ai-example');
+      crx_update_counter();
+      crx_parse();
+      return;
+    }
     var btn = e.target.closest ? e.target.closest('[data-crx-ai-retry]') : null;
     if (!btn) return;
     var action = btn.getAttribute('data-crx-ai-retry');

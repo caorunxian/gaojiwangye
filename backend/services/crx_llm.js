@@ -48,19 +48,22 @@ function crx_rule_parse(text) {
   if (pair) {
     intent.from = crx_find_station(pair[1], names) || '';
     intent.to = crx_find_station(pair[2], names) || '';
-  }
-  if (!intent.from || !intent.to) {
+  } else {
     const found = [];
     names.forEach(function (n) {
       const idx = text.indexOf(n);
       if (idx >= 0) found.push({ name: n, idx: idx });
     });
-    found.sort(function (a, b) { return a.idx - b.idx; });
-    if (!intent.from && found[0]) intent.from = found[0].name;
-    if (!intent.to) {
-      const other = found.filter(function (x) { return x.name !== intent.from; })[0];
-      if (other) intent.to = other.name;
-    }
+    found.sort(function (a, b) { return a.idx - b.idx || b.name.length - a.name.length; });
+    const picked = [];
+    found.forEach(function (f) {
+      const overlap = picked.some(function (p) {
+        return f.idx < p.idx + p.name.length && p.idx < f.idx + f.name.length;
+      });
+      if (!overlap) picked.push(f);
+    });
+    if (!intent.from && picked[0]) intent.from = picked[0].name;
+    if (!intent.to && picked[1]) intent.to = picked[1].name;
   }
 
   const today = new Date();
@@ -107,9 +110,19 @@ function crx_rule_parse(text) {
     intent.prefer.weight.transfer = 0.2;
   }
 
-  if (!intent.from || !intent.to) {
+  intent.needTransferPlan = intent.prefer.transfer !== 'none';
+
+  if (pair && (!intent.from || !intent.to)) {
+    const unknown = (!intent.from ? pair[1] : pair[2]).trim();
+    intent.needClarify = true;
+    intent.clarifyQuestion = '暂未收录“' + unknown + '”站，试试：大连北→沈阳、大连北→哈尔滨西、北京南→上海虹桥。';
+  } else if (!intent.from || !intent.to) {
     intent.needClarify = true;
     intent.clarifyQuestion = !intent.from ? '请补充出发站，例如“从大连北到沈阳”。' : '请补充到达站。';
+  }
+  if (intent.from && intent.to && intent.from === intent.to) {
+    intent.needClarify = true;
+    intent.clarifyQuestion = '出发站和到达站相同，请更换其中一个车站。';
   }
   return intent;
 }
