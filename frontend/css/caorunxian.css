@@ -5508,14 +5508,6 @@ body {
   height: 50px;
   border: 0;
 }
-.crx_login_header .crx_login_logo.crx_brand {
-  display: flex;
-  align-items: center;
-  width: auto;
-  min-width: 200px;
-  gap: 10px;
-}
-.crx_login_header .crx_login_logo .crx_brand_text strong { font-size: 20px; }
 .crx_login_welcome {
   float: left;
   height: 80px;
