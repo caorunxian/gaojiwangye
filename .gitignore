@@ -2,3 +2,14 @@ node_modules/
 .env
 *.log
 .trae-html-share-packages/
+*.db-wal
+*.db-shm
+*.db-journal
+~$*
+.DS_Store
+Thumbs.db
+.trae/
+.screenshots/
+node_modules_broken_*/
+*.bak.json
+docs/course/dev-notes.docx
