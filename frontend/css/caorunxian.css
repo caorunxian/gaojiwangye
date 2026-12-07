@@ -6900,6 +6900,9 @@ body {
 
 /* ---------- 顶部工具条：右侧 940×40，链接与下拉箭头对齐官网 ---------- */
 .crx_home_body .crx_topbar_inner {
+  width: 1200px;
+  height: 120px;
+  padding: 0;
   justify-content: space-between;
   gap: 0;
 }
@@ -6924,12 +6927,13 @@ body {
   display: inline-flex;
   height: 40px;
   align-items: center;
-  padding: 0 8px;
+  padding: 0 10.5px;
   color: #3b99fc;
-  font-size: 14px;
+  font-size: 12px;
 }
 .crx_home_body .crx_toplinks > a:hover,
 .crx_home_body .crx_toplinks .crx_header_user > a:hover { color: #2f8fe8; }
+.crx_home_body .crx_toplinks .crx_header_user > a { color: #333; }
 .crx_home_body .crx_toplinks_sep { margin: 0; color: #dcdcdc; }
 .crx_home_body .crx_toplinks .crx_header_user {
   gap: 0;
@@ -6940,7 +6944,7 @@ body {
   width: 0;
   height: 0;
   margin-left: 6px;
-  border-top: 5px solid #3b99fc;
+  border-top: 5px solid #9cc8f5;
   border-right: 4.5px solid transparent;
   border-left: 4.5px solid transparent;
 }
