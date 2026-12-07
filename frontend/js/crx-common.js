@@ -89,8 +89,12 @@
     if (!token) return;
 
     CrxApi.profile().then(function (user) {
+      var crx_admin_entry = user.role === 'admin'
+        ? '<a href="admin/index.html" class="crx_btn crx_btn_primary crx_btn_sm crx_header_admin">后台管理</a>'
+        : '';
       box.innerHTML =
         '<span><i class="crx_icon crx_icon_person"></i> ' + CrxUtil.escapeHtml(user.nickname) + '</span>' +
+        crx_admin_entry +
         '<a href="profile.html" class="crx_btn crx_btn_ghost crx_btn_sm">个人中心</a>' +
         '<a href="javascript:;" class="crx_btn crx_btn_ghost crx_btn_sm" id="crx_logout">退出</a>';
       var out = document.getElementById('crx_logout');
