@@ -401,6 +401,7 @@
             '<small>' + crx_esc(crx_next_day_flag(item.departTime, item.arriveTime)) + '</small></span></td>' +
         '<td class="crx_cell_duration">' + crx_esc(crx_util.duration(item.durationMin)) + '</td>' +
         crx_dash_cell() + // 商务座 特等座
+        crx_dash_cell() + // 优选 一等座
         crx_seat_cell(item.priceFirst, left) + // 一等座
         crx_seat_cell(item.priceSecond, left) + // 二等座
         crx_dash_cell() + // 高级软卧
@@ -452,11 +453,12 @@
             '<th>出发站<br>到达站</th>' +
             '<th>出发时间<br>到达时间</th>' +
             '<th>历时</th>' +
-            '<th>商务座<br>特等座</th>' +
+            '<th>商务座</th>' +
+            '<th>优选一等</th>' +
             '<th>一等座</th>' +
             '<th>二等座</th>' +
             '<th>高级软卧</th>' +
-            '<th>软卧<br>动卧<br>一等卧</th>' +
+            '<th>软卧</th>' +
             '<th>硬卧</th>' +
             '<th>软座</th>' +
             '<th>硬座</th>' +
