@@ -5374,20 +5374,30 @@ body {
   line-height: 24px;
 }
 
-/* 学生 / 高铁动车：官方 check.png 自定义复选框，14×14 */
+/* 学生 / 高铁动车：按官网 check.png 16×16 雪碧图绘制，避免整图缩放乱码 */
+.crx_home_body .crx_booking_extra { gap: 60px; }
+.crx_home_body .crx_booking_check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  color: #666;
+  font-size: 13px;
+  cursor: pointer;
+}
 .crx_home_body .crx_booking_check input[type="checkbox"] {
   -webkit-appearance: none;
   appearance: none;
-  width: 14px;
-  height: 14px;
-  margin: 0;
-  border: 1px solid #c9c9c9;
-  background: #fff;
+  width: 16px;
+  height: 16px;
+  margin: 0 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent url("../images/official/check.png") no-repeat 0 0;
   cursor: pointer;
+  vertical-align: middle;
 }
 .crx_home_body .crx_booking_check input[type="checkbox"]:checked {
-  border-color: #3b99fc;
-  background: #fff url("../images/official/check.png") no-repeat center / 14px 14px;
+  background-position: -16px 0;
 }
 
 /* 返回顶部：官网样式，50×50 浅灰底 + 蓝色 20px 图标 */
