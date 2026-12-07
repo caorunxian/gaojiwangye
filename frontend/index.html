@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
   姓名：【caorunxian】 | 学号：【24001010213】 |
   时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
@@ -8,7 +8,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>中国铁路12306 · 首页 | caorunxian</title>
-  <link rel="stylesheet" href="css/caorunxian.css?v=20261207e">
+  <link rel="stylesheet" href="css/caorunxian.css?v=20261207f">
 </head>
 <body class="crx_home_body">
 
@@ -84,6 +84,8 @@
         </div>
 
         <div class="crx_booking_panel">
+          <!-- 车票 -->
+          <div class="crx_booking_pane" data-crx-pane="ticket">
           <div class="crx_booking_modes">
             <button type="button" class="crx_mode_btn crx_active" data-crx-trip="single">
               <i class="crx_oicon crx_oicon_dancheng"></i><span>单程</span>
@@ -145,6 +147,137 @@
           </form>
 
           <div class="crx_recent crx_hide" id="crx_recent"></div>
+          </div>
+
+          <!-- 常用查询 -->
+          <div class="crx_booking_pane crx_hide" data-crx-pane="query">
+            <div class="crx_quick_tabs" role="tablist">
+              <button type="button" class="crx_quick_tab crx_active" data-crx-query-subtab="punctual" role="tab">
+                <i class="crx_icon crx_icon_clock"></i><span>正晚点</span>
+              </button>
+              <button type="button" class="crx_quick_tab" data-crx-query-subtab="gate" role="tab">
+                <i class="crx_icon crx_icon_ticket"></i><span>检票口</span>
+              </button>
+              <button type="button" class="crx_quick_tab" data-crx-query-subtab="sale" role="tab">
+                <i class="crx_icon crx_icon_sell"></i><span>起售时间</span>
+              </button>
+              <button type="button" class="crx_quick_tab" data-crx-query-subtab="weather" role="tab">
+                <i class="crx_icon crx_icon_weather"></i><span>天气查询</span>
+              </button>
+            </div>
+
+            <form class="crx_query_form" data-crx-query-form="punctual" novalidate autocomplete="off">
+              <div class="crx_booking_row">
+                <span class="crx_booking_label">查询类型</span>
+                <div class="crx_query_radios">
+                  <label class="crx_query_radio"><input type="radio" name="crx_punctual_type" value="arrive" checked><span>到达站</span></label>
+                  <label class="crx_query_radio"><input type="radio" name="crx_punctual_type" value="depart"><span>出发站</span></label>
+                </div>
+              </div>
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_punctual_station"><span class="crx_req">*</span>车站</label>
+                <div class="crx_booking_ctrl">
+                  <input type="text" class="crx_booking_input" id="crx_punctual_station" placeholder="简拼/全拼/汉字" aria-label="车站">
+                  <i class="crx_oicon crx_oicon_place"></i>
+                  <div class="crx_suggest" id="crx_punctual_station_suggest"></div>
+                </div>
+              </div>
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_punctual_train"><span class="crx_req">*</span>车次</label>
+                <div class="crx_booking_ctrl">
+                  <input type="text" class="crx_booking_input" id="crx_punctual_train" placeholder="请输入车次" aria-label="车次">
+                </div>
+              </div>
+              <button type="submit" class="crx_booking_submit crx_query_submit">查 询</button>
+            </form>
+
+            <form class="crx_query_form crx_hide" data-crx-query-form="gate" novalidate autocomplete="off">
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_query_gate_date"><span class="crx_req">*</span>乘车日期</label>
+                <div class="crx_booking_ctrl">
+                  <input type="date" class="crx_booking_input" id="crx_query_gate_date" aria-label="乘车日期">
+                  <i class="crx_oicon crx_oicon_date"></i>
+                </div>
+              </div>
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_query_gate_train"><span class="crx_req">*</span>车次</label>
+                <div class="crx_booking_ctrl">
+                  <input type="text" class="crx_booking_input" id="crx_query_gate_train" placeholder="请输入车次" aria-label="车次">
+                </div>
+              </div>
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_query_gate_station"><span class="crx_req">*</span>乘车站</label>
+                <div class="crx_booking_ctrl">
+                  <input type="text" class="crx_booking_input" id="crx_query_gate_station" placeholder="请选择车站" aria-label="乘车站">
+                  <i class="crx_oicon crx_oicon_place"></i>
+                  <div class="crx_suggest" id="crx_query_gate_station_suggest"></div>
+                </div>
+              </div>
+              <button type="submit" class="crx_booking_submit crx_query_submit">查 询</button>
+            </form>
+
+            <form class="crx_query_form crx_hide" data-crx-query-form="sale" novalidate autocomplete="off">
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_query_sale_date"><span class="crx_req">*</span>起售日期</label>
+                <div class="crx_booking_ctrl">
+                  <input type="date" class="crx_booking_input" id="crx_query_sale_date" aria-label="起售日期">
+                  <i class="crx_oicon crx_oicon_date"></i>
+                </div>
+              </div>
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_query_sale_station"><span class="crx_req">*</span>起售车站</label>
+                <div class="crx_booking_ctrl">
+                  <input type="text" class="crx_booking_input" id="crx_query_sale_station" placeholder="简拼/全拼/汉字" aria-label="起售车站">
+                  <i class="crx_oicon crx_oicon_place"></i>
+                  <div class="crx_suggest" id="crx_query_sale_station_suggest"></div>
+                </div>
+              </div>
+              <button type="submit" class="crx_booking_submit crx_query_submit">查 询</button>
+            </form>
+
+            <form class="crx_query_form crx_hide" data-crx-query-form="weather" novalidate autocomplete="off">
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_query_weather_city"><span class="crx_req">*</span>目的地</label>
+                <div class="crx_booking_ctrl">
+                  <input type="text" class="crx_booking_input" id="crx_query_weather_city" placeholder="简拼/全拼/汉字" aria-label="目的地">
+                  <i class="crx_oicon crx_oicon_place"></i>
+                  <div class="crx_suggest" id="crx_query_weather_city_suggest"></div>
+                </div>
+              </div>
+              <button type="submit" class="crx_booking_submit crx_query_submit">查 询</button>
+            </form>
+          </div>
+
+          <!-- 订餐 -->
+          <div class="crx_booking_pane crx_hide" data-crx-pane="meal" id="crx_meal_pane">
+            <div class="crx_quick_tabs" role="tablist">
+              <button type="button" class="crx_quick_tab crx_active" data-crx-meal-subtab="book" role="tab">
+                <i class="crx_icon crx_icon_store"></i><span>预订</span>
+              </button>
+              <button type="button" class="crx_quick_tab" data-crx-meal-subtab="orders" role="tab">
+                <i class="crx_icon crx_icon_receipt"></i><span>餐饮订单</span>
+              </button>
+            </div>
+
+            <form class="crx_query_form" data-crx-meal-view="book" novalidate autocomplete="off">
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_meal_date"><span class="crx_req">*</span>出发日期</label>
+                <div class="crx_booking_ctrl">
+                  <input type="date" class="crx_booking_input" id="crx_meal_date" aria-label="出发日期">
+                  <i class="crx_oicon crx_oicon_date"></i>
+                </div>
+              </div>
+              <div class="crx_booking_row">
+                <label class="crx_booking_label" for="crx_meal_train"><span class="crx_req">*</span>出发车次</label>
+                <div class="crx_booking_ctrl">
+                  <input type="text" class="crx_booking_input" id="crx_meal_train" placeholder="仅支持G、D字头的动车组列车" aria-label="出发车次">
+                </div>
+              </div>
+              <button type="submit" class="crx_booking_submit crx_query_submit">查 询</button>
+            </form>
+
+            <div class="crx_meal_orders crx_hide" data-crx-meal-view="orders" id="crx_meal_order_list"></div>
+          </div>
         </div>
       </div>
     </div>

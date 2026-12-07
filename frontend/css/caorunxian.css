@@ -93,6 +93,7 @@
 .crx_icon_help::before { content: "\e8fd"; }
 .crx_icon_shield::before { content: "\e8e8"; }
 .crx_icon_global::before { content: "\e80b"; }
+.crx_icon_weather::before { content: "\e430"; }
 .crx_icon_headset::before { content: "\e311"; }
 .crx_icon_speed::before { content: "\e9e4"; }
 
@@ -6595,3 +6596,198 @@ body {
   color: #c9dcf3;
   font-size: 42px;
 }
+
+/* ===================== 首页查询卡：常用查询 / 订餐 ===================== */
+.crx_home_body .crx_booking_pane { width: 360px; }
+
+.crx_home_body .crx_quick_tabs {
+  display: flex;
+  height: 34px;
+  margin: 0 0 18px;
+  border-bottom: 1px solid #e8e8e8;
+}
+.crx_home_body .crx_quick_tab {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+}
+.crx_home_body .crx_quick_tab .crx_icon { color: #a3a3a3; font-size: 15px; }
+.crx_home_body .crx_quick_tab:hover,
+.crx_home_body .crx_quick_tab.crx_active { color: #3b99fc; }
+.crx_home_body .crx_quick_tab:hover .crx_icon,
+.crx_home_body .crx_quick_tab.crx_active .crx_icon { color: #3b99fc; }
+.crx_home_body .crx_quick_tab.crx_active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: #3b99fc;
+}
+
+.crx_home_body .crx_query_form { width: 360px; }
+.crx_home_body .crx_query_form .crx_booking_label {
+  flex: 0 0 85px;
+  width: 85px;
+}
+.crx_home_body .crx_query_form .crx_booking_ctrl {
+  flex: 0 0 275px;
+  width: 275px;
+}
+.crx_home_body .crx_req { margin-right: 2px; color: #ff4d4f; }
+.crx_home_body .crx_query_radios {
+  display: flex;
+  flex: 0 0 275px;
+  align-items: center;
+  gap: 26px;
+  height: 30px;
+}
+.crx_home_body .crx_query_radio {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+}
+.crx_home_body .crx_query_radio input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #3b99fc;
+}
+.crx_home_body .crx_query_submit { margin-top: 18px; }
+
+/* 餐饮订单 */
+.crx_home_body .crx_meal_orders {
+  height: 214px;
+  padding-top: 2px;
+  overflow-y: auto;
+}
+.crx_home_body .crx_meal_orders .crx_empty { padding: 54px 0 0; }
+.crx_home_body .crx_meal_order {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px dashed #e8eef7;
+}
+.crx_home_body .crx_meal_order:last-child { border-bottom: 0; }
+.crx_home_body .crx_meal_order_main { flex: 1; min-width: 0; }
+.crx_home_body .crx_meal_order_title {
+  overflow: hidden;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crx_home_body .crx_meal_order_title strong { color: #2673d9; font-weight: 400; }
+.crx_home_body .crx_meal_order_sub {
+  overflow: hidden;
+  color: #9aa6b8;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crx_home_body .crx_meal_order_side {
+  display: flex;
+  flex: 0 0 48px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.crx_home_body .crx_meal_order_side strong { color: #ff8000; font-size: 14px; }
+.crx_home_body .crx_meal_order_cancel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #9aa6b8;
+  font-size: 12px;
+  cursor: pointer;
+}
+.crx_home_body .crx_meal_order_cancel:hover { color: #e33b3b; }
+
+/* 查询结果弹窗 */
+.crx_query_modal { width: 560px; }
+.crx_query_result { padding: 2px 0 0; }
+.crx_query_result_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed #e8eef7;
+  font-size: 14px;
+}
+.crx_query_result_row:last-child { border-bottom: 0; }
+.crx_query_result_key { flex: 0 0 96px; width: 96px; color: #8a97ab; }
+.crx_query_result_val { flex: 1; color: #333; }
+.crx_query_status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 18px;
+}
+.crx_query_status_ok { background: #e8f7ee; color: #1a9b52; }
+.crx_query_status_delay { background: #fff2e8; color: #e8701a; }
+.crx_query_tip {
+  margin-top: 14px;
+  color: #9aa6b8;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: right;
+}
+.crx_meal_route {
+  margin-bottom: 14px;
+  color: #55657c;
+  font-size: 13px;
+}
+.crx_meal_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.crx_meal_card {
+  padding-bottom: 12px;
+  border: 1px solid #e6ebf3;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+}
+.crx_meal_thumb {
+  display: flex;
+  height: 92px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px 8px 0 0;
+  background: #fff6eb;
+  color: #ff8c1a;
+  font-size: 34px;
+}
+.crx_meal_card h4 {
+  margin: 10px 0 4px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 400;
+}
+.crx_meal_price { color: #ff8000; font-size: 16px; font-weight: 700; }
+.crx_meal_desc {
+  padding: 4px 8px 0;
+  color: #9aa6b8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.crx_meal_card .crx_btn { margin-top: 10px; }

@@ -203,15 +203,23 @@
 
   /* ---------- 左侧标签：车票 / 常用查询 / 订餐 ---------- */
   var crx_query_tabs = crx_util.qsa('[data-crx-query-tab]');
+  var crx_booking_panes = crx_util.qsa('[data-crx-pane]');
+
+  function crx_switch_pane(key) {
+    crx_booking_panes.forEach(function (pane) {
+      pane.classList.toggle('crx_hide', pane.getAttribute('data-crx-pane') !== key);
+    });
+  }
+
   crx_query_tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      if (tab.getAttribute('data-crx-query-tab') !== 'ticket') {
-        CrxCommon.toast('该功能暂未开放');
-        return;
-      }
       crx_query_tabs.forEach(function (item) {
         item.classList.toggle('crx_active', item === tab);
       });
+      var key = tab.getAttribute('data-crx-query-tab');
+      crx_switch_pane(key);
+      if (key === 'meal') crx_render_meal_orders();
+      console.log('[首页] 查询卡切换到「' + tab.textContent.trim() + '」');
     });
   });
 
@@ -344,6 +352,472 @@
   });
 
   crx_load_notice('latest');
+
+  /* =================== 常用查询 / 订餐 =================== */
+  var crx_query_sub_btns = crx_util.qsa('[data-crx-query-subtab]');
+  var crx_query_forms = crx_util.qsa('[data-crx-query-form]');
+  var crx_meal_sub_btns = crx_util.qsa('[data-crx-meal-subtab]');
+  var crx_meal_views = crx_util.qsa('[data-crx-meal-view]');
+  var crx_meal_list_el = document.getElementById('crx_meal_order_list');
+  var CRX_MEAL_KEY = 'crx_meal_orders';
+  var CRX_QUERY_EXAMPLES = 'G1、G2、G3';
+  var CRX_SALE_TIMES = ['08:00', '10:00', '12:00', '13:30', '15:00', '17:00', '18:00'];
+  var CRX_WEATHER_TEXT = ['晴', '多云', '阴', '小雨', '晴转多云'];
+  var CRX_MEAL_SETS = [
+    { key: 'A', name: '商务套餐A', price: 45, desc: '黑椒牛柳 · 时蔬 · 米饭' },
+    { key: 'B', name: '家常套餐B', price: 35, desc: '宫保鸡丁 · 米饭 · 例汤' },
+    { key: 'C', name: '轻食套餐C', price: 28, desc: '鸡肉沙拉 · 面包 · 果汁' }
+  ];
+  var crx_pending_meal = null;
+
+  // 查询卡内的日期默认今天
+  ['crx_query_gate_date', 'crx_query_sale_date', 'crx_meal_date'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.min = crx_util.dateStr(0);
+    el.value = crx_util.dateStr(0);
+  });
+
+  /* ---------- 常用查询子页签 ---------- */
+  crx_query_sub_btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-crx-query-subtab');
+      crx_query_sub_btns.forEach(function (item) {
+        item.classList.toggle('crx_active', item === btn);
+      });
+      crx_query_forms.forEach(function (form) {
+        form.classList.toggle('crx_hide', form.getAttribute('data-crx-query-form') !== key);
+      });
+    });
+  });
+
+  /* ---------- 订餐子页签 ---------- */
+  function crx_show_meal_view(key) {
+    crx_meal_sub_btns.forEach(function (item) {
+      item.classList.toggle('crx_active', item.getAttribute('data-crx-meal-subtab') === key);
+    });
+    crx_meal_views.forEach(function (view) {
+      view.classList.toggle('crx_hide', view.getAttribute('data-crx-meal-view') !== key);
+    });
+    if (key === 'orders') crx_render_meal_orders();
+  }
+
+  crx_meal_sub_btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      crx_show_meal_view(btn.getAttribute('data-crx-meal-subtab'));
+    });
+  });
+
+  /* ---------- 查询结果弹窗 ---------- */
+  function crx_close_modal() {
+    var mask = document.getElementById('crx_query_modal_mask');
+    if (mask && mask.parentNode) mask.parentNode.removeChild(mask);
+  }
+
+  function crx_open_modal(title, bodyHtml) {
+    crx_close_modal();
+    var mask = document.createElement('div');
+    mask.className = 'crx_modal_mask crx_show';
+    mask.id = 'crx_query_modal_mask';
+    mask.innerHTML =
+      '<div class="crx_modal crx_query_modal" role="dialog" aria-modal="true">' +
+        '<div class="crx_modal_head">' +
+          '<span class="crx_modal_title">' + crx_esc(title) + '</span>' +
+          '<button type="button" class="crx_modal_close" data-crx-modal-close aria-label="关闭">' +
+            '<i class="crx_icon crx_icon_close"></i>' +
+          '</button>' +
+        '</div>' +
+        '<div class="crx_modal_body">' + bodyHtml + '</div>' +
+      '</div>';
+    document.body.appendChild(mask);
+    mask.addEventListener('click', function (e) {
+      if (e.target === mask ||
+        (e.target.closest && e.target.closest('[data-crx-modal-close]'))) {
+        crx_close_modal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') crx_close_modal();
+  });
+
+  /* ---------- 通用工具 ---------- */
+  function crx_hash(str) {
+    var text = String(str);
+    var h = 0;
+    for (var i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) >>> 0;
+    return h;
+  }
+
+  function crx_add_minutes(hhmm, min) {
+    var arr = String(hhmm || '00:00').split(':');
+    var t = (parseInt(arr[0], 10) || 0) * 60 + (parseInt(arr[1], 10) || 0) + Number(min || 0);
+    t = ((t % 1440) + 1440) % 1440;
+    return crx_util.pad2(Math.floor(t / 60)) + ':' + crx_util.pad2(t % 60);
+  }
+
+  function crx_query_fail(input, message) {
+    if (input) {
+      var ctrl = input.closest ? input.closest('.crx_booking_ctrl') : null;
+      if (ctrl) {
+        ctrl.classList.add('crx_error');
+        setTimeout(function () { ctrl.classList.remove('crx_error'); }, 1600);
+      }
+      input.focus();
+    }
+    CrxCommon.toast(message, 'error');
+  }
+
+  function crx_row_html(key, valueHtml) {
+    return '<div class="crx_query_result_row">' +
+      '<span class="crx_query_result_key">' + crx_esc(key) + '</span>' +
+      '<span class="crx_query_result_val">' + valueHtml + '</span>' +
+      '</div>';
+  }
+
+  function crx_tip_html(text) {
+    return '<p class="crx_query_tip">' + crx_esc(text) + '</p>';
+  }
+
+  // 车站/城市匹配：优先站名精确匹配，其次城市精确匹配
+  function crx_lookup_station(name) {
+    return CrxApi.stationList(name).then(function (data) {
+      var list = (data && data.list) || [];
+      var match = null;
+      list.forEach(function (s) { if (!match && s.name === name) match = s; });
+      if (!match) list.forEach(function (s) { if (!match && s.city === name) match = s; });
+      return { match: match, list: list };
+    });
+  }
+
+  // 车次精确匹配
+  function crx_lookup_train(no) {
+    return CrxApi.trainSearch(no).then(function (data) {
+      var list = (data && data.list) || [];
+      var up = String(no).toUpperCase();
+      var match = null;
+      list.forEach(function (t) {
+        if (!match && String(t.trainNo).toUpperCase() === up) match = t;
+      });
+      return { match: match, list: list };
+    });
+  }
+
+  function crx_train_not_found(input, no, list) {
+    var names = (list || []).slice(0, 3).map(function (t) { return t.trainNo; }).join('、');
+    console.error('[常用查询] 未找到车次 ' + no, list);
+    crx_query_fail(input, '未找到 ' + no + ' 次，试试 ' + (names || CRX_QUERY_EXAMPLES));
+  }
+
+  /* ---------- 正晚点 ---------- */
+  var crx_punctual_form = document.querySelector('[data-crx-query-form="punctual"]');
+  if (crx_punctual_form) {
+    crx_punctual_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var stationInput = document.getElementById('crx_punctual_station');
+      var trainInput = document.getElementById('crx_punctual_train');
+      var stationName = stationInput.value.trim();
+      var trainNo = trainInput.value.trim().toUpperCase();
+      var typeEl = crx_punctual_form.querySelector('input[name="crx_punctual_type"]:checked');
+      var type = typeEl ? typeEl.value : 'arrive';
+
+      if (!stationName) return crx_query_fail(stationInput, '请输入车站');
+      if (!trainNo) return crx_query_fail(trainInput, '请输入车次');
+
+      crx_lookup_station(stationName).then(function (st) {
+        if (!st.match) {
+          return crx_query_fail(stationInput, '未找到「' + stationName + '」站，试试大连北、沈阳、北京南');
+        }
+        return crx_lookup_train(trainNo).then(function (res) {
+          if (!res.match) return crx_train_not_found(trainInput, trainNo, res.list);
+          return CrxApi.trainDetail(res.match.id).then(function (detail) {
+            var stop = null;
+            (detail.stops || []).forEach(function (s) {
+              if (!stop && s.stationName === st.match.name) stop = s;
+            });
+            if (!stop) {
+              return crx_query_fail(stationInput, detail.trainNo + ' 次不经过「' + st.match.name + '」站');
+            }
+            var delay = [0, 0, 0, 5, 10, 15, 25][
+              crx_hash(trainNo + st.match.name + crx_util.dateStr(0)) % 7
+            ];
+            var plan = type === 'arrive' ? stop.arriveTime : stop.departTime;
+            var real = crx_add_minutes(plan, delay);
+            var status = delay
+              ? '<span class="crx_query_status crx_query_status_delay">晚点 ' + delay + ' 分钟</span>'
+              : '<span class="crx_query_status crx_query_status_ok">正点</span>';
+            var body = '<div class="crx_query_result">' +
+              crx_row_html('车次', crx_esc(detail.trainNo) + ' 次') +
+              crx_row_html('查询类型', type === 'arrive' ? '到达站' : '出发站') +
+              crx_row_html('车站', crx_esc(st.match.name)) +
+              crx_row_html('计划时间', crx_esc(plan)) +
+              crx_row_html('预计时间', crx_esc(real)) +
+              crx_row_html('运行状态', status) +
+              '</div>' + crx_tip_html('正晚点信息为模拟数据，实际以车站公告为准。');
+            crx_open_modal('正晚点查询', body);
+            console.log('[常用查询] 正晚点结果', {
+              trainNo: detail.trainNo, station: st.match.name, type: type,
+              planTime: plan, expectTime: real, delayMin: delay
+            });
+          });
+        });
+      }).catch(function (err) {
+        console.error('[常用查询] 正晚点查询失败', err);
+        CrxCommon.toast(err.message || '查询失败，请稍后重试', 'error');
+      });
+    });
+  }
+
+  /* ---------- 检票口 ---------- */
+  var crx_gate_form = document.querySelector('[data-crx-query-form="gate"]');
+  if (crx_gate_form) {
+    crx_gate_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var dateEl = document.getElementById('crx_query_gate_date');
+      var trainEl = document.getElementById('crx_query_gate_train');
+      var stationEl = document.getElementById('crx_query_gate_station');
+      var date = dateEl.value;
+      var trainNo = trainEl.value.trim().toUpperCase();
+      var stationName = stationEl.value.trim();
+
+      if (!date) return crx_query_fail(dateEl, '请选择乘车日期');
+      if (!trainNo) return crx_query_fail(trainEl, '请输入车次');
+      if (!stationName) return crx_query_fail(stationEl, '请选择乘车站');
+
+      Promise.all([crx_lookup_train(trainNo), crx_lookup_station(stationName)]).then(function (arr) {
+        var trainRes = arr[0];
+        var stRes = arr[1];
+        if (!stRes.match) return crx_query_fail(stationEl, '未找到「' + stationName + '」站');
+        if (!trainRes.match) return crx_train_not_found(trainEl, trainNo, trainRes.list);
+        var gate = (crx_hash(trainNo + stRes.match.name) % 14) + 1;
+        var gateText = gate + 'A / ' + gate + 'B';
+        var body = '<div class="crx_query_result">' +
+          crx_row_html('乘车日期', crx_esc(date)) +
+          crx_row_html('车次', crx_esc(trainRes.match.trainNo) + ' 次') +
+          crx_row_html('乘车站', crx_esc(stRes.match.name)) +
+          crx_row_html('检票口', '<strong>' + crx_esc(gateText) + '</strong>') +
+          crx_row_html('检票状态', '<span class="crx_query_status crx_query_status_ok">候车中</span>') +
+          '</div>' + crx_tip_html('检票口信息为模拟数据，请以车站现场公告为准。');
+        crx_open_modal('检票口查询', body);
+        console.log('[常用查询] 检票口结果', {
+          date: date, trainNo: trainRes.match.trainNo,
+          station: stRes.match.name, gate: gateText
+        });
+      }).catch(function (err) {
+        console.error('[常用查询] 检票口查询失败', err);
+        CrxCommon.toast(err.message || '查询失败，请稍后重试', 'error');
+      });
+    });
+  }
+
+  /* ---------- 起售时间 ---------- */
+  var crx_sale_form = document.querySelector('[data-crx-query-form="sale"]');
+  if (crx_sale_form) {
+    crx_sale_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var dateEl = document.getElementById('crx_query_sale_date');
+      var stationEl = document.getElementById('crx_query_sale_station');
+      var date = dateEl.value;
+      var stationName = stationEl.value.trim();
+
+      if (!date) return crx_query_fail(dateEl, '请选择起售日期');
+      if (!stationName) return crx_query_fail(stationEl, '请输入起售车站');
+
+      crx_lookup_station(stationName).then(function (st) {
+        if (!st.match) {
+          return crx_query_fail(stationEl, '未找到「' + stationName + '」站，试试大连北、沈阳、北京南');
+        }
+        var saleTime = CRX_SALE_TIMES[crx_hash(st.match.name + date) % CRX_SALE_TIMES.length];
+        var body = '<div class="crx_query_result">' +
+          crx_row_html('起售日期', crx_esc(date)) +
+          crx_row_html('起售车站', crx_esc(st.match.name)) +
+          crx_row_html('起售时间', '<strong>' + crx_esc(saleTime) + '</strong>') +
+          '</div>' + crx_tip_html('起售时间为模拟数据，请以 12306 实际开售时间为准。');
+        crx_open_modal('起售时间查询', body);
+        console.log('[常用查询] 起售时间结果', { date: date, station: st.match.name, saleTime: saleTime });
+      }).catch(function (err) {
+        console.error('[常用查询] 起售时间查询失败', err);
+        CrxCommon.toast(err.message || '查询失败，请稍后重试', 'error');
+      });
+    });
+  }
+
+  /* ---------- 天气查询 ---------- */
+  var crx_weather_form = document.querySelector('[data-crx-query-form="weather"]');
+  if (crx_weather_form) {
+    crx_weather_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var cityEl = document.getElementById('crx_query_weather_city');
+      var cityName = cityEl.value.trim();
+      if (!cityName) return crx_query_fail(cityEl, '请输入目的地');
+
+      crx_lookup_station(cityName).then(function (st) {
+        if (!st.match) {
+          return crx_query_fail(cityEl, '未找到「' + cityName + '」，试试大连、沈阳、北京');
+        }
+        var city = st.match.city || st.match.name;
+        var today = crx_util.dateStr(0);
+        var seed = crx_hash(city + today);
+        var weather = CRX_WEATHER_TEXT[seed % CRX_WEATHER_TEXT.length];
+        var high = 16 + seed % 12;
+        var low = high - 4 - seed % 4;
+        var wind = (2 + seed % 3) + '~' + (3 + seed % 3) + ' 级';
+        var tip = weather.indexOf('雨') >= 0
+          ? '有降水，建议提前出门并携带雨具。'
+          : '天气适宜出行，建议提前 30 分钟到站候车。';
+        var body = '<div class="crx_query_result">' +
+          crx_row_html('目的地', crx_esc(city)) +
+          crx_row_html('查询日期', crx_esc(today)) +
+          crx_row_html('天气', crx_esc(weather)) +
+          crx_row_html('气温', crx_esc(low + '℃ ~ ' + high + '℃')) +
+          crx_row_html('风力', crx_esc(wind)) +
+          crx_row_html('出行提示', crx_esc(tip)) +
+          '</div>' + crx_tip_html('天气信息为模拟数据，实际请关注当地气象台。');
+        crx_open_modal('天气查询', body);
+        console.log('[常用查询] 天气结果', { city: city, weather: weather, low: low, high: high, wind: wind });
+      }).catch(function (err) {
+        console.error('[常用查询] 天气查询失败', err);
+        CrxCommon.toast(err.message || '查询失败，请稍后重试', 'error');
+      });
+    });
+  }
+
+  /* ---------- 订餐：预订车次 ---------- */
+  var crx_meal_form = document.querySelector('[data-crx-meal-view="book"]');
+  if (crx_meal_form) {
+    crx_meal_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var dateEl = document.getElementById('crx_meal_date');
+      var trainEl = document.getElementById('crx_meal_train');
+      var date = dateEl.value;
+      var trainNo = trainEl.value.trim().toUpperCase();
+
+      if (!date) return crx_query_fail(dateEl, '请选择出发日期');
+      if (!trainNo) return crx_query_fail(trainEl, '请输入出发车次');
+      if (!/^[GD]\d+$/.test(trainNo)) return crx_query_fail(trainEl, '仅支持 G、D 字头的动车组列车');
+
+      crx_lookup_train(trainNo).then(function (res) {
+        if (!res.match) return crx_train_not_found(trainEl, trainNo, res.list);
+        var train = res.match;
+        crx_pending_meal = { train: train, date: date };
+        var cards = CRX_MEAL_SETS.map(function (set) {
+          return '<article class="crx_meal_card">' +
+            '<div class="crx_meal_thumb"><i class="crx_icon crx_icon_store"></i></div>' +
+            '<h4>' + crx_esc(set.name) + '</h4>' +
+            '<p class="crx_meal_price">¥' + set.price + '</p>' +
+            '<p class="crx_meal_desc">' + crx_esc(set.desc) + '</p>' +
+            '<button type="button" class="crx_btn crx_btn_primary crx_btn_sm" data-crx-meal-buy="' +
+              set.key + '">预订</button>' +
+            '</article>';
+        }).join('');
+        var body = '<p class="crx_meal_route">' + crx_esc(train.trainNo) + ' 次 · ' +
+          crx_esc(train.fromName) + ' → ' + crx_esc(train.toName) + ' · ' +
+          crx_esc(date) + ' ' + crx_esc(train.departTime) + ' 开</p>' +
+          '<div class="crx_meal_grid">' + cards + '</div>' +
+          crx_tip_html('列车餐食为模拟数据，开车前 2 小时可预订。');
+        crx_open_modal('列车订餐 · ' + train.trainNo + ' 次', body);
+        console.log('[订餐] 车次查询结果', {
+          trainNo: train.trainNo, date: date,
+          from: train.fromName, to: train.toName, departTime: train.departTime
+        });
+      }).catch(function (err) {
+        console.error('[订餐] 车次查询失败', err);
+        CrxCommon.toast(err.message || '查询失败，请稍后重试', 'error');
+      });
+    });
+  }
+
+  /* ---------- 订餐：本地订单 ---------- */
+  function crx_read_meal_orders() {
+    try {
+      var raw = localStorage.getItem(CRX_MEAL_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function crx_write_meal_orders(list) {
+    try { localStorage.setItem(CRX_MEAL_KEY, JSON.stringify(list)); } catch (e) { /* 忽略隐私模式 */ }
+  }
+
+  function crx_render_meal_orders() {
+    if (!crx_meal_list_el) return;
+    var list = crx_read_meal_orders();
+    if (!list.length) {
+      crx_meal_list_el.innerHTML = '<div class="crx_empty">' +
+        '<i class="crx_icon crx_icon_receipt"></i>' +
+        '<p class="crx_empty_title">暂无餐饮订单</p>' +
+        '<p class="crx_empty_tip">在「预订」中选择出发车次，即可预订列车餐食</p>' +
+        '</div>';
+      return;
+    }
+    crx_meal_list_el.innerHTML = list.map(function (o) {
+      return '<div class="crx_meal_order">' +
+        '<div class="crx_meal_order_main">' +
+          '<p class="crx_meal_order_title"><strong>' + crx_esc(o.trainNo) + '</strong> ' +
+            crx_esc(o.mealName) + '</p>' +
+          '<p class="crx_meal_order_sub">' + crx_esc(o.fromName) + ' → ' + crx_esc(o.toName) +
+            ' · ' + crx_esc(o.date) + ' ' + crx_esc(o.departTime) + ' 开</p>' +
+        '</div>' +
+        '<div class="crx_meal_order_side">' +
+          '<strong>¥' + Number(o.price) + '</strong>' +
+          '<button type="button" class="crx_meal_order_cancel" data-crx-meal-cancel="' +
+            crx_esc(o.id) + '">取消</button>' +
+        '</div>' +
+        '</div>';
+    }).join('');
+  }
+
+  document.addEventListener('click', function (e) {
+    var buy = e.target.closest ? e.target.closest('[data-crx-meal-buy]') : null;
+    if (!buy || !crx_pending_meal) return;
+    var key = buy.getAttribute('data-crx-meal-buy');
+    var set = null;
+    CRX_MEAL_SETS.forEach(function (item) { if (item.key === key) set = item; });
+    if (!set) return;
+    var order = {
+      id: String(Date.now()) + Math.floor(Math.random() * 1000),
+      trainNo: crx_pending_meal.train.trainNo,
+      fromName: crx_pending_meal.train.fromName,
+      toName: crx_pending_meal.train.toName,
+      departTime: crx_pending_meal.train.departTime,
+      date: crx_pending_meal.date,
+      mealName: set.name,
+      price: set.price
+    };
+    var orders = crx_read_meal_orders();
+    orders.unshift(order);
+    crx_write_meal_orders(orders);
+    console.log('[订餐] 新增餐饮订单', order);
+    crx_pending_meal = null;
+    crx_close_modal();
+    CrxCommon.toast('餐食预订成功');
+    crx_show_meal_view('orders');
+  });
+
+  if (crx_meal_list_el) {
+    crx_meal_list_el.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('[data-crx-meal-cancel]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-crx-meal-cancel');
+      var list = crx_read_meal_orders().filter(function (o) { return String(o.id) !== id; });
+      crx_write_meal_orders(list);
+      console.log('[订餐] 取消餐饮订单 ' + id);
+      crx_render_meal_orders();
+      CrxCommon.toast('已取消该餐饮订单');
+    });
+  }
+
+  crx_render_meal_orders();
+
+  /* ---------- 新增站点联想输入框 ---------- */
+  crx_bind_suggest(document.getElementById('crx_punctual_station'), document.getElementById('crx_punctual_station_suggest'));
+  crx_bind_suggest(document.getElementById('crx_query_gate_station'), document.getElementById('crx_query_gate_station_suggest'));
+  crx_bind_suggest(document.getElementById('crx_query_sale_station'), document.getElementById('crx_query_sale_station_suggest'));
+  crx_bind_suggest(document.getElementById('crx_query_weather_city'), document.getElementById('crx_query_weather_city_suggest'));
 
   /* ---------- 顶部搜索（占位功能） ---------- */
   var crx_topsearch_input = document.getElementById('crx_topsearch_input');
