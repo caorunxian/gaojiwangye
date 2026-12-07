@@ -6890,3 +6890,34 @@ body {
   font-size: 16px;
   line-height: 24px;
 }
+
+/* ---------- 顶部工具条：链接 57×40 与下拉箭头对齐官网 ---------- */
+.crx_home_body .crx_toplinks {
+  gap: 0;
+  height: 40px;
+}
+.crx_home_body .crx_toplinks > a,
+.crx_home_body .crx_toplinks .crx_header_user > a {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  padding: 0 8px;
+  color: #333;
+  font-size: 14px;
+}
+.crx_home_body .crx_toplinks > a:hover,
+.crx_home_body .crx_toplinks .crx_header_user > a:hover { color: #3b99fc; }
+.crx_home_body .crx_toplinks_sep { margin: 0; color: #dcdcdc; }
+.crx_home_body .crx_toplinks .crx_header_user {
+  gap: 0;
+  margin-left: 0;
+}
+.crx_caret {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 6px;
+  border-top: 5px solid #b3b3b3;
+  border-right: 4.5px solid transparent;
+  border-left: 4.5px solid transparent;
+}
