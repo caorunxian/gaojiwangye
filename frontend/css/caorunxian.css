@@ -6901,7 +6901,7 @@ body {
 /* ---------- 顶部工具条：右侧 940×40，链接与下拉箭头对齐官网 ---------- */
 .crx_home_body .crx_topbar_inner {
   width: 1200px;
-  height: 120px;
+  height: 80px;
   padding: 0;
   justify-content: space-between;
   gap: 0;
