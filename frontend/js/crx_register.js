@@ -51,14 +51,14 @@
     if (!crx_strength_box || !crx_password_input) return;
     var rank = crx_pwd_rank(crx_password_input.value);
     crx_strength_box.className = 'crx_reg_strength';
-    if (rank === 1) crx_strength_box.classList.add('rank_a');
-    if (rank === 2) crx_strength_box.classList.add('rank_b');
-    if (rank === 3) crx_strength_box.classList.add('rank_c');
+    if (rank === 1) crx_strength_box.classList.add('crx_rank_a');
+    if (rank === 2) crx_strength_box.classList.add('crx_rank_b');
+    if (rank === 3) crx_strength_box.classList.add('crx_rank_c');
   }
 
-  function crx_mark_input(input, is_error) {
+  function crx_mark_input(input, crx_has_error) {
     if (!input) return;
-    input.classList.toggle('is_error', !!is_error);
+    input.classList.toggle('crx_is_error', !!crx_has_error);
   }
 
   /* ============ 验证码 ============ */

@@ -5553,7 +5553,7 @@ body {
   opacity: 0;
   transition: opacity 0.6s ease;
 }
-.crx_login_slide.is_on { opacity: 1; }
+.crx_login_slide.crx_is_on { opacity: 1; }
 .crx_login_dots {
   position: absolute;
   left: 0;
@@ -5573,7 +5573,7 @@ body {
   cursor: pointer;
   list-style: none;
 }
-.crx_login_dots li.is_on { opacity: 1; }
+.crx_login_dots li.crx_is_on { opacity: 1; }
 
 /* 登录盒 */
 .crx_login_box {
@@ -5616,7 +5616,7 @@ body {
   transition: color 0.3s linear;
 }
 .crx_login_tabs a:hover { color: #3b99fc; }
-.crx_login_tabs li.is_on a { color: #3b99fc; }
+.crx_login_tabs li.crx_is_on a { color: #3b99fc; }
 
 .crx_login_pane { padding: 0 30px 15px; }
 
@@ -5953,7 +5953,7 @@ body {
   outline: none;
 }
 .crx_reg_input:focus { border-color: #3b99fc; }
-.crx_reg_input.is_error { border-color: #e12525; }
+.crx_reg_input.crx_is_error { border-color: #e12525; }
 .crx_reg_input::placeholder { color: #b4b4b4; }
 
 .crx_reg_tips {
@@ -5982,10 +5982,10 @@ body {
   background: transparent;
   transition: background 0.2s linear;
 }
-.crx_reg_strength.rank_a .s1 { background: #e12525; }
-.crx_reg_strength.rank_b .s1,
-.crx_reg_strength.rank_b .s2 { background: #ff8000; }
-.crx_reg_strength.rank_c span { background: #19a15f; }
+.crx_reg_strength.crx_rank_a .crx_s1 { background: #e12525; }
+.crx_reg_strength.crx_rank_b .crx_s1,
+.crx_reg_strength.crx_rank_b .crx_s2 { background: #ff8000; }
+.crx_reg_strength.crx_rank_c span { background: #19a15f; }
 
 .crx_reg_split_li { padding: 0 !important; }
 .crx_reg_split {

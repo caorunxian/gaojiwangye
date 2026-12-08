@@ -33,10 +33,10 @@
     if (!crx_slides.length) return;
     crx_slide_index = (index + crx_slides.length) % crx_slides.length;
     for (var i = 0; i < crx_slides.length; i++) {
-      crx_slides[i].classList.toggle('is_on', i === crx_slide_index);
+      crx_slides[i].classList.toggle('crx_is_on', i === crx_slide_index);
     }
     for (var j = 0; j < crx_dots.length; j++) {
-      crx_dots[j].classList.toggle('is_on', j === crx_slide_index);
+      crx_dots[j].classList.toggle('crx_is_on', j === crx_slide_index);
     }
   }
 
@@ -76,7 +76,7 @@
         tab.addEventListener('click', function () {
           var pane = tab.getAttribute('data-pane');
           for (var j = 0; j < crx_tabs.length; j++) {
-            crx_tabs[j].classList.toggle('is_on', crx_tabs[j] === tab);
+            crx_tabs[j].classList.toggle('crx_is_on', crx_tabs[j] === tab);
           }
           if (crx_pane_account) crx_pane_account.hidden = pane !== 'account';
           if (crx_pane_qr) crx_pane_qr.hidden = pane !== 'qr';
