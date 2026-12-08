@@ -476,3 +476,31 @@ Content-Type: application/json
 ```
 
 - 修改时间：2026-12-07
+
+---
+
+# 2026-12-08 历史接口勘误与当前有效接口范围
+
+> 本文档头部 2026-11-30 的 `/api/health`（MySQL 版）、`/api/database/test`、`/api/news`、`/api/images` 属于早期选题阶段的记录，当前项目已迁移为“12306 模仿 + Node.js + Express + SQLite”，上述接口均已废弃，代码中不存在。
+
+当前有效接口以 2026-12-03 及之后的章节为准：
+
+| 模块 | 接口 |
+| --- | --- |
+| 系统 | `/api/health` |
+| 车次与站点 | `/api/trains/list`、`/api/trains/detail`、`/api/trains/search`、`/api/trains/hot`、`/api/stations/list` |
+| 用户 | `/api/user/captcha`、`/api/user/register`、`/api/user/login`、`/api/user/profile` |
+| 订单 | `/api/orders/list`、`/api/orders`、`/api/orders/:id/cancel` |
+| 中转 | `/api/transfer/plan` |
+| AI | `/api/ai/parse`、`/api/ai/explain` |
+| 公告 | `/api/notices` |
+| 后台 | `/api/admin/trains`、`/api/admin/orders`、`/api/admin/users`、`/api/admin/notices`、`/api/admin/stat/overview`、`/api/admin/stat/trend` |
+
+说明：
+
+- 文档中重复出现的 `/api/health`、`/api/ai/parse` 为版本演进记录，实际实现以最新章节为准。
+- 所有接口统一返回 `{ "code": 0, "message": "ok", "data": ... }`，错误码为 400 / 401 / 403 / 404 / 500。
+- 后台接口均需请求头 `Authorization: Bearer <admin token>`，未登录返回 401，非管理员返回 403。
+- 历史章节仅用于保留开发过程，不再代表当前代码。
+
+- 修改时间：2026-12-08

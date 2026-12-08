@@ -170,3 +170,44 @@ CREATE INDEX IF NOT EXISTS idx_crx_order_train ON crx_order(train_id);
 - 事务：种子数据在同一事务内写入，失败自动 ROLLBACK。
 
 - 修改时间：2026-12-03
+
+---
+
+# 2026-12-08 历史章节勘误与测试数据位置说明
+
+> 本文档 2026-11-30 的 MySQL 章节（`cao_project`、`cao_news`、`cao_images`）为早期选题遗留，当前项目已迁移为 SQLite，该章节不再适用，请勿用于重建当前数据库。
+
+当前数据库以 2026-12-03「迁移至 SQLite（node:sqlite）」章节的 6 张表为准：
+
+| 表 | 测试数据条数 | 说明 |
+| --- | --- | --- |
+| `crx_station` | 30 | 覆盖大连、沈阳、长春、哈尔滨、北京、天津、济南、南京、上海、杭州等城市 |
+| `crx_train` | 120 | 10 条线路 × 12 班（6 正向 + 6 反向），类型 G/D/C/T/K |
+| `crx_train_stop` | 744 | 每趟车的完整经停时刻与停留分钟 |
+| `crx_user` | 10 | 管理员 admin / admin123；普通用户 crx_user / 123456 |
+| `crx_order` | 40 | 状态 0 待支付 / 1 已支付 / 2 已取消 |
+| `crx_notice` | 12 | 公告、出行、安全、服务四类 |
+
+重建方式：
+
+1. 删除 `backend/db/crx.db`；
+2. 执行 `cd backend && npm run seed`；
+3. 如需重置已有库，执行 `npm run reset`。
+
+完整结构与测试数据见 `backend/db/crx_full.sql`，该文件为 SQLite 全量导出，包含 6 张表的建表语句与全部 INSERT（约 957 条）。各表首条测试数据示例：
+
+```sql
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (1,'大连北','大连','dalianbei',1);
+
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (1,'G1','G',1,14,'06:00','12:35',395,474,758.5,600,88,1);
+
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (1,1,1,1,'06:00','06:00',0);
+
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (1,'admin','$2a$10$oE8XwalsIMhghk1dghlMl.AeuSu39KPDBtrQDMxlRVJI4mRgYeBJi','系统管理员','13800000001','admin',1,'2026-11-03');
+
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (1,'CRX202611261000',9,60,'2026-12-15','二等座','赵六','210210********1000',265,1,'2026-12-01');
+
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (1,'铁路 12306 学生优惠资质在线核验说明','学生旅客可在个人中心完成优惠资质核验，核验通过后购票时自动享受学生优惠票价。','公告',1,'2026-12-02');
+```
+
+- 修改时间：2026-12-08
