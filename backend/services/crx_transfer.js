@@ -10,6 +10,53 @@ const CRX_MIN_TRANSFER = 20;
 // 路径最多 4 个站节点（3 段行程、2 次换乘）
 const CRX_MAX_LEGS = 4;
 
+// 站名容错：去空格、去末尾“站”，支持城市名与前缀匹配
+function crx_normalize_station_name(value) {
+  return String(value || '').trim().replace(/\s+/g, '').replace(/站$/, '');
+}
+
+function crx_station_edge_score(graph, id) {
+  let score = 0;
+  Object.keys(graph.edges).forEach(function (key) {
+    const parts = key.split('_');
+    if (Number(parts[0]) === id || Number(parts[1]) === id) score += graph.edges[key].length;
+  });
+  return score;
+}
+
+function crx_resolve_station_id(graph, rawName) {
+  const name = crx_normalize_station_name(rawName);
+  if (!name) return null;
+  // 输入城市名时优先选择该城市有车次的车站（如“北京”->北京南）
+  const cityRows = crx_db.prepare('SELECT id FROM crx_station WHERE city = ?').all(name);
+  if (cityRows.length) {
+    let bestId = null;
+    let bestScore = 0;
+    cityRows.forEach(function (row) {
+      const score = crx_station_edge_score(graph, row.id);
+      if (score > bestScore) {
+        bestScore = score;
+        bestId = row.id;
+      }
+    });
+    if (bestId) return bestId;
+  }
+  if (graph.nameMap[name]) return graph.nameMap[name];
+  const byName = crx_db.prepare(
+    'SELECT id FROM crx_station WHERE station_name = ? ORDER BY is_hot DESC, id ASC LIMIT 1'
+  ).get(name + '站');
+  if (byName) return byName.id;
+  const byCity = crx_db.prepare(
+    'SELECT id FROM crx_station WHERE city = ? ORDER BY is_hot DESC, id ASC LIMIT 1'
+  ).get(name);
+  if (byCity) return byCity.id;
+  const byPrefix = crx_db.prepare(
+    "SELECT id FROM crx_station WHERE station_name LIKE ? ORDER BY is_hot DESC, LENGTH(station_name) ASC LIMIT 1"
+  ).get(name + '%');
+  if (byPrefix) return byPrefix.id;
+  return null;
+}
+
 function crx_build_graph() {
   const stations = crx_db.prepare('SELECT id, station_name FROM crx_station').all();
   const trains = crx_db.prepare('SELECT id, train_no, train_type, price_second, price_first FROM crx_train WHERE sale_status = 1').all();
@@ -188,9 +235,11 @@ function crx_plan_transfer(input) {
   if (fromName === toName) throw { code: 400, message: '出发站与到达站不能相同' };
 
   const graph = crx_get_graph();
-  const fromId = graph.nameMap[fromName];
-  const toId = graph.nameMap[toName];
-  if (!fromId || !toId) throw { code: 400, message: '站名不存在' };
+  const fromId = crx_resolve_station_id(graph, fromName);
+  const toId = crx_resolve_station_id(graph, toName);
+  if (!fromId) throw { code: 400, message: '未找到出发站「' + fromName + '」，请从下拉联想中选择' };
+  if (!toId) throw { code: 400, message: '未找到到达站「' + toName + '」，请从下拉联想中选择' };
+  if (fromId === toId) throw { code: 400, message: '出发站与到达站不能相同' };
 
   const lower = crx_dijkstra(graph.adjacency, fromId, toId);
   if (lower === null) return { plans: [] };

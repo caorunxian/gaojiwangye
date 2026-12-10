@@ -504,3 +504,19 @@ Content-Type: application/json
 - 历史章节仅用于保留开发过程，不再代表当前代码。
 
 - 修改时间：2026-12-08
+
+## 2026-12-10 车站数据扩充与中转站名容错
+
+| 路径 | 方法 | 请求参数（示例） | 响应（JSON 示例） | 时间 |
+| --- | --- | --- | --- | --- |
+| `/api/stations/list` | GET | `kw=广州` | `{"code":0,"message":"ok","data":{"list":[{"id":166,"name":"广州南","city":"广州","pinyin":"guangzhounan","isHot":1},{"id":168,"name":"广州","city":"广州","pinyin":"guangzhou","isHot":0},{"id":167,"name":"广州东","city":"广州","pinyin":"guangzhoudong","isHot":0}]}}` | 2026-12-10 |
+| `/api/transfer/plan` | GET | `from=大连北站&to=沈阳站` | `{"code":0,"message":"ok","data":{"from":"大连北站","to":"沈阳站","lowerBound":70,"plans":[{"legs":[{"trainNo":"G21",...}],"totalMin":70,...}]}}` | 2026-12-10 |
+| `/api/transfer/plan` | GET | `from=火星站&to=沈阳` | `{"code":400,"message":"未找到出发站「火星站」，请从下拉联想中选择","data":null}` | 2026-12-10 |
+
+说明：
+
+- 车站基础数据由 30 站扩充至 202 站，`kw` 支持汉字 / 全拼 / 简拼，输入末尾带“站”会自动忽略。
+- `/api/transfer/plan` 的 `from`、`to` 支持“站”后缀、城市名（自动选择该城市热门站）与站名前缀匹配；出发站与到达站解析为同一站时返回 400。
+- `/api/trains/list` 的 `from`、`to` 支持“站”后缀与城市名自动映射，例如 `from=北京&to=上海` 会按北京南 → 上海虹桥返回车次，避免用户只输入城市名时查不到车。
+- 暂无模拟车次的线路（如广州南 → 深圳北）返回 `code: 0` 与空 `plans`，不再提示“站名不存在”。
+- 修改时间：2026-12-10

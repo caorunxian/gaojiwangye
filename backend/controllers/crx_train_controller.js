@@ -40,10 +40,25 @@ function crx_row_to_item(row) {
   };
 }
 
+// 输入为城市名时，自动映射到该城市有车次的车站（如“北京”->北京南）
+function crx_resolve_city_station(value) {
+  const name = String(value || '').trim().replace(/站$/, '');
+  if (!name) return '';
+  const city = crx_db.prepare(
+    `SELECT s.station_name AS name, COUNT(st.id) AS n
+     FROM crx_station s LEFT JOIN crx_train_stop st ON st.station_id = s.id
+     WHERE s.city = ? GROUP BY s.id ORDER BY n DESC, s.is_hot DESC, s.id ASC LIMIT 1`
+  ).get(name);
+  if (city && city.n > 0) return city.name;
+  const exact = crx_db.prepare('SELECT 1 AS ok FROM crx_station WHERE station_name = ?').get(name);
+  if (exact) return name;
+  return name;
+}
+
 // GET /api/trains/list
 function crx_train_list(req, res) {
-  const from = (req.query.from || '').trim();
-  const to = (req.query.to || '').trim();
+  const from = crx_resolve_city_station(req.query.from);
+  const to = crx_resolve_city_station(req.query.to);
   const type = (req.query.type || '').trim().toUpperCase();
   const sort = (req.query.sort || 'depart').trim();
   const { page, size, offset } = crx_page_params(req.query);
@@ -210,7 +225,7 @@ function crx_train_hot(req, res) {
 
 // GET /api/stations/list?kw=
 function crx_station_list(req, res) {
-  const kw = (req.query.kw || '').trim();
+  const kw = (req.query.kw || '').trim().replace(/站$/, '');
   const like = '%' + kw + '%';
   const rows = crx_db.prepare(
     `SELECT id, station_name, city, pinyin, is_hot FROM crx_station

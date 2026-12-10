@@ -5638,14 +5638,11 @@ body {
 }
 .crx_login_field_icon {
   position: absolute;
-  top: 11px;
-  left: 8px;
+  top: 12px;
+  left: 9px;
   width: 20px;
   height: 20px;
-  line-height: 20px;
-  text-align: center;
-  font-size: 18px;
-  color: #dadada;
+  object-fit: contain;
   z-index: 2;
 }
 .crx_login_field input {
@@ -5789,7 +5786,11 @@ body {
 }
 
 /* 页脚 */
-.crx_login_footer { background: #fff; }
+.crx_login_footer {
+  position: relative;
+  z-index: 6;
+  background: #fff;
+}
 .crx_login_footer_main {
   width: 1200px;
   margin: 0 auto;
@@ -5842,20 +5843,27 @@ body {
   border: 1px solid #efefef;
 }
 .crx_login_copyright {
+  position: relative;
   padding: 10px 0 20px;
   text-align: center;
   font-size: 12px;
   line-height: 24px;
-  color: #999;
-  background: #f8f8f8;
+  color: #fff;
+  background: #666;
+}
+.crx_login_slh {
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  margin-left: 350px;
 }
 .crx_login_gongan {
   width: 13px;
   height: 13px;
   vertical-align: -2px;
 }
-.crx_login_copyright span { margin: 0 6px; color: #d0d0d0; }
-.crx_login_lesson { color: #b0b0b0; }
+.crx_login_copyright span { margin: 0 6px; color: #c1c1c1; }
+.crx_login_lesson { color: #c1c1c1; }
 
 /* ===================== 注册页（对照 12306 官网 regist 页 + 指导书验证码要求） ===================== */
 .crx_reg_body { background: #fff; }
@@ -6317,8 +6325,8 @@ body {
   background: #eaf4ff;
   color: #1c7ed6;
 }
-.crx_ticket_body .crx_navbar_list li:first-child { background: transparent; }
-.crx_ticket_body .crx_navbar_list li:first-child a { color: #fff; }
+.crx_ticket_body .crx_navbar_list > li:first-child { background: transparent; }
+.crx_ticket_body .crx_navbar_list > li:first-child > a { color: #fff; }
 .crx_navbar_list li.crx_navbar_active { background: #fff; }
 .crx_navbar_list li.crx_navbar_active a { color: #1c7ed6; }
 .crx_qt_tab {
@@ -7188,6 +7196,21 @@ body {
   font-size: 16px;
   pointer-events: none;
 }
+.crx_sear_item_date .crx_sear_date_icon {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  pointer-events: none;
+}
+.crx_sear_item_date input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
 .crx_sear_item.crx_error .crx_sear_inp input { border-color: #e33b3b; }
 .crx_sear_item.crx_disabled { opacity: 0.6; }
 
@@ -7203,6 +7226,13 @@ body {
   cursor: pointer;
 }
 .crx_sear_swap:hover { color: #1c7ed6; }
+.crx_sear_swap_icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+}
+.crx_sear_swap:hover .crx_sear_swap_icon { opacity: 0.8; }
 
 .crx_sear_aside {
   display: flex;
@@ -7288,6 +7318,13 @@ body {
 }
 .crx_qt_pill:hover { color: #1c7ed6; }
 .crx_qt_pill.crx_active { color: #1c7ed6; font-weight: 700; }
+.crx_qt_pill_icon {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  vertical-align: -2px;
+  flex: none;
+}
 .crx_qt_tag.crx_qt_pill { position: relative; }
 .crx_qt_tag.crx_qt_pill input {
   position: absolute;
