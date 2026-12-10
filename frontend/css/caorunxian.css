@@ -6980,13 +6980,7 @@ body {
 }
 .crx_home_body .crx_navbar_list a:hover .crx_nav_arrow { transform: rotate(180deg); }
 
-/* ---------- 轮播图：1200×450 居中，两侧露出浅蓝背景 ---------- */
-.crx_home_body .crx_hero_slides {
-  right: auto;
-  left: 50%;
-  width: 1200px;
-  transform: translateX(-50%);
-}
+/* ---------- 轮播图：与官网一致整幅铺满，高度 450 ---------- */
 
 /* ===================== 官网结构对齐（2026-12-08） ===================== */
 
