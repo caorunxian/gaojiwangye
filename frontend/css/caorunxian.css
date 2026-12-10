@@ -4762,14 +4762,14 @@ body {
   padding: 32px 25px 0;
 }
 
-/* 顶部单程/往返/中转换乘/退改签：行高 34，每项 90×32 */
+/* 顶部单程/往返/中转换乘/退改签：容器 34（含 2px 下边框），每项 90×32 */
 .crx_home_body .crx_booking_modes {
   height: 34px;
   line-height: 34px;
-  margin-bottom: 0;
+  margin: 0;
   padding: 0;
   gap: 0;
-  align-items: stretch;
+  align-items: flex-start;
   border-bottom: 2px solid #dedede;
 }
 .crx_home_body .crx_mode_btn,
@@ -4802,6 +4802,7 @@ body {
   height: 30px;
   margin: 16px 0 0;
 }
+.crx_home_body .crx_booking_at > .crx_booking_row:first-child { margin-top: 27px; }
 .crx_home_body .crx_booking_label {
   flex: 0 0 75px;
   width: 75px;
@@ -4812,6 +4813,7 @@ body {
   text-align: right;
 }
 .crx_home_body .crx_booking_ctrl {
+  position: relative;
   flex: 0 0 265px;
   width: 265px;
   height: 30px;
@@ -4825,6 +4827,17 @@ body {
   border: 0;
   box-shadow: none;
 }
+.crx_home_body .crx_date_text {
+  position: absolute;
+  left: 10px;
+  top: 0;
+  height: 30px;
+  color: #333;
+  font-size: 14px;
+  line-height: 30px;
+  pointer-events: none;
+}
+.crx_home_body .crx_booking_ctrl input.crx_date_native { color: transparent; }
 .crx_home_body .crx_booking_input {
   display: block;
   width: 100%;
@@ -4852,23 +4865,6 @@ body {
 .crx_home_body .crx_booking_input[type="date"]::-webkit-calendar-picker-indicator {
   display: none;
 }
-
-/* 橙色切换按钮：14×60，垂直居中于前两行之间 */
-.crx_home_body .crx_booking_swap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  top: 8px;
-  right: 0;
-  width: 14px;
-  height: 60px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: #ff8000;
-  box-shadow: none;
-}
-.crx_home_body .crx_booking_swap .crx_oicon { font-size: 14px; }
 
 /* 学生 / 高铁动车：行高 30，每个 58 宽、右间距 60 */
 .crx_home_body .crx_booking_extra {
@@ -5402,10 +5398,13 @@ body {
   margin-left: 5px;
 }
 
-/* 橙色切换：官网 14×60 白底灰边竖条 + 24px 橙色圆形图标（右侧溢出 12px） */
+/* 橙色切换：官网 12×60 白底灰边“]”竖条 + 20px 橙色圆形图标（右侧溢出 9px） */
 .crx_home_body .crx_booking_swap {
-  width: 14px;
+  top: 8px;
+  right: 2px;
+  width: 12px;
   height: 60px;
+  margin: 0;
   padding: 0;
   background: #fff;
   border: 1px solid #dedede;
@@ -5416,19 +5415,19 @@ body {
 .crx_home_body .crx_booking_swap:hover { transform: none; }
 .crx_home_body .crx_booking_swap .crx_oicon {
   position: absolute;
-  right: -12px;
+  right: -9px;
   top: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  margin-top: -12px;
-  border: 2px solid #fff;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border: 0;
   border-radius: 50%;
   background: #ff8000;
   color: #fff;
-  font-size: 16px;
+  font-size: 13px;
   line-height: 1;
 }
 
@@ -6688,26 +6687,31 @@ body {
 
 .crx_home_body .crx_quick_tabs {
   display: flex;
+  width: 360px;
   height: 34px;
-  margin: 0 0 18px;
-  border-bottom: 1px solid #e8e8e8;
+  margin: 0 0 10px;
+  border-bottom: 2px solid #dedede;
 }
 .crx_home_body .crx_quick_tab {
   position: relative;
   display: flex;
-  flex: 1;
+  flex: 1 1 25%;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  height: 34px;
+  gap: 0;
+  height: 32px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #666;
+  color: #999;
   font-size: 14px;
   cursor: pointer;
 }
-.crx_home_body .crx_quick_tab .crx_icon { color: #a3a3a3; font-size: 15px; }
+.crx_home_body .crx_quick_tab .crx_icon {
+  margin-right: 5px;
+  color: #a3a3a3;
+  font-size: 16px;
+}
 .crx_home_body .crx_quick_tab:hover,
 .crx_home_body .crx_quick_tab.crx_active { color: #3b99fc; }
 .crx_home_body .crx_quick_tab:hover .crx_icon,
@@ -6722,19 +6726,21 @@ body {
   background: #3b99fc;
 }
 
-.crx_home_body .crx_query_form { width: 360px; }
+.crx_home_body .crx_query_form { width: 360px; padding-top: 12px; }
 .crx_home_body .crx_query_form .crx_booking_label {
-  flex: 0 0 85px;
-  width: 85px;
+  flex: 0 0 75px;
+  width: 75px;
+  padding-right: 10px;
+  text-align: right;
 }
 .crx_home_body .crx_query_form .crx_booking_ctrl {
-  flex: 0 0 275px;
-  width: 275px;
+  flex: 0 0 265px;
+  width: 265px;
 }
 .crx_home_body .crx_req { margin-right: 2px; color: #ff4d4f; }
 .crx_home_body .crx_query_radios {
   display: flex;
-  flex: 0 0 275px;
+  flex: 0 0 265px;
   align-items: center;
   gap: 26px;
   height: 30px;
@@ -6753,7 +6759,7 @@ body {
   margin: 0;
   accent-color: #3b99fc;
 }
-.crx_home_body .crx_query_submit { margin-top: 18px; }
+.crx_home_body .crx_query_submit { margin-top: 10px; }
 
 /* 餐饮订单 */
 .crx_home_body .crx_meal_orders {
@@ -6946,19 +6952,7 @@ body {
 }
 .crx_home_body .crx_query_radio input:checked::after { background: #3b99fc; }
 
-/* 交换按钮：恢复原双箭头图标，并补上连接两条输入框的灰色折线 */
-.crx_home_body .crx_booking_at::after {
-  content: "";
-  position: absolute;
-  top: 15px;
-  right: 7px;
-  bottom: 15px;
-  left: 340px;
-  border: 1px solid #d9d9d9;
-  border-left: 0;
-  pointer-events: none;
-  z-index: 1;
-}
+/* 交换按钮：双箭头图标 + 右侧“]”折线由按钮自身边框绘制，此处不再重复画 */
 
 /* ---------- logo：与官网完全一致 200×50，距页头顶部 15px ---------- */
 .crx_home_body .crx_reg_brand {

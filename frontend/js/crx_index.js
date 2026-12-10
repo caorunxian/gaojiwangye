@@ -23,21 +23,21 @@
   /* ---------- 日期：默认明天，最小今天 ---------- */
   if (crx_date) {
     crx_date.min = crx_util.dateStr(0);
-    crx_date.value = crx_util.dateStr(1);
+    crx_date.value = crx_util.dateStr(0);
   }
   var crx_date_go = document.getElementById('crx_date_go');
   if (crx_date_go) {
     crx_date_go.min = crx_util.dateStr(0);
-    crx_date_go.value = crx_util.dateStr(1);
+    crx_date_go.value = crx_util.dateStr(0);
   }
   if (crx_date_back) {
     crx_date_back.min = crx_util.dateStr(0);
-    crx_date_back.value = crx_util.dateStr(2);
+    crx_date_back.value = crx_util.dateStr(1);
   }
   var crx_date_transfer = document.getElementById('crx_date_transfer');
   if (crx_date_transfer) {
     crx_date_transfer.min = crx_util.dateStr(0);
-    crx_date_transfer.value = crx_util.dateStr(1);
+    crx_date_transfer.value = crx_util.dateStr(0);
   }
   var crx_refund_start = document.getElementById('crx_refund_start');
   var crx_refund_end = document.getElementById('crx_refund_end');
@@ -49,6 +49,22 @@
     crx_refund_end.min = crx_util.dateStr(0);
     crx_refund_end.value = crx_util.dateStr(7);
   }
+
+  /* ---------- 日期框：用 yyyy-mm-dd 文本覆盖浏览器原生斜杠格式 ---------- */
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.crx_booking_ctrl input[type="date"]'),
+    function (input) {
+      var ctrl = input.parentNode;
+      var span = document.createElement('span');
+      span.className = 'crx_date_text';
+      span.textContent = input.value || '';
+      ctrl.insertBefore(span, input);
+      input.classList.add('crx_date_native');
+      function crx_sync_date_text() { span.textContent = input.value || ''; }
+      input.addEventListener('change', crx_sync_date_text);
+      input.addEventListener('input', crx_sync_date_text);
+    }
+  );
 
   /* ---------- 点击日历图标打开原生日期选择器 ---------- */
   Array.prototype.forEach.call(
