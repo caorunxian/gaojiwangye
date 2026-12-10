@@ -430,11 +430,12 @@
   }
 
   function crx_train_rows_html(list) {
-    return list.map(function (item) {
+    return list.map(function (item, index) {
       var left = Number(item.seatLeft) || 0;
+      var delay = Math.min(index, 10) * 30;
       var book = '<a class="crx_book_btn" href="detail.html?id=' +
         encodeURIComponent(item.id) + '">预订</a>';
-      return '<tr>' +
+      return '<tr class="crx_row_in" style="animation-delay:' + delay + 'ms">' +
         '<td class="crx_cell_train">' + crx_type_badge(item.trainType) +
           '<span class="crx_train_code">' + crx_esc(item.trainNo) + '</span>' +
           '<span class="crx_train_kind">' + crx_esc(crx_type_name(item.trainType)) + '</span></td>' +
@@ -891,7 +892,7 @@
 
   if (crx_el.filterToggle && crx_el.filterBody) {
     crx_el.filterToggle.addEventListener('click', function () {
-      var collapsed = crx_el.filterBody.classList.toggle('crx_hide');
+      var collapsed = crx_el.filterBody.classList.toggle('crx_filter_closed');
       crx_el.filterToggle.textContent = collapsed ? '展开筛选' : '收起筛选';
     });
   }

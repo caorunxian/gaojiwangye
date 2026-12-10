@@ -381,16 +381,17 @@
   var crx_notice_credit = document.getElementById('crx_notice_credit');
   var crx_notice_more = document.getElementById('crx_notice_more');
   var crx_notice_tab_btns = crx_util.qsa('[data-crx-notice-tab]');
+  // 顺序与官网首页「常见问题」两列一致：前 5 条左列，后 4 条右列
   var crx_faq_list = [
     '实名制车票',
-    '售票窗口购票',
     '互联网购票',
-    '互联网退票',
     '随身携带品',
-    '进出站',
     '丢失购票时使用的有效身份证件',
-    '使用居民身份证直接检票乘车',
-    '广深港跨境列车'
+    '广深港跨境列车',
+    '售票窗口购票',
+    '互联网退票',
+    '进出站',
+    '使用居民身份证直接检票乘车'
   ];
   var crx_notice_current = '';
 

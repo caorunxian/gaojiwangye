@@ -1641,9 +1641,13 @@ table { border-collapse: collapse; border-spacing: 0; width: 100%; }
   border: 1px solid var(--crx_line);
   border-radius: var(--crx_radius);
   background: #fbfdff;
-  transition: border-color var(--crx_transition), box-shadow var(--crx_transition);
+  transition: border-color var(--crx_transition), box-shadow var(--crx_transition), transform var(--crx_transition);
 }
-.crx_seat_card:hover { border-color: var(--crx_primary); box-shadow: 0 4px 16px rgba(38, 115, 217, 0.1); }
+.crx_seat_card:hover {
+  border-color: var(--crx_primary);
+  box-shadow: 0 4px 16px rgba(38, 115, 217, 0.1);
+  transform: translateY(-2px);
+}
 .crx_seat_head { display: flex; align-items: center; gap: 8px; }
 .crx_seat_head .crx_icon { color: var(--crx_primary); font-size: 20px; }
 .crx_seat_head h3 { font-size: var(--crx_fs_md); }
@@ -3323,6 +3327,7 @@ table { border-collapse: collapse; border-spacing: 0; width: 100%; }
 
 /* ---------- 首页主体 ---------- */
 .crx_home_main { padding: 24px 0 40px; }
+.crx_home_body .crx_home_main { padding-top: 10px; padding-bottom: 0; }
 .crx_home_main .crx_promo_grid { margin-top: 0; }
 
 /* 三栏公告 */
@@ -3976,8 +3981,8 @@ table { border-collapse: collapse; border-spacing: 0; width: 100%; }
 
 /* 服务入口：官方图标 + line01 分隔线 */
 .crx_home_body .crx_service_bar {
-  padding: 18px 0 14px;
-  border-bottom: 1px solid #eef1f6;
+  padding: 0;
+  border-bottom: 0;
   background: #fff;
 }
 .crx_home_body .crx_service_list li {
@@ -3990,8 +3995,8 @@ table { border-collapse: collapse; border-spacing: 0; width: 100%; }
   top: 50%;
   right: 0;
   width: 32px;
-  height: 44px;
-  background: url("../images/official/line01.png") no-repeat center center / auto 44px;
+  height: 47px;
+  background: url("../images/official/line01@2x.png") no-repeat center center / 32px 47px;
   transform: translate(50%, -50%);
   pointer-events: none;
 }
@@ -4372,7 +4377,7 @@ body {
   font-size: 14px;
 }
 .crx_home_body .crx_mode_btn .crx_oicon,
-.crx_home_body .crx_mode_link .crx_oicon { font-size: 14px; }
+.crx_home_body .crx_mode_link .crx_oicon { font-size: 16px; width: 16px; text-align: center; }
 .crx_home_body .crx_mode_btn:hover { color: #3b99fc; }
 .crx_home_body .crx_mode_btn.crx_active { color: #3b99fc; font-weight: 700; }
 
@@ -4713,7 +4718,7 @@ body {
   margin-left: 5px;
   border-radius: 0;
   background: #fff;
-  box-shadow: 0 10px 28px rgba(10, 40, 80, 0.22);
+  box-shadow: none;
 }
 /* 左栏：100 宽，3 个标签各 116 高 */
 .crx_home_body .crx_hero .crx_booking_rail {
@@ -4725,13 +4730,24 @@ body {
 .crx_home_body .crx_hero .crx_booking_tab {
   flex: 0 0 116px;
   height: 116px;
-  gap: 8px;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  border-left: 3px solid #3b99fc;
   color: #fff;
   font-size: 16px;
-  line-height: 115px;
+  line-height: 1;
+  white-space: nowrap;
 }
 .crx_home_body .crx_hero .crx_booking_tab span { line-height: 1.2; }
 .crx_home_body .crx_hero .crx_booking_tab .crx_oicon { font-size: 22px; }
+/* 官网 i.icon 固定 28 宽，图标文字靠左排 */
+.crx_home_body .crx_hero .crx_booking_tab .crx_oicon {
+  flex: 0 0 28px;
+  width: 28px;
+  text-align: center;
+}
 .crx_home_body .crx_hero .crx_booking_tab:hover { background: rgba(255, 255, 255, 0.14); }
 .crx_home_body .crx_hero .crx_booking_tab.crx_active {
   background: #fff;
@@ -4750,30 +4766,41 @@ body {
 .crx_home_body .crx_booking_modes {
   height: 34px;
   line-height: 34px;
-  margin-bottom: 16px;
+  margin-bottom: 0;
   padding: 0;
   gap: 0;
-  border-bottom: 0;
+  align-items: stretch;
+  border-bottom: 2px solid #dedede;
 }
 .crx_home_body .crx_mode_btn,
 .crx_home_body .crx_mode_link {
+  position: relative;
   flex: 0 0 90px;
   width: 90px;
   height: 32px;
   line-height: 32px;
   justify-content: center;
   gap: 4px;
-  color: #666;
+  color: #999;
   font-size: 14px;
 }
+.crx_home_body .crx_mode_btn.crx_active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: #3b99fc;
+}
 .crx_home_body .crx_mode_btn .crx_oicon,
-.crx_home_body .crx_mode_link .crx_oicon { font-size: 14px; }
+.crx_home_body .crx_mode_link .crx_oicon { font-size: 16px; width: 16px; text-align: center; }
 
 /* 表单：宽 360；行高 30、间距 16；label 75；输入框 265×30 */
 .crx_home_body .crx_booking_form { width: 360px; }
 .crx_home_body .crx_booking_row {
   height: 30px;
-  margin-bottom: 16px;
+  margin: 16px 0 0;
 }
 .crx_home_body .crx_booking_label {
   flex: 0 0 75px;
@@ -4782,6 +4809,7 @@ body {
   color: #333;
   font-size: 14px;
   line-height: 30px;
+  text-align: right;
 }
 .crx_home_body .crx_booking_ctrl {
   flex: 0 0 265px;
@@ -4845,7 +4873,7 @@ body {
 /* 学生 / 高铁动车：行高 30，每个 58 宽、右间距 60 */
 .crx_home_body .crx_booking_extra {
   height: 30px;
-  margin: 0 0 16px;
+  margin: 5px 0 0;
   padding-left: 75px;
   gap: 60px;
 }
@@ -4862,6 +4890,7 @@ body {
 .crx_home_body .crx_booking_submit {
   width: 360px;
   height: 30px;
+  margin-top: 10px;
   padding: 4px 10px;
   border: 0;
   border-radius: 6px;
@@ -4890,7 +4919,7 @@ body {
   display: block;
   height: 136px;
   padding: 0;
-  border-bottom: 1px solid #eef1f6;
+  border-bottom: 0;
   background: #fff;
 }
 .crx_home_body .crx_service_bar .crx_container {
@@ -4903,7 +4932,7 @@ body {
 }
 .crx_home_body .crx_service_list li {
   display: flex;
-  flex: 1 1 0;
+  flex: 0 0 14.2%;
   height: 136px;
   align-items: stretch;
   justify-content: flex-start;
@@ -4913,7 +4942,7 @@ body {
   width: 100%;
   height: 136px;
   justify-content: flex-start;
-  gap: 14px;
+  gap: 5px;
   padding: 35px 0;
   color: #333;
   font-size: 14px;
@@ -4921,8 +4950,8 @@ body {
 }
 .crx_home_body .crx_service_item img {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   margin: 0;
   object-fit: contain;
 }
@@ -5002,7 +5031,7 @@ body {
 /* ---------- 公告：margin 40 0 55，Tab 40，内容框 257 ---------- */
 .crx_home_body .crx_notice_tabs_board {
   width: 1190px;
-  margin: 40px auto 55px;
+  margin: 55px auto 55px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -5021,7 +5050,7 @@ body {
   margin-right: 10px;
   padding: 0;
   border: 0;
-  background: #f0f0f0;
+  background: #efeff4;
   color: #333;
   font-size: 16px;
   font-weight: 400;
@@ -5038,7 +5067,7 @@ body {
 .crx_home_body .crx_notice_panel {
   position: relative;
   width: 1190px;
-  height: 216px;
+  height: 256px;
   border: 1px solid #dedede;
   background: #fff;
 }
@@ -5046,8 +5075,8 @@ body {
   display: grid;
   grid-template-columns: 544px 544px;
   column-gap: 60px;
-  height: 100%;
-  padding: 5px 19px 0;
+  height: auto;
+  padding: 20px 20px 0;
 }
 .crx_home_body .crx_notice_lists .crx_notice_list {
   min-height: 0;
@@ -5066,14 +5095,15 @@ body {
   flex: 0 0 6px;
   width: 6px;
   height: 6px;
-  margin-right: 8px;
+  margin-right: 20px;
   background: #3b99fc;
 }
 .crx_home_body .crx_notice_lists .crx_notice_title {
   flex: 1;
   min-width: 0;
+  max-width: 380px;
   overflow: hidden;
-  color: #666;
+  color: #333;
   font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -5083,29 +5113,28 @@ body {
   flex: 0 0 auto;
   margin-left: auto;
   color: #999;
-  font-size: 13px;
+  font-size: 12px;
   text-align: right;
 }
 .crx_home_body .crx_notice_more {
-  position: absolute;
-  right: 18px;
-  bottom: 6px;
+  position: static;
   display: block;
-  height: 18px;
-  padding: 0;
+  height: 36px;
+  padding: 0 20px 0 0;
   border: 0;
   background: transparent;
   color: #999;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 13px;
+  line-height: 36px;
   text-align: right;
 }
-.crx_home_body .crx_notice_more:hover { color: #3b99fc; }
+.crx_home_body a.crx_notice_more { color: #999; }
+.crx_home_body a.crx_notice_more:hover { color: #3b99fc; }
 
 /* ---------- 页脚：1200×274，margin-top 40，#F8F8F8 ---------- */
 .crx_home_body .crx_site_footer {
   min-height: 274px;
-  margin-top: 40px;
+  margin-top: 0;
   border-top: 0;
   background: #f8f8f8;
   color: #666;
@@ -5213,10 +5242,23 @@ body {
   padding: 12px 10px;
   border: 1px solid #dedede;
   background: #fff;
-  color: #888;
+  color: #333;
   font-size: 12px;
   line-height: 18px;
-  overflow: hidden;
+}
+/* 左侧指向二维码的小三角（官网气泡尾巴） */
+.crx_home_body .crx_footer_app::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -6px;
+  background: #fff;
+  border-left: 1px solid #dedede;
+  border-bottom: 1px solid #dedede;
+  transform: rotate(45deg);
 }
 .crx_home_body .crx_footer_app p {
   display: -webkit-box;
@@ -5360,28 +5402,34 @@ body {
   margin-left: 5px;
 }
 
-/* 橙色切换：14×60 透明容器 + 20px 橙色圆形图标（官网样式） */
+/* 橙色切换：官网 14×60 白底灰边竖条 + 24px 橙色圆形图标（右侧溢出 12px） */
 .crx_home_body .crx_booking_swap {
   width: 14px;
   height: 60px;
-  background: transparent;
-  border: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-left: 0;
+  border-radius: 0;
   box-shadow: none;
 }
+.crx_home_body .crx_booking_swap:hover { transform: none; }
 .crx_home_body .crx_booking_swap .crx_oicon {
+  position: absolute;
+  right: -12px;
+  top: 50%;
   display: flex;
-  flex: 0 0 24px;
   align-items: center;
   justify-content: center;
   width: 24px;
   height: 24px;
-  min-width: 24px;
-  min-height: 24px;
+  margin-top: -12px;
+  border: 2px solid #fff;
   border-radius: 50%;
   background: #ff8000;
   color: #fff;
   font-size: 16px;
-  line-height: 24px;
+  line-height: 1;
 }
 
 /* 学生 / 高铁动车：纯 CSS 方框 + 对勾，保证未选时有清晰边框 */
@@ -5393,7 +5441,7 @@ body {
   align-items: center;
   gap: 0;
   color: #666;
-  font-size: 13px;
+  font-size: 14px;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -5644,7 +5692,9 @@ body {
   height: 20px;
   object-fit: contain;
   z-index: 2;
+  transition: transform 0.2s ease;
 }
+.crx_login_field:focus-within .crx_login_field_icon { transform: scale(1.1); }
 .crx_login_field input {
   display: block;
   width: 100%;
@@ -6615,6 +6665,10 @@ body {
   color: #999;
   font-size: 13px;
 }
+.crx_credit_empty img {
+  width: 100px;
+  height: 80px;
+}
 .crx_credit_empty .crx_icon {
   color: #c9dcf3;
   font-size: 44px;
@@ -6842,8 +6896,8 @@ body {
 
 /* ---------- 服务入口：对齐官网尺寸（图标 36×36，文字 169×20） ---------- */
 .crx_home_body .crx_service_item {
-  justify-content: center;
-  padding: 0;
+  justify-content: flex-start;
+  padding: 35px 0;
 }
 .crx_home_body .crx_service_item img {
   display: block;
@@ -6906,11 +6960,25 @@ body {
   z-index: 1;
 }
 
-/* ---------- 顶部工具条：右侧 940×40，链接与下拉箭头对齐官网 ---------- */
+/* ---------- logo：与官网完全一致 200×50，距页头顶部 15px ---------- */
+.crx_home_body .crx_reg_brand {
+  flex: 0 0 200px;
+  width: 200px;
+  height: 50px;
+  margin-top: 15px;
+}
+.crx_home_body .crx_reg_brand img {
+  display: block;
+  width: 200px;
+  height: 50px;
+  max-width: none;
+}
+
+/* ---------- 顶部工具条：官网 wrapper 1200 内缩 5px，右侧 940×40 ---------- */
 .crx_home_body .crx_topbar_inner {
   width: 1200px;
   height: 80px;
-  padding: 7px 0 0;
+  padding: 0 5px;
   align-items: flex-start;
   justify-content: space-between;
   gap: 0;
@@ -6920,54 +6988,74 @@ body {
   flex: 0 0 940px;
   width: 940px;
   height: 40px;
-  margin-top: 10px;
-  align-items: flex-end;
+  margin-top: 24px;
+  align-items: flex-start;
   justify-content: space-between;
 }
+/* 官网：.header-search 390 宽、左外边距 90、上下 5px；输入 360×30 + 按钮 30×30 */
 .crx_home_body .crx_header_right .crx_topsearch {
   flex: 0 0 380px;
-  height: 40px;
-  margin: 0;
+  width: 380px;
+  height: 30px;
+  margin: 5px 0 0 90px;
+}
+/* 官网输入框 350×30，右侧 30×30 搜索按钮紧贴 */
+.crx_home_body .crx_header_right .crx_topsearch_input {
+  flex: 0 0 350px;
+  width: 350px;
+}
+/* 官网搜索图标 16×16 */
+.crx_home_body .crx_topsearch_btn .crx_oicon {
+  font-size: 16px;
+  line-height: 1;
 }
 .crx_home_body .crx_toplinks {
-  gap: 0;
+  gap: 10px;
   height: 40px;
+  margin: 0;
+  padding-right: 10px;
 }
 .crx_home_body .crx_toplinks > a,
+.crx_home_body .crx_toplinks .crx_topmenu_item > a,
 .crx_home_body .crx_toplinks .crx_header_user > a {
   display: inline-flex;
   height: 40px;
   align-items: center;
-  padding: 0 10.5px;
+  padding: 0;
   color: #3b99fc;
   font-size: 12px;
 }
 .crx_home_body .crx_toplinks > a:hover,
+.crx_home_body .crx_toplinks .crx_topmenu_item > a:hover,
 .crx_home_body .crx_toplinks .crx_header_user > a:hover { color: #2f8fe8; }
 .crx_home_body .crx_toplinks .crx_header_user > a { color: #333; }
-.crx_home_body .crx_toplinks_sep { margin: 0; color: #dcdcdc; }
+.crx_home_body .crx_toplinks_sep { margin: 0; color: #acd1f9; }
 .crx_home_body .crx_toplinks .crx_header_user {
-  gap: 0;
+  gap: 10px;
   margin-left: 0;
 }
 .crx_caret {
   display: inline-block;
   width: 0;
   height: 0;
-  margin-left: 6px;
-  border-top: 5px solid #9cc8f5;
-  border-right: 4.5px solid transparent;
-  border-left: 4.5px solid transparent;
+  margin-left: 3.13px;
+  border-top: 4.67px solid #acd1f9;
+  border-right: 4.67px solid transparent;
+  border-left: 4.67px solid transparent;
 }
 
-/* ---------- 主导航：每项 150×40，右侧 12×40 小箭头，悬停翻转向上 ---------- */
+/* ---------- 主导航：官网首项 145、其余 150×40，字号 14，箭头 12px ---------- */
 .crx_home_body .crx_navbar .crx_container {
   width: 1200px;
-  padding: 0;
+  padding: 0 0 0 5px;
 }
 .crx_home_body .crx_navbar_list li {
   flex: 0 0 150px;
   width: 150px;
+}
+.crx_home_body .crx_navbar_list li:first-child {
+  flex: 0 0 145px;
+  width: 145px;
 }
 .crx_home_body .crx_navbar_list a {
   display: flex;
@@ -6975,18 +7063,24 @@ body {
   width: 150px;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 0;
 }
-.crx_home_body .crx_nav_arrow {
-  display: inline-flex;
+.crx_home_body .crx_navbar_list li:first-child a {
+  flex: 0 0 145px;
+  width: 145px;
+}
+.crx_home_body .crx_icon_nav_arrow {
+  display: inline-block;
+  flex: 0 0 12px;
   width: 12px;
   height: 40px;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  transition: transform 0.2s ease;
+  margin-left: 4px;
+  font-size: 12px;
+  line-height: 40px;
+  text-align: center;
+  transition: transform 0.3s linear;
 }
-.crx_home_body .crx_navbar_list a:hover .crx_nav_arrow { transform: rotate(180deg); }
+.crx_home_body .crx_navbar_list a:hover .crx_icon_nav_arrow { transform: rotate(180deg); }
 
 /* ---------- 轮播图：与官网一致整幅铺满，高度 450 ---------- */
 
@@ -7003,7 +7097,7 @@ body {
   display: inline-flex;
   height: 40px;
   align-items: center;
-  padding: 0 10.5px;
+  padding: 0;
   color: #3b99fc;
   font-size: 12px;
 }
@@ -7300,7 +7394,23 @@ body {
   cursor: pointer;
 }
 .crx_qt_filter_toggle:hover { text-decoration: underline; }
-.crx_qt_filter_body { padding-top: 2px; }
+.crx_qt_filter_body {
+  max-height: 260px;
+  padding-top: 2px;
+  overflow: hidden;
+  opacity: 1;
+  transition: max-height 0.28s ease, opacity 0.28s ease, padding-top 0.28s ease;
+}
+.crx_qt_filter_body.crx_filter_closed {
+  max-height: 0;
+  padding-top: 0;
+  opacity: 0;
+}
+@keyframes crx_row_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.crx_row_in { animation: crx_row_in 0.32s ease both; }
 .crx_qt_pills { display: flex; flex-wrap: wrap; align-items: center; }
 .crx_qt_pill {
   display: inline-flex;
