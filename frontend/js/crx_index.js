@@ -16,7 +16,6 @@
   var crx_to = document.getElementById('crx_to');
   var crx_date = document.getElementById('crx_date');
   var crx_date_back = document.getElementById('crx_date_back');
-  var crx_date_back_row = document.getElementById('crx_date_back_row');
   var crx_form = document.getElementById('crx_query_form');
   var crx_swap = document.getElementById('crx_swap');
   var crx_recent_el = document.getElementById('crx_recent');
@@ -26,9 +25,29 @@
     crx_date.min = crx_util.dateStr(0);
     crx_date.value = crx_util.dateStr(1);
   }
+  var crx_date_go = document.getElementById('crx_date_go');
+  if (crx_date_go) {
+    crx_date_go.min = crx_util.dateStr(0);
+    crx_date_go.value = crx_util.dateStr(1);
+  }
   if (crx_date_back) {
     crx_date_back.min = crx_util.dateStr(0);
     crx_date_back.value = crx_util.dateStr(2);
+  }
+  var crx_date_transfer = document.getElementById('crx_date_transfer');
+  if (crx_date_transfer) {
+    crx_date_transfer.min = crx_util.dateStr(0);
+    crx_date_transfer.value = crx_util.dateStr(1);
+  }
+  var crx_refund_start = document.getElementById('crx_refund_start');
+  var crx_refund_end = document.getElementById('crx_refund_end');
+  if (crx_refund_start) {
+    crx_refund_start.min = crx_util.dateStr(0);
+    crx_refund_start.value = crx_util.dateStr(0);
+  }
+  if (crx_refund_end) {
+    crx_refund_end.min = crx_util.dateStr(0);
+    crx_refund_end.value = crx_util.dateStr(7);
   }
 
   /* ---------- 点击日历图标打开原生日期选择器 ---------- */
@@ -188,18 +207,119 @@
     });
   }
 
-  /* ---------- 单程 / 往返 ---------- */
+  /* ---------- 单程 / 往返 / 中转换乘 / 退改签 ---------- */
   var crx_trip_btns = crx_util.qsa('[data-crx-trip]');
+  var crx_trip_forms = crx_util.qsa('[data-crx-trip-form]');
+
+  function crx_show_trip(key) {
+    crx_trip_btns.forEach(function (item) {
+      item.classList.toggle('crx_active', item.getAttribute('data-crx-trip') === key);
+    });
+    crx_trip_forms.forEach(function (form) {
+      form.classList.toggle('crx_hide', form.getAttribute('data-crx-trip-form') !== key);
+    });
+    if (crx_recent_el) {
+      if (key === 'single') {
+        crx_render_history();
+      } else {
+        crx_recent_el.classList.add('crx_hide');
+      }
+    }
+  }
+
   crx_trip_btns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      crx_trip_btns.forEach(function (item) {
-        item.classList.toggle('crx_active', item === btn);
-      });
-      if (crx_date_back_row) {
-        crx_date_back_row.classList.toggle('crx_hide', btn.getAttribute('data-crx-trip') !== 'round');
-      }
+      crx_show_trip(btn.getAttribute('data-crx-trip'));
     });
   });
+
+  /* ---------- 往返查询 ---------- */
+  var crx_round_form = document.querySelector('[data-crx-trip-form="round"]');
+  if (crx_round_form) {
+    crx_round_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fromEl = document.getElementById('crx_from_round');
+      var toEl = document.getElementById('crx_to_round');
+      var from = fromEl.value.trim();
+      var to = toEl.value.trim();
+      var go = crx_date_go ? crx_date_go.value : '';
+      var back = crx_date_back ? crx_date_back.value : '';
+
+      if (!from) return crx_query_fail(fromEl, '请输入出发地');
+      if (!to) return crx_query_fail(toEl, '请输入到达地');
+      if (from === to) return crx_query_fail(toEl, '出发地与到达地不能相同');
+      if (!go) return crx_query_fail(crx_date_go, '请选择出发日期');
+      if (!back) return crx_query_fail(crx_date_back, '请选择返程日期');
+
+      crx_write_history(from, to);
+      location.href = 'list.html?from=' + encodeURIComponent(from) +
+        '&to=' + encodeURIComponent(to) + '&date=' + go + '&back=' + back;
+    });
+  }
+
+  /* ---------- 中转换乘查询 ---------- */
+  var crx_transfer_form = document.querySelector('[data-crx-trip-form="transfer"]');
+  if (crx_transfer_form) {
+    crx_transfer_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fromEl = document.getElementById('crx_from_transfer');
+      var toEl = document.getElementById('crx_to_transfer');
+      var from = fromEl.value.trim();
+      var to = toEl.value.trim();
+      var date = crx_date_transfer ? crx_date_transfer.value : '';
+
+      if (!from) return crx_query_fail(fromEl, '请输入出发地');
+      if (!to) return crx_query_fail(toEl, '请输入到达地');
+      if (from === to) return crx_query_fail(toEl, '出发地与到达地不能相同');
+      if (!date) return crx_query_fail(crx_date_transfer, '请选择乘车日期');
+
+      crx_write_history(from, to);
+      location.href = 'transfer.html?from=' + encodeURIComponent(from) +
+        '&to=' + encodeURIComponent(to) + '&date=' + date;
+    });
+  }
+
+  /* ---------- 退改签查询 ---------- */
+  var crx_refund_form = document.querySelector('[data-crx-trip-form="refund"]');
+  if (crx_refund_form) {
+    crx_refund_form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var start = crx_refund_start ? crx_refund_start.value : '';
+      var end = crx_refund_end ? crx_refund_end.value : '';
+      var codeEl = document.getElementById('crx_refund_code');
+      var typeEl = crx_refund_form.querySelector('input[name="crx_refund_type"]:checked');
+
+      if (!start) return crx_query_fail(crx_refund_start, '请选择开始日期');
+      if (!end) return crx_query_fail(crx_refund_end, '请选择结束日期');
+      if (start > end) return crx_query_fail(crx_refund_end, '结束日期不能早于开始日期');
+
+      console.log('[首页] 退改签查询', {
+        type: typeEl ? typeEl.value : 'order',
+        start: start,
+        end: end,
+        keyword: codeEl ? codeEl.value.trim() : ''
+      });
+      CrxCommon.toast('退改签查询为模拟功能，请以车站窗口为准');
+    });
+  }
+
+  /* ---------- 交换出发地 / 到达地（往返、中转换乘） ---------- */
+  function crx_bind_swap(btnId, fromId, toId) {
+    var btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var a = document.getElementById(fromId);
+      var b = document.getElementById(toId);
+      if (!a || !b) return;
+      var tmp = a.value;
+      a.value = b.value;
+      b.value = tmp;
+      a.parentNode.classList.remove('crx_error');
+      b.parentNode.classList.remove('crx_error');
+    });
+  }
+  crx_bind_swap('crx_swap_round', 'crx_from_round', 'crx_to_round');
+  crx_bind_swap('crx_swap_transfer', 'crx_from_transfer', 'crx_to_transfer');
 
   /* ---------- 左侧标签：车票 / 常用查询 / 订餐 ---------- */
   var crx_query_tabs = crx_util.qsa('[data-crx-query-tab]');
@@ -263,14 +383,14 @@
   var crx_notice_tab_btns = crx_util.qsa('[data-crx-notice-tab]');
   var crx_faq_list = [
     '实名制车票',
-    '互联网购票',
-    '随身携带品',
-    '丢失购票时使用的有效身份证件',
-    '广深港跨境列车',
     '售票窗口购票',
+    '互联网购票',
     '互联网退票',
+    '随身携带品',
     '进出站',
-    '使用居民身份证直接检票乘车'
+    '丢失购票时使用的有效身份证件',
+    '使用居民身份证直接检票乘车',
+    '广深港跨境列车'
   ];
   var crx_notice_current = '';
 
@@ -819,6 +939,10 @@
   crx_render_meal_orders();
 
   /* ---------- 新增站点联想输入框 ---------- */
+  crx_bind_suggest(document.getElementById('crx_from_round'), document.getElementById('crx_from_round_suggest'));
+  crx_bind_suggest(document.getElementById('crx_to_round'), document.getElementById('crx_to_round_suggest'));
+  crx_bind_suggest(document.getElementById('crx_from_transfer'), document.getElementById('crx_from_transfer_suggest'));
+  crx_bind_suggest(document.getElementById('crx_to_transfer'), document.getElementById('crx_to_transfer_suggest'));
   crx_bind_suggest(document.getElementById('crx_punctual_station'), document.getElementById('crx_punctual_station_suggest'));
   crx_bind_suggest(document.getElementById('crx_query_gate_station'), document.getElementById('crx_query_gate_station_suggest'));
   crx_bind_suggest(document.getElementById('crx_query_sale_station'), document.getElementById('crx_query_sale_station_suggest'));

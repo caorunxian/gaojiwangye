@@ -6987,3 +6987,380 @@ body {
   width: 1200px;
   transform: translateX(-50%);
 }
+
+/* ===================== 官网结构对齐（2026-12-08） ===================== */
+
+/* ---------- 头部右侧下拉：English / 我的12306 ---------- */
+.crx_home_body .crx_toplinks .crx_topmenu_item {
+  position: relative;
+  display: flex;
+  height: 40px;
+  align-items: center;
+}
+.crx_home_body .crx_toplinks .crx_topmenu_item > a {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  padding: 0 10.5px;
+  color: #3b99fc;
+  font-size: 12px;
+}
+.crx_home_body .crx_toplinks .crx_topmenu_item > a:hover { color: #2f8fe8; }
+.crx_home_body .crx_toplinks .crx_topmenu_item:hover > a .crx_caret {
+  transform: rotate(180deg);
+}
+.crx_caret { transition: transform 0.2s ease; }
+
+.crx_home_body .crx_toplinks .crx_topmenu_bd {
+  display: none;
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  z-index: 1300;
+  min-width: 112px;
+  padding: 4px 0;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transform: translateX(-50%);
+}
+.crx_home_body .crx_toplinks .crx_topmenu_bd_wide {
+  left: auto;
+  right: 0;
+  min-width: 158px;
+  transform: none;
+}
+.crx_home_body .crx_topmenu_item:hover .crx_topmenu_bd { display: block; }
+.crx_home_body .crx_toplinks .crx_topmenu_bd a {
+  display: block;
+  height: 28px;
+  padding: 0 14px;
+  color: #333;
+  font-size: 12px;
+  line-height: 28px;
+  text-align: left;
+  white-space: nowrap;
+}
+.crx_home_body .crx_toplinks .crx_topmenu_bd a:hover {
+  background: #f5f9ff;
+  color: #3b99fc;
+}
+.crx_home_body .crx_toplinks .crx_topmenu_line {
+  display: block;
+  height: 1px;
+  margin: 4px 0;
+  background: #eeeeee;
+}
+
+/* ---------- 主导航悬停下拉（对照官网 mega menu） ---------- */
+.crx_navbar { position: relative; }
+.crx_home_body .crx_navbar_list > li { position: relative; }
+.crx_home_body .crx_nav_drop {
+  display: none;
+  position: absolute;
+  top: 40px;
+  left: 0;
+  z-index: 1200;
+  padding: 16px 24px 18px;
+  border: 1px solid #e2e2e2;
+  border-top: 0;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+}
+.crx_home_body .crx_nav_drop_right {
+  left: auto;
+  right: 0;
+}
+.crx_home_body .crx_navbar_list > li:hover > .crx_nav_drop { display: flex; }
+.crx_home_body .crx_navbar_list > li:hover > a { background: rgba(255, 255, 255, 0.12); }
+.crx_home_body .crx_nav_drop_col {
+  flex: 0 0 auto;
+  padding-right: 30px;
+  margin-right: 30px;
+  border-right: 1px solid #ededed;
+}
+.crx_home_body .crx_nav_drop_col:last-child {
+  padding-right: 0;
+  margin-right: 0;
+  border-right: 0;
+}
+.crx_home_body .crx_nav_drop_tit {
+  margin: 0 0 8px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 22px;
+}
+.crx_home_body .crx_nav_drop_list li { display: block; }
+.crx_home_body .crx_navbar_list .crx_nav_drop_list li {
+  flex: none;
+  width: auto;
+}
+.crx_home_body .crx_navbar_list .crx_nav_drop_list a {
+  display: block;
+  width: auto;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  color: #666;
+  font-size: 13px;
+  line-height: 28px;
+  text-align: left;
+}
+.crx_home_body .crx_navbar_list .crx_nav_drop_list a:hover {
+  background: transparent;
+  color: #3b99fc;
+}
+.crx_home_body .crx_navbar_list .crx_nav_drop_more { color: #999; }
+
+/* ===================== 车票页结构对齐（2026-12-08） ===================== */
+
+/* 当前导航项：白底蓝字 */
+.crx_home_body .crx_navbar_list li.crx_navbar_active > a,
+.crx_home_body .crx_navbar_list li.crx_navbar_active > a:hover {
+  background: #fff;
+  color: #2676e3;
+}
+.crx_home_body .crx_navbar_list li.crx_navbar_active > a .crx_icon { color: #2676e3; }
+
+/* 查询条件区 */
+.crx_sear_box {
+  display: flex;
+  align-items: stretch;
+  min-height: 100px;
+}
+.crx_sear_trip {
+  flex: 0 0 62px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 20px;
+}
+.crx_sear_trip label {
+  display: block;
+  height: 30px;
+  line-height: 30px;
+  color: #666;
+  font-size: 14px;
+  cursor: pointer;
+}
+.crx_sear_trip input { margin: 0 6px 0 0; vertical-align: -2px; accent-color: #3b99fc; }
+.crx_sear_trip label:has(input:checked) { color: #1c7ed6; font-weight: 700; }
+
+.crx_sear_fields {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 20px;
+}
+.crx_sear_item {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-right: 10px;
+}
+.crx_sear_item > label {
+  margin-bottom: 4px;
+  color: #999;
+  font-size: 12px;
+  line-height: 18px;
+}
+.crx_sear_inp { position: relative; }
+.crx_sear_inp input {
+  width: 168px;
+  height: 32px;
+  padding: 0 26px 0 8px;
+  border: 1px solid #cfcfd3;
+  border-radius: 0;
+  background: #fff;
+  color: #333;
+  font-size: 13px;
+  outline: none;
+}
+.crx_sear_item_from .crx_sear_inp input,
+.crx_sear_item_to .crx_sear_inp input { font-size: 16px; font-weight: 700; }
+.crx_sear_inp input:focus { border-color: #3b99fc; }
+.crx_sear_inp input::placeholder { color: #b7b7b7; font-size: 13px; font-weight: 400; }
+.crx_sear_item_date .crx_sear_inp input { width: 138px; font-size: 13px; }
+.crx_sear_inp input:disabled { background: #f5f5f5; color: #bbb; }
+.crx_sear_item_date .crx_oicon_date {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  margin-top: -8px;
+  color: #3b99fc;
+  font-size: 16px;
+  pointer-events: none;
+}
+.crx_sear_item.crx_error .crx_sear_inp input { border-color: #e33b3b; }
+.crx_sear_item.crx_disabled { opacity: 0.6; }
+
+.crx_sear_swap {
+  width: 28px;
+  height: 32px;
+  margin: 0 6px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3b99fc;
+  font-size: 20px;
+  cursor: pointer;
+}
+.crx_sear_swap:hover { color: #1c7ed6; }
+
+.crx_sear_aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  margin-left: auto;
+}
+.crx_sear_psg {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #666;
+}
+.crx_sear_psg label { margin-left: 14px; cursor: pointer; }
+.crx_sear_psg input { margin: 0 4px 0 0; vertical-align: -2px; accent-color: #3b99fc; }
+.crx_sear_psg label:has(input:checked) { color: #1c7ed6; }
+.crx_sear_btn {
+  width: 100px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #ff8000;
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+.crx_sear_btn:hover { background: #f07800; }
+
+/* 日期带：清除基础样式的上边距与边框，避免下方星期被裁切 */
+.crx_ticket_body .crx_qt_datebar .crx_date_strip {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+.crx_ticket_body .crx_qt_datebar .crx_date_item {
+  padding: 0;
+  gap: 1px;
+}
+
+/* 筛选区：官网灰底、标签化选项 */
+.crx_qt_filter { padding: 6px 0 10px; background: #f8f8f8; }.crx_qt_filter_head { min-height: 30px; }
+.crx_qt_time_select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid #d5d5d5;
+  background: #fff;
+  color: #333;
+  font-size: 12px;
+  outline: none;
+}
+.crx_qt_filter_toggle {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3b99fc;
+  font-size: 12px;
+  cursor: pointer;
+}
+.crx_qt_filter_toggle:hover { text-decoration: underline; }
+.crx_qt_filter_body { padding-top: 2px; }
+.crx_qt_pills { display: flex; flex-wrap: wrap; align-items: center; }
+.crx_qt_pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  margin: 2px 8px 2px 0;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: #666;
+  font-size: 12px;
+  line-height: 24px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.crx_qt_pill:hover { color: #1c7ed6; }
+.crx_qt_pill.crx_active { color: #1c7ed6; font-weight: 700; }
+.crx_qt_tag.crx_qt_pill { position: relative; }
+.crx_qt_tag.crx_qt_pill input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.crx_qt_tag.crx_qt_pill:has(input:checked) { color: #1c7ed6; font-weight: 700; }
+.crx_qt_tag.crx_qt_pill span { color: inherit; font-size: 12px; }
+
+.crx_qt_station_filter .crx_filter_opt {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  margin: 2px 8px 2px 0;
+  padding: 0 6px;
+  color: #666;
+  font-size: 12px;
+  cursor: pointer;
+}
+.crx_qt_station_filter .crx_filter_opt input { display: none; }
+.crx_qt_station_filter .crx_filter_opt:has(input:checked) { color: #1c7ed6; font-weight: 700; }
+
+/* 结果区：开关条、表头、席别价格 */
+.crx_sear_result {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 30px;
+  padding: 6px 0 2px;
+  background: #fff;
+}
+.crx_result_toggles { padding: 0; text-align: right; }
+.crx_result_toggles label { margin-left: 20px; color: #666; }
+.crx_result_toggles label:hover { color: #1c7ed6; }
+
+.crx_qt_resultbar { height: 36px; line-height: 36px; }
+.crx_qt_result_meta { color: #999; }
+
+.crx_train_table_wide thead th {
+  height: 48px;
+  padding: 3px 1px;
+  font-size: 11px;
+  line-height: 13px;
+}
+.crx_train_table_wide tbody td { height: 64px; }
+.crx_train_table_wide th:nth-child(1) { width: 70px; }
+.crx_train_table_wide th:nth-child(2) { width: 86px; }
+.crx_train_table_wide th:nth-child(3) { width: 92px; }
+.crx_train_table_wide th:nth-child(4) { width: 62px; }
+.crx_train_table_wide th:nth-child(5),
+.crx_train_table_wide th:nth-child(6),
+.crx_train_table_wide th:nth-child(7),
+.crx_train_table_wide th:nth-child(8),
+.crx_train_table_wide th:nth-child(9),
+.crx_train_table_wide th:nth-child(10),
+.crx_train_table_wide th:nth-child(11),
+.crx_train_table_wide th:nth-child(12),
+.crx_train_table_wide th:nth-child(13),
+.crx_train_table_wide th:nth-child(14),
+.crx_train_table_wide th:nth-child(15) { width: 52px; }
+.crx_train_table_wide th:nth-child(16) { width: 66px; }
+
+.crx_train_table_wide .crx_cell_seat { line-height: 18px; }
+.crx_train_table_wide .crx_seat_has { display: block; color: #333; font-weight: 700; }
+.crx_train_table_wide .crx_seat_none { display: block; color: #999; }
+.crx_train_table_wide .crx_seat_price { display: block; color: #f07800; font-size: 11px; line-height: 14px; }
+.crx_train_table_wide .crx_seat_dash { color: #ccc; }
+.crx_train_table_wide .crx_cell_remark { white-space: nowrap; }

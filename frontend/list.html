@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
   姓名：【caorunxian】 | 学号：【24001010213】 |
-  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>中国铁路12306 · 车票查询 | caorunxian</title>
-  <link rel="stylesheet" href="css/caorunxian.css?v=20261207d">
+  <title>中国铁路12306网站</title>
+  <link rel="stylesheet" href="css/caorunxian.css?v=20261208c">
 </head>
-<body class="crx_page_body crx_ticket_body">
+<body class="crx_page_body crx_ticket_body crx_home_body">
 
   <!-- ===================== 顶部白色工具条 ===================== -->
   <div class="crx_topbar">
@@ -19,90 +19,270 @@
         <img src="images/official/logo.png" alt="中国铁路12306">
       </a>
 
-      <div class="crx_topsearch">
-        <input type="text" id="crx_topsearch_input" class="crx_topsearch_input"
-               placeholder="搜索车票、餐饮、常旅客、相关规章" autocomplete="off">
-        <button type="button" class="crx_topsearch_btn" id="crx_topsearch_btn" aria-label="搜索">
-          <i class="crx_icon crx_icon_search"></i>
-        </button>
-      </div>
+      <div class="crx_header_right">
+        <div class="crx_topsearch">
+          <input type="text" id="crx_topsearch_input" class="crx_topsearch_input"
+                 placeholder="搜索车票、餐饮、常旅客、相关规章" autocomplete="off">
+          <button type="button" class="crx_topsearch_btn" id="crx_topsearch_btn" aria-label="搜索">
+            <i class="crx_oicon crx_oicon_search"></i>
+          </button>
+        </div>
 
-      <div class="crx_toplinks">
-        <a href="#">无障碍</a><span class="crx_toplinks_sep">|</span>
-        <a href="#">敬老版</a><span class="crx_toplinks_sep">|</span>
-        <a href="#">English</a><span class="crx_toplinks_sep">|</span>
-        <a href="profile.html">我的12306</a>
-        <div class="crx_header_user" id="crx_header_user">
-          <a href="login.html">登录</a>
+        <div class="crx_toplinks">
+          <a href="#">无障碍</a><span class="crx_toplinks_sep">|</span>
+          <a href="#">敬老版</a><span class="crx_toplinks_sep">|</span>
+          <div class="crx_topmenu_item">
+            <a class="crx_toplink_caret" href="javascript:;">English<i class="crx_caret"></i></a>
+            <div class="crx_topmenu_bd">
+              <a href="index.html">简体中文</a>
+              <a href="#">English</a>
+            </div>
+          </div>
           <span class="crx_toplinks_sep">|</span>
-          <a href="register.html">注册</a>
+          <div class="crx_topmenu_item">
+            <a class="crx_toplink_caret" href="profile.html">我的12306<i class="crx_caret"></i></a>
+            <div class="crx_topmenu_bd crx_topmenu_bd_wide">
+              <a href="profile.html">火车票订单</a>
+              <a href="#">候补订单</a>
+              <a href="#">计次•定期票订单</a>
+              <a href="#">约号订单</a>
+              <a href="#">电子发票</a>
+              <a href="#">待补票订单</a>
+              <a href="#">本人车票</a>
+              <span class="crx_topmenu_line"></span>
+              <a href="#">我的餐饮•特产</a>
+              <a href="#">我的保险</a>
+              <a href="#">我的会员</a>
+              <span class="crx_topmenu_line"></span>
+              <a href="profile.html">查看个人信息</a>
+              <a href="#">账户安全</a>
+              <span class="crx_topmenu_line"></span>
+              <a href="#">乘车人</a>
+              <a href="#">地址管理</a>
+              <span class="crx_topmenu_line"></span>
+              <a href="#">温馨服务查询</a>
+            </div>
+          </div>
+          <span class="crx_toplinks_sep">|</span>
+          <div class="crx_header_user" id="crx_header_user">
+            <a href="login.html">登录</a>
+            <a href="register.html">注册</a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ===================== 蓝色主导航 ===================== -->
+  <!-- ===================== 蓝色主导航（当前：车票） ===================== -->
   <nav class="crx_navbar">
     <div class="crx_container">
       <ul class="crx_navbar_list">
         <li><a href="index.html">首页</a></li>
-        <li class="crx_navbar_active"><a href="list.html">车票</a></li>
-        <li><a href="#">团购服务</a></li>
-        <li><a href="#">会员服务</a></li>
-        <li><a href="#">站车服务</a></li>
-        <li><a href="#">商旅服务</a></li>
-        <li><a href="help.html">出行指南</a></li>
-        <li><a href="transfer.html">信息查询</a></li>
+        <li class="crx_navbar_active">
+          <a href="list.html">车票<i class="crx_icon crx_icon_nav_arrow"></i></a>
+          <div class="crx_nav_drop">
+            <div class="crx_nav_drop_col">
+              <h3 class="crx_nav_drop_tit">购买</h3>
+              <ul class="crx_nav_drop_list">
+                <li><a href="list.html">单程</a></li>
+                <li><a href="list.html">往返</a></li>
+                <li><a href="transfer.html">中转换乘</a></li>
+                <li><a href="#">计次•定期票</a></li>
+              </ul>
+            </div>
+            <div class="crx_nav_drop_col">
+              <h3 class="crx_nav_drop_tit">变更</h3>
+              <ul class="crx_nav_drop_list">
+                <li><a href="help.html#crx_help_refund">退票</a></li>
+                <li><a href="help.html#crx_help_refund">改签</a></li>
+                <li><a href="help.html#crx_help_refund">变更到站</a></li>
+              </ul>
+            </div>
+            <div class="crx_nav_drop_col">
+              <h3 class="crx_nav_drop_tit">更多</h3>
+              <ul class="crx_nav_drop_list">
+                <li><a href="#">中铁银通卡</a></li>
+                <li><a href="#">国际列车</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="javascript:;">团购服务<i class="crx_icon crx_icon_nav_arrow"></i></a>
+          <div class="crx_nav_drop">
+            <div class="crx_nav_drop_col">
+              <ul class="crx_nav_drop_list">
+                <li><a href="#">学生团体</a></li>
+                <li><a href="#">定制型列车</a></li>
+                <li><a href="#">务工人员</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="javascript:;">会员服务<i class="crx_icon crx_icon_nav_arrow"></i></a>
+          <div class="crx_nav_drop">
+            <div class="crx_nav_drop_col">
+              <ul class="crx_nav_drop_list">
+                <li><a href="#">会员管理</a></li>
+                <li><a href="#">积分账户</a></li>
+                <li><a href="#">积分兑换</a></li>
+                <li><a href="#">会员专享</a></li>
+                <li><a href="#">会员中心</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="javascript:;">站车服务<i class="crx_icon crx_icon_nav_arrow"></i></a>
+          <div class="crx_nav_drop">
+            <div class="crx_nav_drop_col">
+              <ul class="crx_nav_drop_list">
+                <li><a href="#">特殊重点旅客</a></li>
+                <li><a href="#">便民托运</a></li>
+                <li><a href="#">约车服务</a></li>
+                <li><a href="#">车站引导</a></li>
+                <li><a href="#">遗失物品查找</a></li>
+                <li><a href="#">动车组介绍</a></li>
+                <li><a href="#">站车风采</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="javascript:;">商旅服务<i class="crx_icon crx_icon_nav_arrow"></i></a>
+          <div class="crx_nav_drop">
+            <div class="crx_nav_drop_col">
+              <ul class="crx_nav_drop_list">
+                <li><a href="#">餐饮•特产</a></li>
+                <li><a href="#">保险</a></li>
+                <li><a href="#">雪具快运</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="help.html">出行指南<i class="crx_icon crx_icon_nav_arrow"></i></a>
+          <div class="crx_nav_drop">
+            <div class="crx_nav_drop_col">
+              <h3 class="crx_nav_drop_tit">常见问题</h3>
+              <ul class="crx_nav_drop_list">
+                <li><a href="help.html">车票</a></li>
+                <li><a href="help.html">购票</a></li>
+                <li><a href="help.html">改签</a></li>
+                <li><a href="help.html">退票</a></li>
+                <li><a href="help.html" class="crx_nav_drop_more">更多&gt;&gt;</a></li>
+              </ul>
+            </div>
+            <div class="crx_nav_drop_col">
+              <h3 class="crx_nav_drop_tit">旅客须知</h3>
+              <ul class="crx_nav_drop_list">
+                <li><a href="help.html">身份核验</a></li>
+                <li><a href="help.html" class="crx_nav_drop_more">更多&gt;&gt;</a></li>
+              </ul>
+            </div>
+            <div class="crx_nav_drop_col">
+              <h3 class="crx_nav_drop_tit">相关章程</h3>
+              <ul class="crx_nav_drop_list">
+                <li><a href="help.html">铁路旅客运输规程</a></li>
+                <li><a href="help.html">广深港高速铁路跨境旅客运输组织规则</a></li>
+                <li><a href="help.html">铁路旅客禁止、限制携带和托运物品目录</a></li>
+                <li><a href="help.html" class="crx_nav_drop_more">更多&gt;&gt;</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a href="transfer.html">信息查询<i class="crx_icon crx_icon_nav_arrow"></i></a>
+          <div class="crx_nav_drop crx_nav_drop_right">
+            <div class="crx_nav_drop_col">
+              <h3 class="crx_nav_drop_tit">常用查询</h3>
+              <ul class="crx_nav_drop_list">
+                <li><a href="#">正晚点</a></li>
+                <li><a href="#">时刻表</a></li>
+                <li><a href="#">公布票价</a></li>
+                <li><a href="#">检票口</a></li>
+                <li><a href="#">起售时间</a></li>
+                <li><a href="#">天气</a></li>
+                <li><a href="#">交通查询</a></li>
+                <li><a href="#">代售点</a></li>
+                <li><a href="#">客服电话</a></li>
+                <li><a href="#">列车状态</a></li>
+              </ul>
+            </div>
+            <div class="crx_nav_drop_col">
+              <ul class="crx_nav_drop_list">
+                <li><a href="#">团体票业务联系方式查询</a></li>
+                <li><a href="help.html">最新发布</a></li>
+                <li><a href="help.html">信用信息</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
       </ul>
     </div>
   </nav>
 
-  <!-- ===================== 查询条件区 ===================== -->
+  <!-- ===================== 车票查询条件（对照官网 sear-box） ===================== -->
   <section class="crx_qt_search">
     <div class="crx_container">
-      <form class="crx_qt_form" id="crx_list_form" novalidate autocomplete="off">
+      <form class="crx_sear_box" id="crx_list_form" novalidate autocomplete="off">
 
-        <div class="crx_qt_tripbox">
+        <div class="crx_sear_trip">
           <label><input type="radio" name="crx_list_trip" value="oneway" checked><span>单程</span></label>
           <label><input type="radio" name="crx_list_trip" value="round"><span>往返</span></label>
         </div>
 
-        <div class="crx_qt_field crx_qt_field_from" id="crx_list_from_ctrl">
-          <label for="crx_list_from">出发地</label>
-          <input type="text" id="crx_list_from" placeholder="简拼/全拼/汉字" maxlength="20">
-          <i class="crx_icon crx_icon_place crx_qt_field_icon"></i>
-          <div class="crx_suggest" id="crx_list_from_suggest"></div>
+        <div class="crx_sear_fields">
+          <div class="crx_sear_item crx_sear_item_from" id="crx_list_from_ctrl">
+            <label for="crx_list_from">出发地</label>
+            <div class="crx_sear_inp">
+              <input type="text" id="crx_list_from" placeholder="简拼/全拼/汉字" maxlength="20">
+              <div class="crx_suggest" id="crx_list_from_suggest"></div>
+            </div>
+          </div>
+
+          <button type="button" class="crx_sear_swap" id="crx_list_swap" title="交换出发地与目的地" aria-label="交换出发地与目的地">
+            <i class="crx_oicon crx_oicon_qiehuan"></i>
+          </button>
+
+          <div class="crx_sear_item crx_sear_item_to" id="crx_list_to_ctrl">
+            <label for="crx_list_to">目的地</label>
+            <div class="crx_sear_inp">
+              <input type="text" id="crx_list_to" placeholder="简拼/全拼/汉字" maxlength="20">
+              <div class="crx_suggest" id="crx_list_to_suggest"></div>
+            </div>
+          </div>
+
+          <div class="crx_sear_item crx_sear_item_date" id="crx_list_date_ctrl">
+            <label for="crx_list_date">出发日</label>
+            <div class="crx_sear_inp">
+              <input type="date" id="crx_list_date">
+              <i class="crx_oicon crx_oicon_date"></i>
+            </div>
+          </div>
+
+          <div class="crx_sear_item crx_sear_item_date crx_sear_item_back" id="crx_list_date_back_ctrl">
+            <label for="crx_list_date_back">返程日</label>
+            <div class="crx_sear_inp">
+              <input type="date" id="crx_list_date_back" disabled>
+              <i class="crx_oicon crx_oicon_date"></i>
+            </div>
+          </div>
         </div>
 
-        <button type="button" class="crx_qt_swap" id="crx_list_swap" title="交换出发地与目的地" aria-label="交换">
-          <i class="crx_icon crx_icon_swap"></i>
-        </button>
-
-        <div class="crx_qt_field crx_qt_field_to" id="crx_list_to_ctrl">
-          <label for="crx_list_to">目的地</label>
-          <input type="text" id="crx_list_to" placeholder="简拼/全拼/汉字" maxlength="20">
-          <i class="crx_icon crx_icon_place crx_qt_field_icon"></i>
-          <div class="crx_suggest" id="crx_list_to_suggest"></div>
+        <div class="crx_sear_aside">
+          <div class="crx_sear_psg">
+            <label><input type="radio" name="crx_list_psg" value="normal" checked><span>普通</span></label>
+            <label><input type="radio" name="crx_list_psg" value="student"><span>学生</span></label>
+          </div>
+          <button type="submit" class="crx_sear_btn" id="crx_list_submit">查&nbsp;询</button>
         </div>
-
-        <div class="crx_qt_field crx_qt_field_date" id="crx_list_date_ctrl">
-          <label for="crx_list_date">出发日</label>
-          <input type="date" id="crx_list_date">
-          <i class="crx_icon crx_icon_calendar crx_qt_field_icon"></i>
-        </div>
-
-        <div class="crx_qt_field crx_qt_field_date crx_qt_field_back" id="crx_list_date_back_ctrl">
-          <label for="crx_list_date_back">返程日</label>
-          <input type="date" id="crx_list_date_back" disabled>
-          <i class="crx_icon crx_icon_calendar crx_qt_field_icon"></i>
-        </div>
-
-        <button type="submit" class="crx_qt_search_btn" id="crx_list_submit">查&nbsp;询</button>
       </form>
     </div>
   </section>
 
-  <!-- ===================== 日期带 ===================== -->
+  <!-- ===================== 15 天日期带 ===================== -->
   <section class="crx_qt_datebar">
     <div class="crx_container crx_qt_datebar_inner">
       <button type="button" class="crx_date_arrow" id="crx_date_prev" aria-label="前一天">
@@ -115,51 +295,63 @@
     </div>
   </section>
 
-  <!-- ===================== 筛选区 ===================== -->
+  <!-- ===================== 筛选区（对照官网 sear-sel） ===================== -->
   <section class="crx_qt_filter" id="crx_filter_bar">
     <div class="crx_container">
 
-      <div class="crx_qt_filter_row">
-        <span class="crx_qt_filter_label">出发时间：</span>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-time="凌晨">凌晨<span>00:00-06:00</span></label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-time="上午">上午<span>06:00-12:00</span></label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-time="下午">下午<span>12:00-18:00</span></label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-time="晚上">晚上<span>18:00-24:00</span></label>
+      <div class="crx_qt_filter_row crx_qt_filter_head">
+        <span class="crx_qt_filter_label">发车时间：</span>
+        <select class="crx_qt_time_select" id="crx_time_select">
+          <option value="">00:00--24:00</option>
+          <option value="凌晨">00:00--06:00</option>
+          <option value="上午">06:00--12:00</option>
+          <option value="下午">12:00--18:00</option>
+          <option value="晚上">18:00--24:00</option>
+        </select>
+        <button type="button" class="crx_qt_filter_toggle" id="crx_filter_toggle">收起筛选</button>
       </div>
 
-      <div class="crx_qt_filter_row">
-        <span class="crx_qt_filter_label">车次类型：</span>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-type="G">高速(G)</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-type="D">动车(D)</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-type="C">城际(C)</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-type="Z">直达(Z)</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-type="T">特快(T)</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-type="K">快速(K)</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-type="OTHER">其他</label>
-      </div>
+      <div class="crx_qt_filter_body" id="crx_filter_body">
+        <div class="crx_qt_filter_row">
+          <span class="crx_qt_filter_label">车次类型：</span>
+          <div class="crx_qt_pills">
+            <button type="button" class="crx_qt_pill crx_qt_pill_all crx_active" data-crx-type-all>全部</button>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-type="G"><span>G-高铁</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-type="D"><span>D-动车</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-type="C"><span>C-城际</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-type="Z"><span>Z-直达</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-type="T"><span>T-特快</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-type="K"><span>K-快速</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-type="OTHER"><span>其他</span></label>
+          </div>
+        </div>
 
-      <div class="crx_qt_filter_row">
-        <span class="crx_qt_filter_label">席别类型：</span>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-seat="商务座">商务座</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-seat="一等座">一等座</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-seat="二等座">二等座</label>
-        <label class="crx_qt_tag"><input type="checkbox" data-crx-seat="无座">无座</label>
-      </div>
+        <div class="crx_qt_filter_row">
+          <span class="crx_qt_filter_label">车次席别：</span>
+          <div class="crx_qt_pills">
+            <button type="button" class="crx_qt_pill crx_qt_pill_all crx_active" data-crx-seat-all>全部</button>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-seat="商务座"><span>商务座</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-seat="一等座"><span>一等座</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-seat="二等座"><span>二等座</span></label>
+            <label class="crx_qt_tag crx_qt_pill"><input type="checkbox" data-crx-seat="无座"><span>无座</span></label>
+          </div>
+        </div>
 
-      <div class="crx_qt_filter_row">
-        <span class="crx_qt_filter_label">出发车站：</span>
-        <span class="crx_qt_station_filter" id="crx_filter_from_stations"></span>
-      </div>
+        <div class="crx_qt_filter_row">
+          <span class="crx_qt_filter_label">出发车站：</span>
+          <div class="crx_qt_pills">
+            <button type="button" class="crx_qt_pill crx_qt_pill_all crx_active" data-crx-station-all="from">全部</button>
+            <span class="crx_qt_station_filter" id="crx_filter_from_stations"></span>
+          </div>
+        </div>
 
-      <div class="crx_qt_filter_row">
-        <span class="crx_qt_filter_label">到达车站：</span>
-        <span class="crx_qt_station_filter" id="crx_filter_to_stations"></span>
-      </div>
-
-      <div class="crx_result_toggles">
-        <label><input type="checkbox" id="crx_toggle_discount">显示折扣车次</label>
-        <label><input type="checkbox" id="crx_toggle_points">显示积分兑换车次</label>
-        <label><input type="checkbox" id="crx_toggle_bookable">显示全部可预订车次</label>
+        <div class="crx_qt_filter_row">
+          <span class="crx_qt_filter_label">到达车站：</span>
+          <div class="crx_qt_pills">
+            <button type="button" class="crx_qt_pill crx_qt_pill_all crx_active" data-crx-station-all="to">全部</button>
+            <span class="crx_qt_station_filter" id="crx_filter_to_stations"></span>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -168,6 +360,14 @@
   <!-- ===================== 车次列表 ===================== -->
   <main class="crx_qt_main">
     <div class="crx_container">
+
+      <div class="crx_sear_result">
+        <div class="crx_result_toggles">
+          <label><input type="checkbox" id="crx_toggle_discount">显示折扣车次</label>
+          <label><input type="checkbox" id="crx_toggle_points">显示积分兑换车次</label>
+          <label><input type="checkbox" id="crx_toggle_bookable">显示全部可预订车次</label>
+        </div>
+      </div>
 
       <div class="crx_qt_resultbar">
         <div class="crx_qt_resultinfo">
@@ -191,46 +391,59 @@
     </div>
   </main>
 
-  <!-- ===================== 页脚 ===================== -->
-  <footer class="crx_login_footer">
-    <div class="crx_login_footer_main">
-      <div class="crx_login_footer_links">
-        <h2>友情链接</h2>
-        <ul>
-          <li><a href="#"><img src="images/official/link05.png" alt="中国铁路"></a></li>
-          <li><a href="#"><img src="images/official/link02.png" alt="中国铁道科学研究院"></a></li>
-          <li><a href="#"><img src="images/official/link03.png" alt="95306"></a></li>
-          <li><a href="#"><img src="images/official/link04.png" alt="95572"></a></li>
-        </ul>
+  <!-- ===================== 官方风格页脚 ===================== -->
+  <footer class="crx_site_footer">
+    <div class="crx_container crx_site_footer_top">
+      <div class="crx_footer_links_col">
+        <span class="crx_footer_title">友情链接</span>
+        <div class="crx_footer_partners">
+          <a class="crx_footer_partner" href="#"><img src="images/official/link05.png" alt="中国国家铁路集团有限公司"></a>
+          <a class="crx_footer_partner" href="#"><img src="images/official/link02.png" alt="中国铁路财产保险自保有限公司"></a>
+          <a class="crx_footer_partner" href="#"><img src="images/official/link03.png" alt="中国铁路95306网"></a>
+          <a class="crx_footer_partner" href="#"><img src="images/official/link04.png" alt="中铁快运股份有限公司"></a>
+        </div>
       </div>
-      <ul class="crx_login_footer_codes">
-        <li>
-          <h2>中国铁路官方微信</h2>
-          <div class="crx_login_code_pic"><img src="images/official/zgtlwb.png" alt="中国铁路官方微信"></div>
-        </li>
-        <li>
-          <h2>中国铁路官方微博</h2>
-          <div class="crx_login_code_pic"><img src="images/official/zgtlwx.png" alt="中国铁路官方微博"></div>
-        </li>
-        <li class="crx_login_code_small">
-          <h2>12306 公众号</h2>
-          <div class="crx_login_code_pic"><img src="images/official/public.png" alt="12306 公众号"></div>
-        </li>
-        <li class="crx_login_code_small">
-          <h2>铁路12306</h2>
-          <div class="crx_login_code_pic"><img src="images/official/download.png" alt="铁路12306"></div>
-        </li>
-      </ul>
+
+      <div class="crx_footer_qrs">
+        <div class="crx_footer_qr">
+          <span>中国铁路官方微信</span>
+          <img src="images/official/zgtlwb.png" alt="中国铁路官方微信">
+        </div>
+        <div class="crx_footer_qr">
+          <span>中国铁路官方微博</span>
+          <img src="images/official/zgtlwx.png" alt="中国铁路官方微博">
+        </div>
+        <div class="crx_footer_qr">
+          <span>12306 公众号</span>
+          <img src="images/official/public.png" alt="12306 公众号">
+        </div>
+        <div class="crx_footer_qr">
+          <span>铁路12306</span>
+          <img src="images/official/download.png" alt="铁路12306 APP下载二维码">
+        </div>
+      </div>
+
+      <div class="crx_footer_app">
+        <p>官方APP下载，目前铁路未授权其他网站或APP开展类似服务内容，敬请广大用户注意。</p>
+      </div>
     </div>
-    <div class="crx_login_copyright">
-      <p>版权所有©2008-2025　中国铁道科学研究院集团有限公司　技术支持：铁旅科技有限公司</p>
-      <p>
-        <img class="crx_login_gongan" src="images/official/gongan.png" alt="公安"> 京公网安备 11010802038392号
-        <span>|</span> 京ICP备05020493号-4 <span>|</span> ICP证：京B2-20202537
-      </p>
-      <p class="crx_login_lesson">课程作业 · 数据为模拟数据</p>
+
+    <div class="crx_site_footer_bar">
+      <div class="crx_container crx_footer_bar_inner">
+        <div class="crx_footer_legal">
+          <p>版权所有©2008-2027 中国铁道科学研究院集团有限公司 技术支持：铁旅科技有限公司<span class="crx_footer_quicklinks"><a href="help.html">帮助中心</a><a href="transfer.html">中转接续</a><a href="assistant.html">AI 助手</a><a href="admin/index.html">后台管理</a></span></p>
+          <p><img class="crx_footer_gongan" src="images/official/gongan.png" alt="公安"> 京公网安备 11010802038392号 | 京ICP备05020493号-4 | ICP证：京B2-20202537 | 营业执照 | 课程作业 · 数据为模拟数据</p>
+        </div>
+        <div class="crx_footer_access">
+          <img src="images/official/footer-slh.jpg" alt="适老化 无障碍服务">
+        </div>
+      </div>
     </div>
   </footer>
+
+  <button type="button" id="crx_back_top" class="crx_back_top" aria-label="返回顶部">
+    <i class="crx_oicon crx_oicon_gotop"></i>
+  </button>
 
   <script src="js/crx-api.js"></script>
   <script src="js/crx-common.js"></script>

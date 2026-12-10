@@ -1,6 +1,6 @@
 /*
   姓名：【caorunxian】 | 学号：【24001010213】 |
-  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  时间：2026-12-08 | 大模型：DeepSeek-V4.1-Flash
 
   车次列表页脚本：查询条、15 天日期带、时段/席别/车站筛选、直达/中转切换、
   排序、前端分页、URL 同步
@@ -42,6 +42,12 @@
     route: document.getElementById('crx_result_route'),
     meta: document.getElementById('crx_result_meta'),
     filterBar: document.getElementById('crx_filter_bar'),
+    filterBody: document.getElementById('crx_filter_body'),
+    filterToggle: document.getElementById('crx_filter_toggle'),
+    timeSelect: document.getElementById('crx_time_select'),
+    toggleDiscount: document.getElementById('crx_toggle_discount'),
+    togglePoints: document.getElementById('crx_toggle_points'),
+    toggleBookable: document.getElementById('crx_toggle_bookable'),
     resultToggles: crx_util.qs('.crx_result_toggles'),
     fromStations: document.getElementById('crx_filter_from_stations'),
     toStations: document.getElementById('crx_filter_to_stations'),
@@ -58,7 +64,11 @@
     time: '',
     fromStation: '',
     toStation: '',
-    tab: 'direct'
+    tab: 'direct',
+    psg: 'normal',
+    discount: false,
+    points: false,
+    bookable: false
   };
 
   var crx_direct_list = [];
@@ -66,11 +76,11 @@
   var crx_transfer_plans = null;
   var crx_transfer_key = '';
   var crx_type_inputs = crx_util.qsa('[data-crx-type]');
-  var crx_time_inputs = crx_util.qsa('[data-crx-time]');
   var crx_seat_inputs = crx_util.qsa('[data-crx-seat]');
   var crx_sort_btns = crx_util.qsa('[data-crx-sort]');
   var crx_tab_btns = crx_util.qsa('[data-crx-tab]');
   var crx_trip_inputs = crx_util.qsa('input[name="crx_list_trip"]');
+  var crx_psg_inputs = crx_util.qsa('input[name="crx_list_psg"]');
 
   /* ---------- URL 状态读写 ---------- */
   function crx_read_state() {
@@ -96,6 +106,10 @@
     }).join(',');
     crx_state.fromStation = q.get('fromStation') || '';
     crx_state.toStation = q.get('toStation') || '';
+    crx_state.psg = q.get('psg') === 'student' ? 'student' : 'normal';
+    crx_state.discount = q.get('discount') === '1';
+    crx_state.points = q.get('points') === '1';
+    crx_state.bookable = q.get('bookable') === '1';
   }
 
   function crx_sync_url() {
@@ -110,6 +124,10 @@
     q.set('fromStation', crx_state.fromStation);
     q.set('toStation', crx_state.toStation);
     q.set('tab', crx_state.tab);
+    q.set('psg', crx_state.psg);
+    if (crx_state.discount) q.set('discount', '1');
+    if (crx_state.points) q.set('points', '1');
+    if (crx_state.bookable) q.set('bookable', '1');
     history.replaceState(null, '', location.pathname + '?' + q.toString());
   }
 
@@ -283,10 +301,36 @@
     return onlyDisplay ? true : needSeat;
   }
 
+  function crx_average_second_price() {
+    var sum = 0;
+    var count = 0;
+    crx_direct_list.forEach(function (item) {
+      var price = Number(item.priceSecond);
+      if (price > 0) {
+        sum += price;
+        count++;
+      }
+    });
+    return count ? sum / count : 0;
+  }
+
+  // 结果区增强筛选：仅看可预订、积分车次、折扣车次
+  function crx_match_extra(item) {
+    var left = Number(item.seatLeft) || 0;
+    if (crx_state.bookable && left <= 0) return false;
+    if (crx_state.points && ['G', 'D', 'C'].indexOf(item.trainType) < 0) return false;
+    if (crx_state.discount) {
+      var price = Number(item.priceSecond) || 0;
+      var avg = crx_average_second_price();
+      if (!(price > 0 && price < avg)) return false;
+    }
+    return true;
+  }
+
   function crx_filter_and_sort() {
     var list = crx_direct_list.filter(function (item) {
       return crx_match_type(item.trainType) && crx_match_time(item) &&
-        crx_match_station(item) && crx_match_seat(item);
+        crx_match_station(item) && crx_match_seat(item) && crx_match_extra(item);
     });
     list.sort(function (a, b) {
       if (crx_state.sort === 'duration') {
@@ -370,8 +414,11 @@
       return '<td class="crx_cell_seat crx_seat_dash">--</td>';
     }
     var count = Number(left) || 0;
-    if (count > 0) return '<td class="crx_cell_seat crx_seat_has">' + count + '</td>';
-    return '<td class="crx_cell_seat crx_seat_none">无</td>';
+    var status = count > 0
+      ? '<span class="crx_seat_has">' + count + '</span>'
+      : '<span class="crx_seat_none">无</span>';
+    return '<td class="crx_cell_seat">' + status +
+      '<span class="crx_seat_price">' + crx_util.money(price) + '</span></td>';
   }
 
   function crx_dash_cell() {
@@ -385,8 +432,6 @@
   function crx_train_rows_html(list) {
     return list.map(function (item) {
       var left = Number(item.seatLeft) || 0;
-      var price = (item.priceSecond === null || item.priceSecond === undefined || item.priceSecond === '')
-        ? item.priceFirst : item.priceSecond;
       var book = '<a class="crx_book_btn" href="detail.html?id=' +
         encodeURIComponent(item.id) + '">预订</a>';
       return '<tr>' +
@@ -411,9 +456,7 @@
         crx_dash_cell() + // 硬座
         crx_dash_cell() + // 无座
         crx_dash_cell() + // 其他
-        '<td class="crx_cell_remark">' +
-          '<span class="crx_remark_price">' + crx_util.money(price) + ' 起</span>' + book +
-        '</td>' +
+        '<td class="crx_cell_remark">' + book + '</td>' +
         '</tr>';
     }).join('');
   }
@@ -433,7 +476,8 @@
     if (pageChanged) crx_sync_url();
 
     crx_el.route.innerHTML = crx_route_html();
-    crx_el.meta.textContent = crx_date_label(crx_state.date) + ' · 共计 ' + list.length + ' 个车次';
+    crx_el.meta.textContent = crx_date_label(crx_state.date) + ' · 共计 ' + list.length + ' 个车次' +
+      (crx_state.psg === 'student' ? ' · 学生票' : '');
 
     if (!list.length) {
       crx_el.body.innerHTML = crx_empty_html('没有找到符合条件的车次', '建议更换出发日期或调整筛选条件后重试');
@@ -453,13 +497,13 @@
             '<th>出发站<br>到达站</th>' +
             '<th>出发时间<br>到达时间</th>' +
             '<th>历时</th>' +
-            '<th>商务座</th>' +
-            '<th>优选一等</th>' +
+            '<th>商务座<br>特等座</th>' +
+            '<th>优选<br>一等座</th>' +
             '<th>一等座</th>' +
-            '<th>二等座</th>' +
-            '<th>高级软卧</th>' +
-            '<th>软卧</th>' +
-            '<th>硬卧</th>' +
+            '<th>二等座<br>二等包座</th>' +
+            '<th>高级<br>软卧</th>' +
+            '<th>软卧<br>动卧<br>一等卧</th>' +
+            '<th>硬卧<br>二等卧</th>' +
             '<th>软座</th>' +
             '<th>硬座</th>' +
             '<th>无座</th>' +
@@ -664,6 +708,9 @@
     crx_state.from = from;
     crx_state.to = to;
     crx_state.date = date;
+    crx_psg_inputs.forEach(function (input) {
+      if (input.checked) crx_state.psg = input.value;
+    });
     crx_sync_url();
     crx_render_date_strip();
 
@@ -773,31 +820,118 @@
       });
       crx_state.type = checked.join(',');
       crx_state.page = 1;
+      crx_update_type_all_pill();
       crx_sync_url();
       if (crx_state.tab === 'direct') crx_render_direct();
     });
   });
 
-  crx_time_inputs.forEach(function (input) {
-    input.addEventListener('change', function () {
-      var checked = crx_time_inputs.filter(function (item) {
-        return item.checked;
-      }).map(function (item) {
-        return item.getAttribute('data-crx-time');
-      });
-      crx_state.time = checked.join(',');
+  if (crx_el.timeSelect) {
+    crx_el.timeSelect.addEventListener('change', function () {
+      crx_state.time = crx_el.timeSelect.value;
       crx_state.page = 1;
       crx_sync_url();
       if (crx_state.tab === 'direct') crx_render_direct();
     });
-  });
+  }
 
   crx_seat_inputs.forEach(function (input) {
     input.addEventListener('change', function () {
+      var seatAll = document.querySelector('[data-crx-seat-all]');
+      if (seatAll) seatAll.classList.toggle('crx_active', !crx_selected_seats().length);
       crx_state.page = 1;
       if (crx_state.tab === 'direct') crx_render_direct();
     });
   });
+
+  /* ---------- 筛选“全部”与结果区增强开关 ---------- */
+  function crx_update_type_all_pill() {
+    var allBtn = document.querySelector('[data-crx-type-all]');
+    if (!allBtn) return;
+    var hasChecked = crx_type_inputs.some(function (input) { return input.checked; });
+    allBtn.classList.toggle('crx_active', !hasChecked);
+  }
+
+  var crx_type_all_btn = document.querySelector('[data-crx-type-all]');
+  if (crx_type_all_btn) {
+    crx_type_all_btn.addEventListener('click', function () {
+      crx_type_inputs.forEach(function (input) { input.checked = false; });
+      crx_state.type = '';
+      crx_state.page = 1;
+      crx_update_type_all_pill();
+      crx_sync_url();
+      if (crx_state.tab === 'direct') crx_render_direct();
+    });
+  }
+
+  var crx_seat_all_btn = document.querySelector('[data-crx-seat-all]');
+  if (crx_seat_all_btn) {
+    crx_seat_all_btn.addEventListener('click', function () {
+      crx_seat_inputs.forEach(function (input) { input.checked = false; });
+      crx_seat_all_btn.classList.add('crx_active');
+      crx_state.page = 1;
+      if (crx_state.tab === 'direct') crx_render_direct();
+    });
+  }
+
+  crx_util.qsa('[data-crx-station-all]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var which = btn.getAttribute('data-crx-station-all');
+      if (which === 'from') {
+        crx_state.fromStation = '';
+      } else {
+        crx_state.toStation = '';
+      }
+      crx_state.page = 1;
+      crx_sync_url();
+      crx_render_station_filters();
+      if (crx_state.tab === 'direct') crx_render_direct();
+    });
+  });
+
+  if (crx_el.filterToggle && crx_el.filterBody) {
+    crx_el.filterToggle.addEventListener('click', function () {
+      var collapsed = crx_el.filterBody.classList.toggle('crx_hide');
+      crx_el.filterToggle.textContent = collapsed ? '展开筛选' : '收起筛选';
+    });
+  }
+
+  function crx_bind_result_toggle(el, key) {
+    if (!el) return;
+    el.addEventListener('change', function () {
+      crx_state[key] = el.checked;
+      crx_state.page = 1;
+      crx_sync_url();
+      if (crx_state.tab === 'direct') crx_render_direct();
+    });
+  }
+  crx_bind_result_toggle(crx_el.toggleDiscount, 'discount');
+  crx_bind_result_toggle(crx_el.togglePoints, 'points');
+  crx_bind_result_toggle(crx_el.toggleBookable, 'bookable');
+
+  crx_psg_inputs.forEach(function (input) {
+    input.addEventListener('change', function () {
+      if (!input.checked) return;
+      crx_state.psg = input.value;
+      crx_state.page = 1;
+      crx_sync_url();
+      if (crx_state.tab === 'direct') crx_render_direct();
+    });
+  });
+
+  var crx_top_btn = document.getElementById('crx_topsearch_btn');
+  var crx_top_input = document.getElementById('crx_topsearch_input');
+  if (crx_top_btn && crx_top_input) {
+    crx_top_btn.addEventListener('click', function () {
+      var kw = crx_top_input.value.trim();
+      if (!kw) {
+        CrxCommon.toast('请输入要搜索的内容', 'error');
+        return;
+      }
+      console.log('[车票页] 顶部搜索：', kw);
+      CrxCommon.toast('站内搜索为模拟功能，可在出行指南中查看相关规章');
+    });
+  }
 
   crx_sort_btns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -857,10 +991,14 @@
       var value = input.getAttribute('data-crx-type');
       input.checked = crx_state.type.split(',').indexOf(value) >= 0;
     });
+    crx_update_type_all_pill();
 
-    crx_time_inputs.forEach(function (input) {
-      var value = input.getAttribute('data-crx-time');
-      input.checked = crx_state.time.split(',').indexOf(value) >= 0;
+    if (crx_el.timeSelect) crx_el.timeSelect.value = crx_state.time || '';
+    if (crx_el.toggleDiscount) crx_el.toggleDiscount.checked = crx_state.discount;
+    if (crx_el.togglePoints) crx_el.togglePoints.checked = crx_state.points;
+    if (crx_el.toggleBookable) crx_el.toggleBookable.checked = crx_state.bookable;
+    crx_psg_inputs.forEach(function (input) {
+      input.checked = input.value === crx_state.psg;
     });
 
     crx_sort_btns.forEach(function (btn) {
