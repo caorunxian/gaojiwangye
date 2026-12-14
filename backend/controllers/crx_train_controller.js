@@ -5,6 +5,7 @@
 // 车次与站点接口：列表、详情、搜索、热门、站点联想
 const crx_db = require('../config/crx_db');
 const { crx_ok, crx_fail, crx_page_params, crx_to_minutes } = require('../utils/crx_response');
+const { crx_route_key, crx_price_with_date, crx_segment_ratio } = require('../utils/crx_price');
 
 function crx_seg_duration(depart, arrive) {
   let d = crx_to_minutes(arrive) - crx_to_minutes(depart);
@@ -16,7 +17,7 @@ function crx_round05(n) {
   return Math.round(n * 2) / 2;
 }
 
-function crx_row_to_item(row) {
+function crx_row_to_item(row, date, routeKey) {
   const maxOrder = row.max_order || 1;
   const minOrder = row.min_order || 1;
   const legs = row.seg_legs || (maxOrder - minOrder);
@@ -32,8 +33,8 @@ function crx_row_to_item(row) {
     departTime: depart,
     arriveTime: arrive,
     durationMin: crx_seg_duration(depart, arrive),
-    priceSecond: crx_round05(row.price_second * ratio),
-    priceFirst: crx_round05(row.price_first * ratio),
+    priceSecond: crx_price_with_date(crx_round05(row.price_second * ratio), routeKey, date),
+    priceFirst: crx_price_with_date(crx_round05(row.price_first * ratio), routeKey, date),
     seatTotal: row.seat_total,
     seatLeft: row.seat_left,
     saleStatus: row.sale_status
@@ -98,7 +99,7 @@ function crx_train_list(req, res) {
     ).all();
   }
 
-  let list = rows.map(crx_row_to_item);
+  let list = rows.map(function (row) { return crx_row_to_item(row, req.query.date, crx_route_key(from, to)); });
   if (type) list = list.filter(function (x) { return x.trainType === type; });
 
   if (sort === 'duration') {
@@ -135,17 +136,27 @@ function crx_train_detail(req, res) {
      ORDER BY s.stop_order`
   ).all(id);
 
+  // 支持按区间（from/to）计价：列表页点进详情时价格保持一致（城市名先解析成车站）
+  const segFrom = req.query.from ? crx_resolve_city_station(req.query.from) : '';
+  const segTo = req.query.to ? crx_resolve_city_station(req.query.to) : '';
+  const ratio = crx_segment_ratio(id, segFrom, segTo);
+  const date = req.query.date;
+  const routeKey = crx_route_key(segFrom || train.from_name, segTo || train.to_name);
+
   crx_ok(res, {
     id: train.id,
     trainNo: train.train_no,
     trainType: train.train_type,
     fromName: train.from_name,
     toName: train.to_name,
+    segFrom: segFrom || train.from_name,
+    segTo: segTo || train.to_name,
+    segRatio: ratio,
     departTime: train.depart_time,
     arriveTime: train.arrive_time,
     durationMin: train.duration_min,
-    priceSecond: train.price_second,
-    priceFirst: train.price_first,
+    priceSecond: crx_price_with_date(crx_round05(train.price_second * ratio), routeKey, date),
+    priceFirst: crx_price_with_date(crx_round05(train.price_first * ratio), routeKey, date),
     seatTotal: train.seat_total,
     seatLeft: train.seat_left,
     saleStatus: train.sale_status,

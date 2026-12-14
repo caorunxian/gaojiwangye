@@ -14,6 +14,8 @@ const crx_transfer_routes = require('./routes/crx_transfer_routes');
 const crx_ai_routes = require('./routes/crx_ai_routes');
 const crx_admin_routes = require('./routes/crx_admin_routes');
 const crx_notice_routes = require('./routes/crx_notice_routes');
+const crx_plan_routes = require('./routes/crx_plan_routes');
+const crx_watch_routes = require('./routes/crx_watch_routes');
 const { crx_optional_auth } = require('./middleware/crx_auth');
 const { crx_fail } = require('./utils/crx_response');
 
@@ -41,6 +43,8 @@ crx_app.use('/api/transfer', crx_transfer_routes);
 crx_app.use('/api/ai', crx_ai_routes);
 crx_app.use('/api/admin', crx_admin_routes);
 crx_app.use('/api', crx_notice_routes);
+crx_app.use('/api/plan', crx_plan_routes);
+crx_app.use('/api/watch', crx_watch_routes);
 
 // API 404
 crx_app.use('/api', function (req, res) {

@@ -5,6 +5,11 @@
 // 订单接口：创建（事务扣余票）、我的订单、取消（回补余票）
 const crx_db = require('../config/crx_db');
 const { crx_ok, crx_fail, crx_page_params } = require('../utils/crx_response');
+const { crx_route_key, crx_price_with_date, crx_segment_ratio, crx_train_end_names } = require('../utils/crx_price');
+
+function crx_round05(n) {
+  return Math.round(Number(n) * 2) / 2;
+}
 
 function crx_mask_id_card(idCard) {
   const s = String(idCard || '').trim();
@@ -35,7 +40,15 @@ function crx_order_create(req, res) {
   if (!train) return crx_fail(res, 404, '车次不存在');
   if (train.sale_status !== 1) return crx_fail(res, 400, '该车次已停售');
 
-  const amount = seatType === '一等座' ? train.price_first : train.price_second;
+  const segFrom = String(req.body.fromName || '').trim();
+  const segTo = String(req.body.toName || '').trim();
+  const ends = segFrom && segTo ? { from: segFrom, to: segTo } : crx_train_end_names(trainId);
+  const amount = crx_price_with_date(
+    crx_round05((seatType === '一等座' ? train.price_first : train.price_second) *
+      crx_segment_ratio(trainId, segFrom, segTo)),
+    crx_route_key(ends.from, ends.to),
+    travelDate
+  );
   const orderNo = crx_order_no();
 
   crx_db.exec('BEGIN IMMEDIATE');

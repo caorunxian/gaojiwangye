@@ -415,10 +415,10 @@
     }
     var count = Number(left) || 0;
     var status = count > 0
-      ? '<span class="crx_seat_has">' + count + '</span>'
-      : '<span class="crx_seat_none">无</span>';
-    return '<td class="crx_cell_seat">' + status +
-      '<span class="crx_seat_price">' + crx_util.money(price) + '</span></td>';
+      ? '<span class="crx_seat_has">余 ' + count + ' 张</span>'
+      : '<span class="crx_seat_none">无票</span>';
+    return '<td class="crx_cell_seat">' +
+      '<span class="crx_seat_price">' + crx_util.money(price) + '</span>' + status + '</td>';
   }
 
   function crx_dash_cell() {
@@ -434,7 +434,8 @@
       var left = Number(item.seatLeft) || 0;
       var delay = Math.min(index, 10) * 30;
       var book = '<a class="crx_book_btn" href="detail.html?id=' +
-        encodeURIComponent(item.id) + '">预订</a>';
+        encodeURIComponent(item.id) + '&from=' + encodeURIComponent(crx_state.from) +
+        '&to=' + encodeURIComponent(crx_state.to) + '&date=' + encodeURIComponent(crx_state.date) + '">预订</a>';
       return '<tr class="crx_row_in" style="animation-delay:' + delay + 'ms">' +
         '<td class="crx_cell_train">' + crx_type_badge(item.trainType) +
           '<span class="crx_train_code">' + crx_esc(item.trainNo) + '</span>' +
@@ -551,6 +552,7 @@
     CrxApi.trainList({
       from: crx_state.from,
       to: crx_state.to,
+      date: crx_state.date,
       sort: crx_state.sort,
       page: 1,
       size: 50

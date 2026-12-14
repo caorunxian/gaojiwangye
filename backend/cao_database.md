@@ -532,3 +532,41 @@ INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (21,
 INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (22,'关于优化铁路12306App信息通知服务的公告','为进一步优化旅客出行体验，中国铁路对12306App信息通知服务进行升级，购票、改签、退票等通知将通过多种渠道及时推送。','公告',1,'2026-11-20');
 ```
 
+
+## 2026-12-14 新增余票捡漏监控表
+
+```sql
+CREATE TABLE IF NOT EXISTS crx_watch (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES crx_user(id) ON DELETE CASCADE,
+  train_no TEXT NOT NULL,
+  from_name TEXT NOT NULL DEFAULT '',
+  to_name TEXT NOT NULL DEFAULT '',
+  travel_date TEXT NOT NULL,
+  seat_type TEXT NOT NULL DEFAULT '二等座',
+  status INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL,
+  notified_at TEXT,
+  UNIQUE (user_id, train_no, travel_date, seat_type)
+);
+CREATE INDEX IF NOT EXISTS idx_crx_watch_user ON crx_watch (user_id, status);
+```
+
+说明：
+
+- `status`：1 监控中，0 已提醒（命中余票后由 `/api/watch/check` 置位，并写入 `notified_at`）。
+- 表结构与 `backend/db/schema.sql` 同步；服务启动时 `backend/services/crx_watch.js` 也会执行 `CREATE TABLE IF NOT EXISTS`，保证旧库自动补表。
+- 修改时间：2026-12-14
+
+## 2026-12-14 补全车次数据（覆盖 202 个车站）
+
+执行顺序：`npm run seed`（基础车次 1786 趟）→ `npm run seed:extra`（补充干线与城际 280 趟）。
+
+补充脚本 `backend/db/crx_seed_extra.js` 为 `crx_station` 中原本没有车次经停的 141 个车站生成列车：
+
+- 干线走廊（双向，各 2 趟 G/D）：京哈、京广、京沪、陇海、沪昆、沿海、成渝贵昆、西成、海南、青藏、兰新、哈齐、沈吉、沈大、大西、呼包鄂榆、银西、大连—西安。
+- 城际摆渡（双向，各 1 趟 C）：同城车站（北京南—北京、上海虹桥—上海、广州南—广州、深圳北—深圳、武汉—汉口/武昌、郑州东—郑州、长沙南—长沙等）与支线（昆明—大理—丽江、贵阳—桂林—柳州、南京—连云港—盐城—南通、合肥—芜湖/安庆/六安/黄山、武汉—襄阳/宜昌/恩施/荆州、成都—绵阳/乐山/宜宾/南充等）。
+- 兜底：若仍有车站无车次，自动连到北京南或上海虹桥。
+- 时刻、票价、座位均由固定种子（20261214）生成，可重复执行；车次号使用 G7xxx / D7xxx / C5xxx 段，避免与基础数据冲突。
+- 执行后数据规模：车次 2066、经停 5020、车站 202/202 全部有车次；完整数据见 `backend/db/crx_full.sql`。
+- 修改时间：2026-12-14

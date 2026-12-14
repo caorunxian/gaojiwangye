@@ -20,7 +20,12 @@
   };
 
   var crx_body = document.getElementById('crx_detail_body');
-  var crx_id = (new URLSearchParams(location.search).get('id') || '').trim();
+  var crx_qs = new URLSearchParams(location.search);
+  var crx_id = (crx_qs.get('id') || '').trim();
+  var crx_seg_from = (crx_qs.get('from') || '').trim();
+  var crx_seg_to = (crx_qs.get('to') || '').trim();
+  var crx_seg_date = (crx_qs.get('date') || '').trim();
+  var crx_detail_data = null;
 
   function crx_type_class(type) {
     return CRX_TYPE_CLASS[type] || 'crx_type_other';
@@ -117,6 +122,10 @@
           '<div><span>余票</span><strong class="' + (left > 0 ? 'crx_detail_left' : 'crx_detail_left_none') + '">' +
             (left > 0 ? left + ' 张' : '无票') + '</strong></div>' +
         '</div>' +
+        (data.segRatio && data.segRatio < 1
+          ? '<p class="crx_detail_seg_tip">票价按本次行程区间计价：' +
+              crx_esc(data.segFrom) + ' → ' + crx_esc(data.segTo) + '</p>'
+          : '') +
       '</section>' +
 
       '<section class="crx_detail_section">' +
@@ -146,7 +155,10 @@
       return;
     }
     location.href = 'booking.html?trainId=' + encodeURIComponent(crx_id) +
-      '&seatType=' + encodeURIComponent(seatType);
+      '&seatType=' + encodeURIComponent(seatType) +
+      '&from=' + encodeURIComponent(crx_detail_data && crx_detail_data.segFrom ? crx_detail_data.segFrom : crx_seg_from) +
+      '&to=' + encodeURIComponent(crx_detail_data && crx_detail_data.segTo ? crx_detail_data.segTo : crx_seg_to) +
+      '&date=' + encodeURIComponent(crx_seg_date);
   }
 
   if (crx_body) {
@@ -163,7 +175,8 @@
     return;
   }
 
-  CrxApi.trainDetail(crx_id).then(function (data) {
+  CrxApi.trainDetail(crx_id, { from: crx_seg_from, to: crx_seg_to, date: crx_seg_date }).then(function (data) {
+    crx_detail_data = data;
     crx_render_detail(data);
   }).catch(function (err) {
     console.error('[车次详情] 车次加载失败', err);

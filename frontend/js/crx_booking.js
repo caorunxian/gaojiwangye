@@ -24,6 +24,9 @@
   var crx_train_id_raw = (crx_params.get('trainId') || '').trim();
   var crx_seat_param = (crx_params.get('seatType') || '').trim();
   var crx_seat_type = crx_seat_param === '一等座' ? '一等座' : '二等座';
+  var crx_seg_from = (crx_params.get('from') || '').trim();
+  var crx_seg_to = (crx_params.get('to') || '').trim();
+  var crx_seg_date = (crx_params.get('date') || '').trim();
 
   var crx_train = null;
 
@@ -61,7 +64,9 @@
     var crx_left = Number(train.seatLeft) || 0;
     var crx_can_book = crx_sale_ok && crx_left > 0;
     var crx_today = crx_util.dateStr(0);
-    var crx_travel_date = crx_util.dateStr(1);
+    var crx_travel_date = /^\d{4}-\d{2}-\d{2}$/.test(crx_seg_date) && crx_seg_date >= crx_today
+      ? crx_seg_date
+      : crx_util.dateStr(1);
     var crx_price = crx_seat_type === '一等座' ? train.priceFirst : train.priceSecond;
     var crx_sale_tag = crx_sale_ok
       ? '<span class="crx_tag crx_tag_success">正常售票</span>'
@@ -269,7 +274,9 @@
         travelDate: crx_travel_date,
         seatType: crx_seat,
         passengerName: crx_name,
-        idCard: crx_id_card
+        idCard: crx_id_card,
+        fromName: crx_seg_from,
+        toName: crx_seg_to
       }).then(function (data) {
         console.log('[订单确认] 下单成功', data);
         window.CrxCommon.toast('下单成功', 'success');
@@ -329,7 +336,7 @@
     return;
   }
 
-  CrxApi.trainDetail(crx_train_id_raw).then(function (data) {
+  CrxApi.trainDetail(crx_train_id_raw, { from: crx_seg_from, to: crx_seg_to, date: crx_seg_date }).then(function (data) {
     crx_train = data;
     crx_render(data);
   }).catch(function (err) {

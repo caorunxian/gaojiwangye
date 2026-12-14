@@ -8,7 +8,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>中国铁路12306网站</title>
-  <link rel="stylesheet" href="css/caorunxian.css?v=20261210z4">
+  <link rel="stylesheet" href="css/caorunxian.css?v=20261214p4">
 </head>
 <body class="crx_page_body crx_ticket_body crx_home_body">
 
@@ -295,6 +295,41 @@
     </div>
   </section>
 
+  <!-- ===================== 智能购票建议（扩展功能：低价日历 / 结论卡 / 替代方案） ===================== -->
+  <section class="crx_plan" id="crx_plan" style="display:none">
+    <div class="crx_container">
+      <div class="crx_plan_head">
+        <h2 class="crx_plan_title">智能购票建议<em>价格 · 耗时 · 成功率一次算清</em></h2>
+        <div class="crx_plan_tools">
+          <button type="button" class="crx_plan_btn" id="crx_plan_watch_btn">余票监控<em id="crx_plan_watch_badge">0</em></button>
+          <button type="button" class="crx_plan_btn crx_plan_btn_plain" id="crx_plan_refresh_btn">重新计算</button>
+        </div>
+      </div>
+      <div class="crx_plan_grid">
+        <div class="crx_plan_cal">
+          <div class="crx_plan_cal_hd"><span>未来 14 天最低价 / 余票</span><b id="crx_plan_cal_tip"></b></div>
+          <div class="crx_plan_chart" id="crx_plan_chart"></div>
+        </div>
+        <div class="crx_plan_cards" id="crx_plan_cards"></div>
+      </div>
+      <div class="crx_plan_alts" id="crx_plan_alts" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- 余票捡漏监控抽屉 -->
+  <div class="crx_watch_drawer" id="crx_watch_drawer">
+    <div class="crx_watch_mask" id="crx_watch_mask"></div>
+    <aside class="crx_watch_panel">
+      <div class="crx_watch_hd">
+        <span>余票捡漏监控</span>
+        <em>有票自动提醒，演示环境为模拟退票回补</em>
+        <button type="button" class="crx_watch_close" id="crx_watch_close" aria-label="关闭">×</button>
+      </div>
+      <div class="crx_watch_body" id="crx_watch_body"></div>
+    </aside>
+  </div>
+  <div class="crx_ptip" id="crx_toast"></div>
+
   <!-- ===================== 筛选区（对照官网 sear-sel） ===================== -->
   <section class="crx_qt_filter" id="crx_filter_bar">
     <div class="crx_container">
@@ -445,8 +480,10 @@
     <i class="crx_oicon crx_oicon_gotop"></i>
   </button>
 
-  <script src="js/crx-api.js"></script>
+  <script src="js/crx-api.js?v=20261214p4"></script>
   <script src="js/crx-common.js"></script>
-  <script src="js/crx_list.js"></script>
+  <script src="js/crx_list.js?v=20261214p4"></script>
+  <script src="js/lib/echarts.min.js"></script>
+  <script src="js/crx_plan.js?v=20261214p1"></script>
 </body>
 </html>

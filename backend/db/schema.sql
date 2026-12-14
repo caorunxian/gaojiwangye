@@ -76,3 +76,19 @@ CREATE INDEX IF NOT EXISTS idx_crx_stop_train ON crx_train_stop(train_id, stop_o
 CREATE INDEX IF NOT EXISTS idx_crx_stop_station ON crx_train_stop(station_id);
 CREATE INDEX IF NOT EXISTS idx_crx_order_user ON crx_order(user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_crx_order_train ON crx_order(train_id);
+
+-- 余票捡漏监控（智能购票扩展功能）
+CREATE TABLE IF NOT EXISTS crx_watch (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES crx_user(id) ON DELETE CASCADE,
+  train_no TEXT NOT NULL,
+  from_name TEXT NOT NULL DEFAULT '',
+  to_name TEXT NOT NULL DEFAULT '',
+  travel_date TEXT NOT NULL,
+  seat_type TEXT NOT NULL DEFAULT '二等座',
+  status INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL,
+  notified_at TEXT,
+  UNIQUE (user_id, train_no, travel_date, seat_type)
+);
+CREATE INDEX IF NOT EXISTS idx_crx_watch_user ON crx_watch (user_id, status);

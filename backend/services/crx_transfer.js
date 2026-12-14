@@ -5,8 +5,11 @@
 // 中转换乘算法：图建模 + Dijkstra 下界 + 站序枚举 + 时间窗匹配
 const crx_db = require('../config/crx_db');
 const { crx_to_minutes, crx_to_hhmm } = require('../utils/crx_response');
+const { crx_date_factor, crx_route_key } = require('../utils/crx_price');
 
 const CRX_MIN_TRANSFER = 20;
+// 单人单次换乘等待上限（人性化：避免出现等 8 小时的中转方案）
+const CRX_MAX_WAIT = 180;
 // 路径最多 4 个站节点（3 段行程、2 次换乘）
 const CRX_MAX_LEGS = 4;
 
@@ -188,6 +191,15 @@ function crx_next_departure(baseDepart, minTime) {
   return d;
 }
 
+const crx_station_name_cache = {};
+function crx_station_name(id) {
+  if (crx_station_name_cache[id] === undefined) {
+    const row = crx_db.prepare('SELECT station_name FROM crx_station WHERE id = ?').get(id);
+    crx_station_name_cache[id] = row ? row.station_name : '';
+  }
+  return crx_station_name_cache[id];
+}
+
 function crx_match_path(edges, stationPath) {
   const legs = [];
   let cursor = 0;
@@ -206,7 +218,12 @@ function crx_match_path(edges, stationPath) {
     });
     const departAbs = bestDepart;
     const arriveAbs = departAbs + chosen.duration;
-    if (i > 0) wait += departAbs - cursor;
+    if (i > 0) {
+      const gap = departAbs - cursor;
+      // 换乘等待过长（> 3 小时）的方案不推荐
+      if (gap > CRX_MAX_WAIT) return null;
+      wait += gap;
+    }
     cursor = arriveAbs;
     price += chosen.priceSecond;
     legs.push({
@@ -278,12 +295,16 @@ function crx_plan_transfer(input) {
     const key = matched.legs.map(function (l) { return l.trainNo; }).join('|');
     if (seen[key]) return;
     seen[key] = true;
+    const hub = crx_station_name(p[p.length - 2]);
     plans.push({
       legs: matched.legs,
       transferCount: matched.legs.length - 1,
       totalMinutes: matched.totalMinutes,
       waitMinutes: matched.waitMinutes,
-      totalPrice: matched.price
+      totalPrice: matched.price,
+      transferText: matched.legs.length > 1
+        ? '经' + hub + '换乘 · 等待 ' + matched.waitMinutes + ' 分钟'
+        : ''
     });
   });
 
@@ -310,6 +331,14 @@ function crx_plan_transfer(input) {
   });
   plans.sort(function (a, b) { return a.score - b.score; });
 
+  // 与列表/详情同口径：票价乘日期系数
+  const factor = crx_date_factor(crx_route_key(fromName, toName), input.date);
+  const datePrice = function (v) { return Math.round(Number(v) * factor * 2) / 2; };
+  plans.forEach(function (p) {
+    p.totalPrice = datePrice(p.totalPrice);
+    (p.legs || []).forEach(function (l) { l.priceSecond = datePrice(l.priceSecond); });
+  });
+
   return {
     from: fromName,
     to: toName,
@@ -321,6 +350,7 @@ function crx_plan_transfer(input) {
         totalMinutes: p.totalMinutes,
         waitMinutes: p.waitMinutes,
         totalPrice: p.totalPrice,
+        transferText: p.transferText || '',
         score: Math.round(p.score * 1000) / 1000
       };
     })

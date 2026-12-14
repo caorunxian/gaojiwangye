@@ -42,6 +42,8 @@
   };
 
   var crx_last_intent = null;
+  var crx_last_advice = null;
+  var crx_ai_filter = { budget: null, allowTransfer: true };
   var crx_parsing = false;
 
   /* ---------- 通用片段 ---------- */
@@ -243,6 +245,164 @@
   }
 
   /* ---------- 解析主流程 ---------- */
+  /* ---------- 智能购票决策（与购票建议引擎打通） ---------- */
+  function crx_hhmm(v) {
+    return String(v || '').slice(0, 5);
+  }
+
+  function crx_mins(min) {
+    var m = Math.max(0, Number(min) || 0);
+    var h = Math.floor(m / 60);
+    var r = m % 60;
+    return (h ? h + ' 时' : '') + (r ? r + ' 分' : '') || '0 分';
+  }
+
+  function crx_rate_class(rate) {
+    if (rate >= 80) return 'crx_rate_high';
+    if (rate >= 55) return 'crx_rate_mid';
+    return 'crx_rate_low';
+  }
+
+  function crx_pick_card_html(p, intent) {
+    var rate = Number(p.successRate) || 0;
+    return '' +
+      '<div class="crx_plan_card crx_plan_card_' + crx_esc(p.key) + '">' +
+        '<div class="crx_plan_card_tag">' + crx_esc(p.title) + '</div>' +
+        '<div class="crx_plan_card_train">' + crx_esc(p.trainNo) + '<span>' + crx_esc(p.trainType || '') + '</span></div>' +
+        '<div class="crx_plan_card_time">' + crx_esc(crx_hhmm(p.departTime)) + ' → ' +
+          crx_esc(crx_hhmm(p.arriveTime)) + ' · ' + crx_mins(p.durationMin) + '</div>' +
+        '<div class="crx_plan_card_meta"><b>' + crx_util.money(p.priceSecond) + '</b><span>二等座</span><em>余票 ' +
+          crx_esc(p.seatLeft) + '</em></div>' +
+        '<div class="crx_plan_rate"><div class="crx_plan_rate_bar"><i class="' + crx_rate_class(rate) +
+          '" style="width:' + rate + '%"></i></div><span>成功率 ' + rate + '%</span></div>' +
+        '<div class="crx_plan_card_ops">' +
+          '<a class="crx_ai_link" href="detail.html?id=' + encodeURIComponent(p.id) +
+            '&from=' + encodeURIComponent(intent.from) + '&to=' + encodeURIComponent(intent.to) +
+            '&date=' + encodeURIComponent(intent.date || '') + '">查看详情</a>' +
+          '<button type="button" class="crx_plan_btn crx_plan_btn_mini" data-crx-ai-watch="' +
+            crx_esc(p.trainNo) + '">监控余票</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function crx_decision_html(data, intent) {
+    var picks = (data && data.picks) || [];
+    var alts = (data && data.alternatives) || [];
+    if (!crx_ai_filter.allowTransfer) {
+      alts = alts.filter(function (a) { return a.type !== 'transfer'; });
+    }
+    if (crx_ai_filter.budget) {
+      picks = picks.filter(function (p) { return Number(p.priceSecond) <= crx_ai_filter.budget; });
+      alts = alts.filter(function (a) { return Number(a.price) <= crx_ai_filter.budget; });
+    }
+    var note = [];
+    if (crx_ai_filter.budget) note.push('预算 ≤ ' + crx_ai_filter.budget + ' 元');
+    if (!crx_ai_filter.allowTransfer) note.push('只要直达');
+
+    var head = '<div class="crx_ai_decision_hd">智能购票建议<em>价格 · 耗时 · 成功率一次算清</em>' +
+      (note.length ? '<span class="crx_ai_decision_note">已筛选：' + crx_esc(note.join(' / ')) + '</span>' : '') +
+      '</div>';
+
+    var cards;
+    if (picks.length) {
+      cards = picks.map(function (p) { return crx_pick_card_html(p, intent); }).join('');
+    } else {
+      cards = '<div class="crx_plan_card crx_plan_card_none"><div class="crx_plan_card_tag">暂无直达</div>' +
+        '<div class="crx_plan_card_train">没有符合条件的直达方案</div>' +
+        '<div class="crx_plan_card_time">可以放宽预算，或允许中转换乘后再看一次</div></div>';
+    }
+
+    var altsHtml = '';
+    if (alts.length) {
+      altsHtml = '<div class="crx_ai_decision_alts"><b>替代方案</b>' + alts.map(function (a) {
+        return '<div class="crx_plan_alt"><span class="crx_plan_alt_tag">' + crx_esc(a.tag) + '</span>' +
+          '<span class="crx_plan_alt_main">' + crx_esc(a.title) + ' · ' + crx_esc(a.trainNo) + '</span>' +
+          '<span class="crx_plan_alt_time">' + crx_esc(crx_hhmm(a.departTime)) + ' → ' + crx_esc(crx_hhmm(a.arriveTime)) + '</span>' +
+          '<span class="crx_plan_alt_price">' + crx_util.money(a.price) + '</span>' +
+          '<span class="crx_plan_alt_rate">成功率 ' + (Number(a.successRate) || 0) + '%</span></div>';
+      }).join('') + '</div>';
+    }
+
+    var tips = '<div class="crx_ai_decision_tips">可以继续说：<b>预算 300 以内</b>、<b>不要换乘</b>、<b>帮我盯票</b></div>';
+    return head + '<div class="crx_ai_decision_cards">' + cards + '</div>' + altsHtml + tips;
+  }
+
+  function crx_render_decision(intent) {
+    var box = document.getElementById('crx_ai_decision');
+    if (!box || !intent || !intent.from || !intent.to) return;
+    box.innerHTML = '<div class="crx_loading">正在比较价格、耗时与成功率…</div>';
+    CrxApi.planAdvice({
+      from: intent.from,
+      to: intent.to,
+      date: intent.date || ''
+    }).then(function (data) {
+      crx_last_advice = data;
+      box.innerHTML = crx_decision_html(data, intent);
+    }).catch(function (err) {
+      console.error('[AI 助手] 购票建议计算失败', err);
+      box.innerHTML = '<div class="crx_ai_decision_err">购票建议计算失败：' +
+        crx_esc((err && err.message) || '请稍后重试') + '</div>';
+    });
+  }
+
+  // 多轮追问：预算 / 是否接受换乘 / 盯票
+  function crx_watch_best(trainNo) {
+    if (!crx_last_advice || !crx_last_advice.picks || !crx_last_advice.picks.length) {
+      CrxCommon.toast('当前没有可监控的直达车次', 'error');
+      return;
+    }
+    var pick = crx_last_advice.picks[0];
+    if (trainNo) {
+      var hit = crx_last_advice.picks.filter(function (p) { return p.trainNo === trainNo; })[0];
+      if (hit) pick = hit;
+    }
+    CrxApi.watchSubscribe({
+      trainNo: pick.trainNo,
+      travelDate: crx_last_intent.date || '',
+      fromName: crx_last_intent.from,
+      toName: crx_last_intent.to,
+      seatType: '二等座'
+    }).then(function () {
+      CrxCommon.toast('已开始监控 ' + pick.trainNo + '，有票会提醒你', 'success');
+    }).catch(function (err) {
+      console.error('[AI 助手] 监控订阅失败', err);
+      if (err && err.code === 401) {
+        CrxCommon.toast('请先登录后再监控余票', 'error');
+        setTimeout(function () { location.href = 'login.html'; }, 1200);
+        return;
+      }
+      CrxCommon.toast((err && err.message) || '订阅失败', 'error');
+    });
+  }
+
+  function crx_try_followup(text) {
+    if (!crx_last_intent || !crx_last_intent.from || !crx_last_intent.to) return false;
+    var handled = false;
+    var m = /(?:预算|不超过|最多)\s*(\d{2,5})/.exec(text) || /(\d{2,5})\s*(?:元|块)/.exec(text);
+    if (m) {
+      crx_ai_filter.budget = Number(m[1]);
+      handled = true;
+    }
+    if (/不要换乘|不接受换乘|只要直达|不中转/.test(text)) {
+      crx_ai_filter.allowTransfer = false;
+      handled = true;
+    }
+    if (/可以换乘|接受换乘|允许中转/.test(text)) {
+      crx_ai_filter.allowTransfer = true;
+      handled = true;
+    }
+    if (/盯票|监控|提醒|有票叫我/.test(text)) {
+      crx_watch_best();
+      handled = true;
+    }
+    if (!handled) return false;
+    crx_render_decision(crx_last_intent);
+    CrxCommon.toast('已按新条件重新计算方案', 'success');
+    crx_el.text.value = '';
+    crx_update_counter();
+    return true;
+  }
+
   function crx_parse() {
     if (crx_parsing) return;
     var text = crx_el.text.value.trim();
@@ -251,6 +411,9 @@
       crx_el.text.focus();
       return;
     }
+
+    // 多轮追问：先判断是否在调整上一轮的方案
+    if (crx_try_followup(text)) return;
 
     crx_set_loading(true);
     crx_el.result.innerHTML = '<div class="crx_loading">正在理解你的行程…</div>';
@@ -263,8 +426,10 @@
         console.warn('[AI 助手] 大模型解析降级原因：', data.error);
       }
       crx_last_intent = intent;
+      crx_ai_filter = { budget: null, allowTransfer: true };
 
       crx_el.result.innerHTML = crx_parse_html(intent, source) +
+        '<div class="crx_ai_decision" id="crx_ai_decision"></div>' +
         '<div class="crx_ai_body" id="crx_ai_body"></div>';
 
       if (intent.needClarify) {
@@ -275,6 +440,7 @@
         document.getElementById('crx_ai_body').innerHTML = crx_clarify_html(intent);
         return;
       }
+      crx_render_decision(intent);
       crx_query_trains(intent);
     }).catch(function (err) {
       console.error('[AI 助手] 行程解析失败', err);
@@ -289,6 +455,11 @@
   crx_el.text.addEventListener('input', crx_update_counter);
 
   crx_el.btn.addEventListener('click', crx_parse);
+
+  crx_el.result.addEventListener('click', function (e) {
+    var watch = e.target.closest ? e.target.closest('[data-crx-ai-watch]') : null;
+    if (watch) crx_watch_best(watch.getAttribute('data-crx-ai-watch'));
+  });
 
   crx_el.text.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {

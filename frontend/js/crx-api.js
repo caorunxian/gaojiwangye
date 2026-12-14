@@ -98,8 +98,14 @@
     trainList: function (params) {
       return crx_request('/trains/list', { params: params });
     },
-    trainDetail: function (id) {
-      return crx_request('/trains/detail', { params: { id: id } });
+    trainDetail: function (id, extra) {
+      var params = { id: id };
+      if (extra) {
+        if (extra.from) params.from = extra.from;
+        if (extra.to) params.to = extra.to;
+        if (extra.date) params.date = extra.date;
+      }
+      return crx_request('/trains/detail', { params: params });
     },
     trainSearch: function (kw) {
       return crx_request('/trains/search', { params: { kw: kw } });
@@ -151,6 +157,15 @@
     },
     aiExplain: function (plans) {
       return crx_request('/ai/explain', { method: 'POST', body: { plans: plans } });
+    },
+    planAdvice: function (params) {
+      return crx_request('/plan/advice', { params: params });
+    },
+    planCalendar: function (params) {
+      return crx_request('/plan/calendar', { params: params });
+    },
+    watchSubscribe: function (body) {
+      return crx_request('/watch', { method: 'POST', body: body });
     },
 
     // ========== 后台管理（需管理员 token） ==========

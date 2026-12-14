@@ -7499,3 +7499,186 @@ body {
 .crx_train_table_wide .crx_seat_price { display: block; color: #f07800; font-size: 11px; line-height: 14px; }
 .crx_train_table_wide .crx_seat_dash { color: #ccc; }
 .crx_train_table_wide .crx_cell_remark { white-space: nowrap; }
+
+/* ===================== 智能购票建议（扩展功能） ===================== */
+.crx_plan { padding: 0; margin: 12px 0 0; }
+.crx_plan .crx_container { width: 1200px; margin: 0 auto; }
+.crx_plan_head { display: flex; align-items: center; justify-content: space-between; height: 42px; margin-bottom: 10px; }
+.crx_plan_title { display: flex; align-items: baseline; font-size: 18px; font-weight: 700; color: #333; }
+.crx_plan_title em { margin-left: 10px; font-size: 12px; font-style: normal; font-weight: 400; color: #999; }
+.crx_plan_tools { display: flex; align-items: center; gap: 8px; }
+.crx_plan_btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 30px; padding: 0 14px; border: 0; border-radius: 4px;
+  background: #3b99fc; color: #fff; font-size: 13px; cursor: pointer;
+}
+.crx_plan_btn:hover { background: #2b87ea; }
+.crx_plan_btn em { display: inline-block; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #fff; color: #3b99fc; font-size: 11px; font-style: normal; line-height: 16px; text-align: center; }
+.crx_plan_btn_plain { background: #fff; border: 1px solid #dedede; color: #666; }
+.crx_plan_btn_plain:hover { background: #f7f9fc; color: #3b99fc; border-color: #3b99fc; }
+.crx_plan_btn_mini { height: 26px; padding: 0 10px; font-size: 12px; background: #fff; border: 1px solid #3b99fc; color: #3b99fc; }
+.crx_plan_btn_mini:hover { background: #3b99fc; color: #fff; }
+
+.crx_plan_grid { display: grid; grid-template-columns: 700px 1fr; gap: 16px; align-items: stretch; }
+.crx_plan_cal { background: #fff; border: 1px solid #e6e9f0; border-radius: 6px; padding: 12px 14px 8px; }
+.crx_plan_cal_hd { display: flex; align-items: center; justify-content: space-between; height: 22px; color: #666; font-size: 13px; }
+.crx_plan_cal_hd b { color: #ff8000; font-size: 13px; }
+.crx_plan_chart { width: 100%; height: 196px; }
+
+.crx_plan_cards { display: flex; flex-direction: column; gap: 10px; }
+.crx_plan_card { position: relative; flex: 1; padding: 10px 12px 9px 14px; background: #fff; border: 1px solid #e6e9f0; border-radius: 6px; }
+.crx_plan_card::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 2px 2px 0; background: #dedede; }
+.crx_plan_card_cheapest::before { background: #ff8000; }
+.crx_plan_card_fastest::before { background: #3b99fc; }
+.crx_plan_card_safest::before { background: #22a06b; }
+.crx_plan_card_tag { position: absolute; right: 12px; top: 10px; height: 20px; padding: 0 8px; border-radius: 10px; background: #f4f6fa; color: #666; font-size: 12px; line-height: 20px; }
+.crx_plan_card_cheapest .crx_plan_card_tag { background: #fff3e8; color: #ff8000; }
+.crx_plan_card_fastest .crx_plan_card_tag { background: #eaf3ff; color: #3b99fc; }
+.crx_plan_card_safest .crx_plan_card_tag { background: #e9f7f0; color: #22a06b; }
+.crx_plan_card_train { font-size: 18px; font-weight: 700; color: #333; line-height: 24px; }
+.crx_plan_card_train span { margin-left: 6px; font-size: 12px; font-weight: 400; color: #999; }
+.crx_plan_card_time { margin-top: 2px; color: #666; font-size: 13px; }
+.crx_plan_card_meta { display: flex; align-items: baseline; gap: 8px; margin-top: 3px; color: #999; font-size: 12px; }
+.crx_plan_card_meta b { color: #ff8000; font-size: 18px; }
+.crx_plan_card_meta em { font-style: normal; }
+.crx_plan_rate { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: #999; font-size: 12px; }
+.crx_plan_rate_bar { flex: 1; height: 6px; border-radius: 3px; background: #f0f2f6; overflow: hidden; }
+.crx_plan_rate_bar i { display: block; height: 100%; border-radius: 3px; }
+.crx_rate_high { background: #22a06b; }
+.crx_rate_mid { background: #f0a020; }
+.crx_rate_low { background: #e33b3b; }
+.crx_plan_card_ops { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.crx_plan_card_desc { color: #b0b6c2; font-size: 12px; }
+
+.crx_plan_alts { margin-top: 12px; background: #fff; border: 1px solid #e6e9f0; border-radius: 6px; padding: 10px 14px 12px; }
+.crx_plan_alts_hd { color: #333; font-size: 14px; font-weight: 700; }
+.crx_plan_alts_hd em { margin-left: 8px; font-size: 12px; font-style: normal; font-weight: 400; color: #999; }
+.crx_plan_alts_list { display: flex; gap: 12px; margin-top: 8px; }
+.crx_plan_alt { display: flex; align-items: center; gap: 10px; flex: 1; height: 40px; padding: 0 12px; border: 1px dashed #e2e6ee; border-radius: 4px; color: #666; font-size: 13px; background: #fbfcfe; }
+.crx_plan_alt_tag { height: 20px; padding: 0 6px; border-radius: 3px; background: #eaf3ff; color: #3b99fc; font-size: 12px; line-height: 20px; white-space: nowrap; }
+.crx_plan_alt_main { flex: 1; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crx_plan_alt_price { color: #ff8000; font-weight: 700; }
+.crx_plan_alt_rate { color: #999; font-size: 12px; white-space: nowrap; }
+.crx_plan_empty { padding: 28px 0; color: #999; font-size: 13px; text-align: center; }
+
+/* 余票捡漏监控抽屉 */
+.crx_watch_drawer { position: fixed; inset: 0; z-index: 9000; visibility: hidden; background-color: rgba(16, 28, 48, 0); transition: background-color 0.2s ease, visibility 0s linear 0.24s; }
+.crx_watch_drawer_show { visibility: visible; background-color: rgba(16, 28, 48, 0.4); transition: background-color 0.2s ease; }
+.crx_watch_mask { display: none; }
+.crx_watch_panel { position: absolute; right: 0; top: 0; bottom: 0; width: 400px; background: #fff; box-shadow: -4px 0 16px rgba(20, 40, 80, 0.12); transform: translateX(100%); transition: transform 0.24s ease; display: flex; flex-direction: column; }
+.crx_watch_drawer_show .crx_watch_panel { transform: translateX(0); }
+.crx_watch_hd { position: relative; padding: 16px 18px 12px; border-bottom: 1px solid #f0f2f6; }
+.crx_watch_hd span { font-size: 16px; font-weight: 700; color: #333; }
+.crx_watch_hd em { display: block; margin-top: 4px; font-size: 12px; font-style: normal; color: #b0b6c2; }
+.crx_watch_close { position: absolute; right: 12px; top: 12px; width: 26px; height: 26px; border: 0; background: transparent; color: #999; font-size: 20px; line-height: 26px; cursor: pointer; }
+.crx_watch_close:hover { color: #3b99fc; }
+.crx_watch_body { flex: 1; overflow-y: auto; padding: 12px 18px 24px; }
+.crx_watch_item { margin-bottom: 10px; padding: 10px 12px; border: 1px solid #edeff4; border-radius: 6px; background: #fbfcfe; }
+.crx_watch_item_hit { border-color: #b9e7d0; background: #f2fbf6; }
+.crx_watch_item_top { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #333; }
+.crx_watch_item_top b { font-size: 15px; }
+.crx_watch_item_top span { color: #999; font-size: 12px; }
+.crx_watch_item_top em { margin-left: auto; font-style: normal; font-size: 12px; }
+.crx_watch_ok { color: #22a06b; font-weight: 700; }
+.crx_watch_waiting { color: #b0b6c2; }
+.crx_watch_item_bot { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; color: #666; font-size: 12px; }
+.crx_watch_del { border: 0; background: transparent; color: #b0b6c2; font-size: 12px; cursor: pointer; }
+.crx_watch_del:hover { color: #e33b3b; }
+.crx_watch_empty { padding: 60px 0; color: #999; font-size: 13px; text-align: center; line-height: 24px; }
+.crx_watch_empty span { color: #c0c6d2; font-size: 12px; }
+
+/* 轻提示（独立类名，避免与全站 crx_toast 冲突） */
+.crx_ptip { position: fixed; left: 50%; bottom: 56px; z-index: 9600; max-width: 560px; padding: 10px 18px; border-radius: 4px; background: rgba(32, 40, 56, 0.92); color: #fff; font-size: 13px; text-align: left; opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity 0.2s ease, transform 0.2s ease; }
+.crx_ptip_show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.crx_ptip_ok { background: rgba(26, 148, 92, 0.95); }
+.crx_ptip_warn { background: rgba(200, 96, 20, 0.95); }
+.crx_watch_item_top { min-width: 0; }
+.crx_watch_item_top em { white-space: nowrap; }
+.crx_watch_item_top span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crx_plan_chart_empty { display: flex; align-items: center; justify-content: center; }
+.crx_plan_chart_empty .crx_plan_empty { padding: 0; }
+.crx_plan_card_none::before { background: #dedede; }
+.crx_detail_seg_tip { margin: 8px 0 0; color: #999; font-size: 12px; }
+/* 席别单元格：票价为主、余票为辅，避免把余票数字误认成票价 */
+.crx_train_table_wide .crx_cell_seat { line-height: 16px; }
+.crx_train_table_wide .crx_seat_price { display: block; color: #f07800; font-size: 13px; font-weight: 700; line-height: 16px; }
+.crx_train_table_wide .crx_seat_has { display: block; color: #22a06b; font-size: 11px; font-weight: 400; line-height: 14px; }
+.crx_train_table_wide .crx_seat_none { display: block; color: #999; font-size: 11px; font-weight: 400; line-height: 14px; }
+
+/* ===================== AI 助手 · 与购票决策引擎打通 ===================== */
+.crx_ai_decision {
+  margin: 14px 0 4px;
+  padding: 14px 16px 12px;
+  background: #f7f9fc;
+  border: 1px solid #e6ecf5;
+  border-radius: 6px;
+}
+.crx_ai_decision_hd {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333;
+}
+.crx_ai_decision_hd em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 400;
+  color: #999;
+}
+.crx_ai_decision_note {
+  margin-left: auto;
+  padding: 0 8px;
+  height: 20px;
+  line-height: 20px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #3b99fc;
+  background: #eaf3ff;
+  border-radius: 10px;
+}
+.crx_ai_decision_cards {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.crx_ai_decision_cards .crx_plan_card {
+  min-width: 208px;
+  background: #fff;
+}
+.crx_plan_card_train span {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #999;
+}
+.crx_plan_card_ops {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.crx_ai_link { font-size: 12px; color: #3b99fc; }
+.crx_ai_link:hover { text-decoration: underline; }
+.crx_plan_card_none { color: #999; }
+.crx_ai_decision_alts {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e8f2;
+}
+.crx_ai_decision_alts > b { font-size: 13px; color: #333; }
+.crx_ai_decision_alts .crx_plan_alt { margin-top: 6px; }
+.crx_ai_decision_tips {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #999;
+}
+.crx_ai_decision_tips b { color: #3b99fc; font-weight: 400; }
+.crx_ai_decision_err {
+  padding: 12px;
+  font-size: 13px;
+  color: #e33b3b;
+  background: #fdeeee;
+  border-radius: 4px;
+}

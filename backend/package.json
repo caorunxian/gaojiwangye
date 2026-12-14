@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "seed": "node db/seed.js",
-    "reset": "node db/seed.js --reset"
+    "reset": "node db/seed.js --reset",
+    "seed:extra": "node db/crx_seed_extra.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
