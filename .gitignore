@@ -13,3 +13,6 @@ Thumbs.db
 node_modules_broken_*/
 *.bak.json
 docs/course/dev-notes.docx
+
+docs/course/
+frontend/fonts/official/iconfont.css

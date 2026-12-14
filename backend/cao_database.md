@@ -436,3 +436,99 @@ INSERT INTO crx_notice (title, content, category, status, created_at) VALUES
 UPDATE crx_notice SET title = '公 告' WHERE title = '公告';
 UPDATE crx_notice SET created_at = '2022-12-22' WHERE title = '公 告' AND created_at = '2023-12-22';
 ```
+
+## 2026-12-14 验收整理（追加）
+
+早期方案中的 `cao_news`、`cao_images` 两张表最终未进入实现（新闻改由 `crx_notice` 承担，图片走本地文件），最终库中不存在这两张表。按执行顺序重建时可直接跳过：
+
+```sql
+DROP TABLE IF EXISTS cao_images;
+DROP TABLE IF EXISTS cao_news;
+```
+
+### 各表测试数据（从当前库导出，可直接执行）
+
+```sql
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (1,'大连北','大连','dalianbei',1);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (2,'大连','大连','dalian',1);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (3,'金州','大连','jinzhou',0);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (4,'瓦房店西','大连','wafangdianxi',0);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (5,'鲅鱼圈','营口','bayuquan',0);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (6,'营口东','营口','yingkoudong',0);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (7,'盘锦','盘锦','panjin',0);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (8,'锦州南','锦州','jinzhounan',0);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (9,'葫芦岛北','葫芦岛','huludaobei',0);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (10,'秦皇岛','秦皇岛','qinhuangdao',1);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (11,'唐山','唐山','tangshan',0);
+INSERT INTO crx_station (id,station_name,city,pinyin,is_hot) VALUES (12,'天津西','天津','tianjinxi',1);
+```
+
+```sql
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (1,'G1','G',1,14,'06:00','12:35',395,474,758.5,600,88,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (2,'G2','G',1,14,'07:30','14:05',395,474,758.5,600,160,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (3,'G3','G',1,14,'09:00','15:35',395,474,758.5,600,0,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (4,'G4','G',1,14,'10:30','17:05',395,474,758.5,600,36,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (5,'G5','G',1,14,'12:00','18:35',395,474,758.5,600,58,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (6,'G6','G',1,14,'13:30','20:05',395,474,758.5,600,0,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (7,'G7','G',14,1,'07:00','13:35',395,474,758.5,600,210,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (8,'G8','G',14,1,'08:30','15:05',395,474,758.5,600,58,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (9,'G9','G',14,1,'10:00','16:35',395,474,758.5,600,120,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (10,'G10','G',14,1,'11:30','18:05',395,474,758.5,600,210,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (11,'G11','G',14,1,'13:00','19:35',395,474,758.5,600,260,1);
+INSERT INTO crx_train (id,train_no,train_type,from_station_id,to_station_id,depart_time,arrive_time,duration_min,price_second,price_first,seat_total,seat_left,sale_status) VALUES (12,'G12','G',14,1,'14:30','21:05',395,474,758.5,600,120,1);
+```
+
+```sql
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (1,1,1,1,'06:00','06:00',0);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (2,1,6,2,'06:40','06:46',6);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (3,1,7,3,'07:33','07:37',4);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (4,1,8,4,'08:18','08:25',7);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (5,1,9,5,'09:13','09:18',5);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (6,1,10,6,'10:00','10:03',3);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (7,1,11,7,'10:52','10:58',6);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (8,1,12,8,'11:41','11:45',4);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (9,1,14,9,'12:35','12:35',0);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (10,2,1,1,'07:30','07:30',0);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (11,2,6,2,'08:10','08:16',6);
+INSERT INTO crx_train_stop (id,train_id,station_id,stop_order,arrive_time,depart_time,stay_min) VALUES (12,2,7,3,'09:03','09:07',4);
+```
+
+```sql
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (1,'admin','$2a$10$oE8XwalsIMhghk1dghlMl.AeuSu39KPDBtrQDMxlRVJI4mRgYeBJi','系统管理员','13800000001','admin',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (2,'crx_user','$2a$10$oiuvHS6BYr2Q41BnfG22VerCq7tKwF5EMS5sF9flE22aTohH/xhLC','曹同学','13800000002','user',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (3,'zhangsan','$2a$10$QjmaKHFd0PWka11.cSabbu7sYO/v3y1MagCcnIgcS5T0DGeDpsf6C','张三','13800000003','user',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (4,'lisi','$2a$10$74KfyfICCU/7Y4nlZ2jvzOqI7e1W9BDA4BX4gOvVyKw5UIPfUBEgu','李四','13800000004','user',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (5,'wangwu','$2a$10$5w1RxdD0dpnKl0p8QlacS.rnqmEZs/wtozn5OlBLG07Xu4dFCdiO6','王五','13800000005','user',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (6,'zhaoliu','$2a$10$NdwZKT3hFWikYYBUDn2s4usAAtumRFly1gPnpGCVCgxnMY5pC2//u','赵六','13800000006','user',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (7,'sunqi','$2a$10$4SfhK1tllhMkqKPULMuyoOTH/cFBAGey1eYOBh9A3Vz1KZgLg1I56','孙七','13800000007','user',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (8,'zhouba','$2a$10$dOy2NHXa7jYorrtYd0LQk.UrTXoCo6jxc9xJHsz5OVXM4.BUunBS2','周八','13800000008','user',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (9,'wujiu','$2a$10$bQheFJEPYFr2Nbvipi.O/OyPO4FyOOkCJabS/.9wg5GyIYw4sTXP2','吴九','13800000009','user',1,'2026-11-03');
+INSERT INTO crx_user (id,username,password_hash,nickname,phone,role,status,created_at) VALUES (10,'zhengshi','$2a$10$klsWG.eka5r3H/6uh2P/XOjeOAMsFFDqdKH5xWVoVqrzNpTzJkSC.','郑十','13800000010','user',1,'2026-11-03');
+```
+
+```sql
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (1,'CRX202611261000',9,60,'2026-12-15','二等座','赵六','210210********1000',265,1,'2026-12-13');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (2,'CRX202611261001',10,12,'2026-12-14','二等座','李四','210211********1007',474,2,'2026-12-12');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (3,'CRX202611261002',9,33,'2026-12-08','一等座','李四','210212********1014',597,2,'2026-12-11');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (4,'CRX202611261003',6,46,'2026-12-17','一等座','李四','210213********1021',480,2,'2026-12-10');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (5,'CRX202611261004',4,101,'2026-12-09','一等座','李四','210214********1028',259,2,'2026-12-09');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (6,'CRX202611261005',4,24,'2026-12-17','一等座','李四','210215********1035',480,0,'2026-12-08');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (7,'CRX202611261006',2,56,'2026-12-06','一等座','王五','210216********1042',424,1,'2026-12-14');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (8,'CRX202611261007',3,109,'2026-12-05','一等座','郑十','210217********1049',277,0,'2026-12-13');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (9,'CRX202611261008',6,54,'2026-12-10','一等座','郑十','210218********1056',424,2,'2026-12-12');
+INSERT INTO crx_order (id,order_no,user_id,train_id,travel_date,seat_type,passenger_name,id_card_masked,amount,status,created_at) VALUES (10,'CRX202611261009',8,76,'2026-12-14','一等座','李四','210219********1063',419,1,'2026-12-11');
+```
+
+```sql
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (13,'中国铁路上海局集团有限公司关于2026年12月11日-2026年12月20日增开部分旅客列车的公告','为满足旅客出行需求，中国铁路上海局集团有限公司于2026年12月11日至12月20日增开部分旅客列车，具体车次请查询12306。','公告',1,'2026-12-08');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (14,'公 告','铁路部门将持续优化客运服务，欢迎广大旅客通过官方渠道反馈意见建议。','公告',1,'2022-12-22');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (15,'铁路旅客禁止、限制携带和托运物品目录','请勿携带易燃易爆、管制器具等危险品进站乘车，具体目录可在帮助中心查询。','公告',1,'2023-11-30');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (16,'关于优化铁路车票改签规则的公告','为方便旅客出行，铁路部门优化车票改签规则，开车前可改签至预售期内其他列车。','公告',1,'2024-01-11');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (17,'公 告','铁路部门提醒广大旅客，请通过12306官方网站、App及车站售票窗口等正规渠道购票。','公告',1,'2026-10-29');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (18,'关于铁路车站起售时间的公告','各车站车票起售时间不同，请通过12306网站或App查询出发站的起售时间，合理安排购票。','公告',1,'2026-11-26');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (19,'候补购票操作说明','候补购票可按需求选择车次、席别与乘车人，系统在有票时自动兑现，兑现成功请在规定时间内完成支付。','公告',1,'2024-04-19');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (20,'外国护照身份核验使用说明','持外国护照的旅客可在12306网站或App完成身份核验后购票，乘车时请携带购票时使用的护照原件。','公告',1,'2023-12-13');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (21,'关于铁路客运推广使用全面数字化的电子发票的公告','自即日起，铁路客运推广使用全面数字化的电子发票，旅客可在12306App内直接开具、下载电子发票。','公告',1,'2026-10-29');
+INSERT INTO crx_notice (id,title,content,category,status,created_at) VALUES (22,'关于优化铁路12306App信息通知服务的公告','为进一步优化旅客出行体验，中国铁路对12306App信息通知服务进行升级，购票、改签、退票等通知将通过多种渠道及时推送。','公告',1,'2026-11-20');
+```
+
