@@ -50,35 +50,144 @@
     crx_refund_end.value = crx_util.dateStr(7);
   }
 
-  /* ---------- 日期框：用 yyyy-mm-dd 文本覆盖浏览器原生斜杠格式 ---------- */
-  Array.prototype.forEach.call(
-    document.querySelectorAll('.crx_booking_ctrl input[type="date"]'),
-    function (input) {
-      var ctrl = input.parentNode;
-      var span = document.createElement('span');
-      span.className = 'crx_date_text';
-      span.textContent = input.value || '';
-      ctrl.insertBefore(span, input);
-      input.classList.add('crx_date_native');
-      function crx_sync_date_text() { span.textContent = input.value || ''; }
-      input.addEventListener('change', crx_sync_date_text);
-      input.addEventListener('input', crx_sync_date_text);
-    }
+  /* ---------- 日期框：仿官网自定义日历面板 ---------- */
+  var crx_date_inputs = Array.prototype.slice.call(
+    document.querySelectorAll('.crx_booking_ctrl input[type="date"]')
   );
 
-  /* ---------- 点击日历图标打开原生日期选择器 ---------- */
+  var crx_date_panel = null;
+  var crx_date_active = null;
+  var crx_date_view = { y: 0, m: 0 };
+
+  function crx_fmt_date(y, m, d) {
+    return y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2);
+  }
+
+  function crx_date_min() {
+    return (crx_date_active && crx_date_active.min) || crx_util.dateStr(0);
+  }
+
+  function crx_render_panel() {
+    if (!crx_date_panel) return;
+    var y = crx_date_view.y;
+    var m = crx_date_view.m;
+    crx_date_panel.querySelector('.crx_datepanel_title').textContent = y + '年' + (m + 1) + '月';
+    var first = new Date(y, m, 1).getDay();
+    var days = new Date(y, m + 1, 0).getDate();
+    var selected = crx_date_active ? crx_date_active.value : '';
+    var today = crx_util.dateStr(0);
+    var min = crx_date_min();
+    var html = '';
+    for (var i = 0; i < first; i++) html += '<span class="crx_datepanel_day crx_datepanel_empty"></span>';
+    for (var d = 1; d <= days; d++) {
+      var ds = crx_fmt_date(y, m, d);
+      var cls = 'crx_datepanel_day';
+      if (ds === selected) cls += ' crx_datepanel_sel';
+      if (ds === today) cls += ' crx_datepanel_todayday';
+      if (ds < min) cls += ' crx_datepanel_dis';
+      html += '<span class="' + cls + '" data-crx-day="' + ds + '">' + d + '</span>';
+    }
+    crx_date_panel.querySelector('.crx_datepanel_grid').innerHTML = html;
+  }
+
+  function crx_open_panel(input) {
+    crx_date_active = input;
+    var base = input.value || crx_util.dateStr(0);
+    crx_date_view.y = Number(base.slice(0, 4));
+    crx_date_view.m = Number(base.slice(5, 7)) - 1;
+    if (!crx_date_panel) {
+      crx_date_panel = document.createElement('div');
+      crx_date_panel.className = 'crx_datepanel';
+      crx_date_panel.innerHTML =
+        '<div class="crx_datepanel_hd">' +
+          '<button type="button" class="crx_datepanel_nav" data-crx-month="-12" title="上一年">«</button>' +
+          '<button type="button" class="crx_datepanel_nav" data-crx-month="-1" title="上一月">‹</button>' +
+          '<span class="crx_datepanel_title"></span>' +
+          '<button type="button" class="crx_datepanel_nav" data-crx-month="1" title="下一月">›</button>' +
+          '<button type="button" class="crx_datepanel_nav" data-crx-month="12" title="下一年">»</button>' +
+        '</div>' +
+        '<div class="crx_datepanel_week"><span>日</span><span>一</span><span>二</span><span>三</span>' +
+          '<span>四</span><span>五</span><span>六</span></div>' +
+        '<div class="crx_datepanel_grid"></div>' +
+        '<div class="crx_datepanel_ft"><button type="button" class="crx_datepanel_today">今天</button></div>';
+      document.body.appendChild(crx_date_panel);
+
+      crx_date_panel.addEventListener('click', function (e) {
+        var nav = e.target.closest('[data-crx-month]');
+        if (nav) {
+          crx_date_view.m += Number(nav.getAttribute('data-crx-month'));
+          var d = new Date(crx_date_view.y, crx_date_view.m, 1);
+          crx_date_view.y = d.getFullYear();
+          crx_date_view.m = d.getMonth();
+          crx_render_panel();
+          return;
+        }
+        var todayBtn = e.target.closest('.crx_datepanel_today');
+        if (todayBtn) {
+          crx_pick_date(crx_util.dateStr(0));
+          return;
+        }
+        var day = e.target.closest('[data-crx-day]');
+        if (day && !day.classList.contains('crx_datepanel_dis')) {
+          crx_pick_date(day.getAttribute('data-crx-day'));
+        }
+      });
+    }
+
+    crx_render_panel();
+    var rect = input.parentNode.getBoundingClientRect();
+    crx_date_panel.style.left = (rect.left + window.pageXOffset) + 'px';
+    crx_date_panel.style.top = (rect.bottom + window.pageYOffset + 4) + 'px';
+    crx_date_panel.classList.add('crx_show');
+  }
+
+  function crx_close_panel() {
+    if (crx_date_panel) crx_date_panel.classList.remove('crx_show');
+    crx_date_active = null;
+  }
+
+  function crx_pick_date(ds) {
+    if (!crx_date_active) return;
+    crx_date_active.value = ds;
+    var text = crx_date_active.parentNode.querySelector('.crx_date_textinput');
+    if (text) text.value = ds;
+    crx_date_active.dispatchEvent(new Event('input', { bubbles: true }));
+    crx_date_active.dispatchEvent(new Event('change', { bubbles: true }));
+    crx_close_panel();
+  }
+
+  crx_date_inputs.forEach(function (input) {
+    input.classList.add('crx_date_native');
+    var text = document.createElement('input');
+    text.type = 'text';
+    text.readOnly = true;
+    text.className = 'crx_date_textinput';
+    text.value = input.value || '';
+    text.setAttribute('placeholder', '选择日期');
+    input.parentNode.insertBefore(text, input);
+    text.addEventListener('click', function () { crx_open_panel(input); });
+    input.addEventListener('change', function () { text.value = input.value || ''; });
+  });
+
+  document.addEventListener('mousedown', function (e) {
+    if (!crx_date_panel || !crx_date_panel.classList.contains('crx_show')) return;
+    if (crx_date_panel.contains(e.target)) return;
+    if (e.target.classList && e.target.classList.contains('crx_date_textinput')) return;
+    if (e.target.classList && e.target.classList.contains('crx_oicon_date')) return;
+    crx_close_panel();
+  });
+  window.addEventListener('resize', crx_close_panel);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') crx_close_panel();
+  });
+
+  /* ---------- 点击日历图标打开自定义日期面板 ---------- */
   Array.prototype.forEach.call(
     document.querySelectorAll('.crx_booking_ctrl .crx_oicon_date'),
     function (icon) {
       icon.addEventListener('click', function () {
         var input = icon.parentNode.querySelector('input[type="date"]');
-        if (!input) return;
-        input.focus();
-        if (typeof input.showPicker === 'function') {
-          try { input.showPicker(); } catch (err) { input.click(); }
-        } else {
-          input.click();
-        }
+        if (input) crx_open_panel(input);
       });
     }
   );

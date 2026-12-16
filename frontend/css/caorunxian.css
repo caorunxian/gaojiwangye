@@ -4827,17 +4827,123 @@ body {
   border: 0;
   box-shadow: none;
 }
-.crx_home_body .crx_date_text {
+/* 日期框：原生控件整体透明仅保留取值能力，显示与交互交给仿官网日历面板 */
+.crx_home_body .crx_booking_ctrl input.crx_date_native {
   position: absolute;
-  left: 10px;
+  left: 0;
   top: 0;
+  width: 100%;
   height: 30px;
-  color: #333;
-  font-size: 14px;
-  line-height: 30px;
+  opacity: 0;
   pointer-events: none;
 }
-.crx_home_body .crx_booking_ctrl input.crx_date_native { color: transparent; }
+.crx_home_body .crx_booking_ctrl input.crx_date_textinput {
+  display: block;
+  width: 100%;
+  height: 30px;
+  padding: 4px 30px 4px 10px;
+  border: 1px solid #dedede;
+  border-radius: 0;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.crx_home_body .crx_booking_ctrl input.crx_date_textinput:focus {
+  border-color: #3b99fc;
+  outline: none;
+}
+
+/* 仿官网日期面板 */
+.crx_datepanel {
+  position: absolute;
+  z-index: 9999;
+  display: none;
+  width: 300px;
+  padding: 0 12px 8px;
+  background: #fff;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  font-size: 12px;
+  color: #333;
+}
+.crx_datepanel.crx_show { display: block; }
+.crx_datepanel_hd {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.crx_datepanel_title {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+}
+.crx_datepanel_nav {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #999;
+  font-size: 14px;
+  line-height: 24px;
+  cursor: pointer;
+}
+.crx_datepanel_nav:hover { color: #3b99fc; }
+.crx_datepanel_week,
+.crx_datepanel_grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.crx_datepanel_week { margin-top: 6px; }
+.crx_datepanel_week span {
+  height: 24px;
+  line-height: 24px;
+  text-align: center;
+  color: #999;
+}
+.crx_datepanel_day {
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  color: #333;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.crx_datepanel_day:hover { background: #eaf3ff; color: #3b99fc; }
+.crx_datepanel_empty { cursor: default; }
+.crx_datepanel_empty:hover { background: transparent; }
+.crx_datepanel_dis,
+.crx_datepanel_dis:hover {
+  color: #ccc;
+  background: transparent;
+  cursor: not-allowed;
+}
+.crx_datepanel_todayday { color: #3b99fc; }
+.crx_datepanel_sel,
+.crx_datepanel_sel:hover {
+  background: #3b99fc;
+  color: #fff;
+}
+.crx_datepanel_ft {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 6px;
+  border-top: 1px solid #f0f0f0;
+}
+.crx_datepanel_today {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3b99fc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
 .crx_home_body .crx_booking_input {
   display: block;
   width: 100%;
