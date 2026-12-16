@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "姓名：【caorunxian】 | 学号：【24001010213】 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash",
   "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "scripts": {
     "start": "node server.js",
     "seed": "node db/seed.js",

@@ -6,6 +6,12 @@
 - 技术路径：路径 A（真实后端 + 真实数据库）
 - 说明：课程作业，全部车次、票价与订单均为模拟数据，不可用于真实购票。
 
+## 仓库地址
+
+- GitHub（公开）：https://github.com/caorunxian/gaojiwangye
+- 克隆：`git clone https://github.com/caorunxian/gaojiwangye.git`
+- 提交记录：40 余次提交，遵循 Conventional Commits（feat / fix / docs / refactor / chore），按功能点逐次提交
+
 ## 技术栈
 
 | 层次 | 技术 |
@@ -39,6 +45,8 @@ docs/
 ```
 
 ## 本地运行（三步）
+
+> 环境要求：Node.js **22.5 及以上**（数据库使用 Node 内置 `node:sqlite`，低版本无法启动）。
 
 1. 安装依赖：`cd backend && npm install`
 2. 初始化数据库：`npm run seed`（首次会自动建库；`npm run reset` 可重置），再执行 `npm run seed:extra` 补全 202 个车站的干线/城际车次
@@ -86,4 +94,5 @@ SILICONFLOW_MODEL=具体可用模型名
 - 提示词记录：`caorunxian_prompt.md`
 - 接口文档：`backend/cao_interface.md`
 - 数据库文档：`backend/cao_database.md`
-- 项目规划：`.trae/specs/plan-12306-ticket-site/`
+- 数据库导出（可完整重建）：`backend/db/crx_full.sql`
+- 参考对照截图：`docs/reference-shots/`、`docs/report-imgs/`
